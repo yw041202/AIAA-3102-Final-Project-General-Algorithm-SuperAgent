@@ -1,0 +1,78 @@
+{
+  "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+  "full_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "238",
+    "time": "449.492",
+    "timestamp": "2026-11-29T19:42:50.472609+08:00",
+    "hostname": "yw-v-"
+  },
+  "tasks": {
+    "coupon": {
+      "run_id": "integration29",
+      "status": "success",
+      "selected_by_validation_only": true,
+      "selected_experiment": "experiment_002",
+      "selected_model": "hist_gradient_boosting",
+      "preprocessing": {
+        "encoding": "native",
+        "numeric_columns": [
+          "temperature",
+          "toCoupon_GEQ5min",
+          "toCoupon_GEQ15min",
+          "toCoupon_GEQ25min",
+          "direction_same",
+          "direction_opp"
+        ]
+      },
+      "validation_accuracy": 0.7571428571428571,
+      "final_test": {
+        "split": "test",
+        "metric": "accuracy",
+        "value": 0.7662593614505321,
+        "n_samples": 2537,
+        "selected_experiment_id": "experiment_002",
+        "used_for_selection": false
+      },
+      "prediction_sha256": "77ee7d165857cd3d1c79c20488d25d8e60e2cf27027155edafe6ed79c28f7cd5",
+      "independent_predictions_byte_identical": true,
+      "experiments": 5,
+      "successful_experiments": 4,
+      "stop_reason": "patience",
+      "official_result": false
+    },
+    "headlines": {
+      "run_id": "integration29",
+      "status": "success",
+      "selected_by_validation_only": true,
+      "selected_experiment": "experiment_006",
+      "selected_model": "logistic_regression",
+      "preprocessing": {
+        "analyzer": "word_char",
+        "max_features": 50000,
+        "min_df": 2,
+        "lowercase": true,
+        "combine": "difference",
+        "char_weight": 0.5
+      },
+      "validation_accuracy": 0.6978723404255319,
+      "final_test": {
+        "split": "test",
+        "metric": "accuracy",
+        "value": 0.6701732673267327,
+        "n_samples": 3232,
+        "selected_experiment_id": "experiment_006",
+        "used_for_selection": false
+      },
+      "prediction_sha256": "871c07fa763d71b26094f709ca3a0accdceebb11fd35cc25d856b496aa4ce880",
+      "independent_predictions_byte_identical": true,
+      "experiments": 6,
+      "successful_experiments": 6,
+      "stop_reason": "max_steps",
+      "official_result": false
+    }
+  }
+}

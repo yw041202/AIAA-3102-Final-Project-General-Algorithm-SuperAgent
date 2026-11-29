@@ -6,6 +6,8 @@
 
 **2026-11-27 review follow-up:** [Planner contract/error feedback repair, 184 passing tests, a new autonomous Headlines run and per-call ledger reconciliation](../PLANNER_FEEDBACK_AND_LEDGER_20261127_ZH.md). The November 22 artifacts remain historical evidence for their original source version.
 
+**D extension integration:** A now consumes D's modality-specific capability registry, including native categorical boosting and joint word/character text features. [Integration acceptance and current evidence](../PARTD_INTEGRATION_20261129_ZH.md). Earlier test counts and live scores above describe their recorded source versions.
+
 Run commands from the repository root with **CPython 3.11.5** for saved-model reproduction. See [locked environment instructions](../ENVIRONMENT.md). Install B/C/D into the same interpreter used by the executor:
 
 ```powershell
@@ -71,13 +73,14 @@ flowchart TD
 
 A generates configuration rather than arbitrary executable Python. Only model and preprocessing choices are mutable; the metric, splits, paths, task identity and budget remain fixed. Selection maximizes/minimizes the configured metric, with the first candidate winning ties. Test input loading occurs only after selection; test scores never enter planning. With `final_evaluation: true`, test accuracy is computed once after successful final prediction, using B's explicit final-evaluation gate and checking sample IDs/order. It defaults to false.
 
-Malformed/duplicate plans and training errors become next-step feedback. Budget refusal or uncertain usage stops planning immediately. With a successful candidate, the best available model is exported even if planning stops early. No successful candidate yields `failed`; a valid model with failed prediction yields `partial`; completed export/prediction yields `success`. CLI exit code is 0 only for success, otherwise 2.
+Malformed/duplicate plans and training errors become next-step feedback. D's fit/convergence information, warnings, failure stage, execution timing and image cache hits also enter the history; full responses remain in results/. Budget refusal or uncertain usage stops planning immediately. With a successful candidate, the best available model is exported even if planning stops early. No successful candidate yields `failed`; a valid model with failed prediction yields `partial`; completed export/prediction yields `success`. CLI exit code is 0 only for success, otherwise 2.
 
 ## Run artifacts
 
 Under output_root/task_id/run_id:
 
 - config.json, data_audit.json: resolved configuration and development audit.
+- capabilities.json: available models and constraints discovered before planning; missing optional backends are excluded.
 - decisions.jsonl: planner responses, decisions, feedback and locked final selection.
 - requests/, results/, execution/: exact experiment requests, responses and subprocess logs. Candidate artifacts live under output_root/artifacts/task_id/run_id to avoid duplicating path segments on Windows.
 - llm_logs/: C call logs, including actual tokens and costs for live runs.
@@ -97,7 +100,13 @@ Independent prediction (same environment and B source version):
 
 ## Limitations
 
-Image training is unsupported by current D and fails explicitly before search. Candidate algorithms are logistic regression and random forest. No arbitrary generated-code sandbox, automatic resume, parallel runs, final full-data retraining or official output-format customization is claimed. The UTF-8 reservation estimate is conservative, not an exact provider tokenizer. The school model mapping and current pricing were checked; dated October 21 pricing evidence still needs team confirmation. See HKUST_API_ZH.md and VERIFICATION.md.
+Tabular/text candidates include LR/RF, linear/RBF SVM, ComplementNB, MLP, Gradient Boosting and tabular native CatBoost/HGB. The registry exposes model and metric constraints; it does not choose the winning model. A still selects exclusively by validation results, with fixed stopping and budget bounds. No arbitrary generated-code sandbox, automatic resume, parallel runs, final full-data retraining or official output-format customization is claimed. Final automatic test scoring currently implements accuracy only; other primary metrics can drive validation search with final_evaluation=false. The UTF-8 reservation estimate is conservative, not an exact provider tokenizer. Dated October 21 pricing evidence still needs team confirmation. See HKUST_API_ZH.md and VERIFICATION.md.
+
+## Optional image technical validation
+
+External pretrained weights require course clarification before use in official results. The default released-task configs do not enable image execution. For generated-data technical validation, install the optional CPU vision lock as described in ENVIRONMENT.md, provision both pinned checkpoints using D's explicit preparation command, and supply the `vision` object illustrated in [image.example.json](configs/image.example.json). These paths must point to your local inputs, weights and cache; the example does not include a dataset or checkpoints.
+
+Image runs fail before any paid planning call if runtime configuration/backends/checkpoints are missing or weights fail their pinned hashes. Runtime paths, batch size and thread count come from task configuration, never from the LLM. The planner chooses a frozen backbone and classification head; D performs weight-specific transforms, preserves cache provenance and exports a complete prediction package. A copies D's returned artifact directory and uses the unified prediction entry point for both artifact formats. It does not resize images using B's 64px preprocessing. No checkpoint download occurs during autonomous execution.
 
 AI assistance: Part A implementation, integration review, tests and documentation were developed with Codex assistance. Team members must review and understand these changes and incorporate this disclosure in their shared AI usage statement.
 

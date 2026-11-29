@@ -1,0 +1,417 @@
+{
+  "status": "success",
+  "task_id": "headlines",
+  "run_id": "integration29",
+  "offline": false,
+  "official_result": false,
+  "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+  "run_directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\headlines\\integration29",
+  "stop_reason": "max_steps",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Baseline for paired headline text: TF-IDF word unigrams+bigrams with logistic regression, using the difference between the two ordered headline columns to capture meaningful change direction.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear"
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.061999999976251274,
+          "validation_seconds": 0.0,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 3.1560000000172295,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "The difference-based baseline reached 0.677. Paired headline tasks often benefit from character-level features (robust to morphology/typos); test word_char difference with the same efficient linear baseline before tuning C or trying other models.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear"
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference",
+          "char_weight": 0.5
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6925531914893617
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.4220000000204891,
+          "validation_seconds": 0.014999999955762178,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 9.40700000000652,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6925531914893617
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Word_char difference improved accuracy to 0.693. Linear SVM is the priority model for high-dimensional sparse text and often beats logistic regression on TF-IDF; test word_char difference features with a linear SVM while keeping preprocessing identical for a clean comparison.",
+        "model": {
+          "name": "linear_svm",
+          "params": {
+            "C": 1.0,
+            "max_iter": 2000,
+            "tol": 0.0001,
+            "calibrate": false
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference",
+          "char_weight": 0.5
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6840425531914893
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.6410000000032596,
+          "validation_seconds": 0.0,
+          "classifier": "LinearSVC",
+          "has_probabilities": false,
+          "iterations": 39,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 10.563000000023749,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6840425531914893
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Logistic regression on word_char difference features is the best so far (0.693) and clearly beat linear SVM. The difference encoding likely discards useful shared signal between the two headlines; concatenation preserves both headlines' content and is worth testing with the strongest configuration. Use identical word_char preprocessing and the same LR model for a clean comparison.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear"
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "concat",
+          "char_weight": 0.5
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.46799999999348074,
+          "validation_seconds": 0.0,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 9.60999999998603,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Best so far is LR with word_char difference at 0.693. Difference encoding wins over concat, and regularization strength is the most direct lever on a high-dimensional sparse TF-IDF problem; try stronger L2 (lower C) with the same word_char difference pipeline to reduce overfitting on 8301 rows while keeping the winning representation.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear"
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference",
+          "char_weight": 0.5
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6936170212765957
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.28100000001722947,
+          "validation_seconds": 0.0,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 9.03100000001723,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6936170212765957
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_006",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Best remains LR word_char difference at 0.6936 (C=0.3). With one round left, a slight C adjustment in the same winning representation is the highest-value, low-risk probe, since difference encoding consistently beat concat and char features helped.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.5,
+            "max_iter": 1000,
+            "solver": "liblinear"
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference",
+          "char_weight": 0.5
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6978723404255319
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.3279999999795109,
+          "validation_seconds": 0.01600000000325963,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 9.03200000000652,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6978723404255319
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    }
+  ],
+  "budget": {
+    "task_id": "headlines",
+    "budget_rmb": "20",
+    "spent_rmb": "0.053795",
+    "held_reserved_rmb": "0.010817",
+    "available_rmb": "19.935388",
+    "calls": 20,
+    "settled": 19,
+    "uncertain": 1,
+    "errors": 1,
+    "over_budget": false
+  },
+  "selected": {
+    "experiment_id": "experiment_006",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Best remains LR word_char difference at 0.6936 (C=0.3). With one round left, a slight C adjustment in the same winning representation is the highest-value, low-risk probe, since difference encoding consistently beat concat and char features helped.",
+      "model": {
+        "name": "logistic_regression",
+        "params": {
+          "C": 0.5,
+          "max_iter": 1000,
+          "solver": "liblinear"
+        }
+      },
+      "preprocess_options": {
+        "analyzer": "word_char",
+        "max_features": 50000,
+        "min_df": 2,
+        "lowercase": true,
+        "combine": "difference",
+        "char_weight": 0.5
+      }
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6978723404255319
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 0.3279999999795109,
+        "validation_seconds": 0.01600000000325963,
+        "classifier": "LogisticRegression",
+        "has_probabilities": true,
+        "iterations": [
+          4
+        ],
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 9.03200000000652,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6978723404255319
+      },
+      "warnings": [],
+      "data_warnings": [],
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\headlines\\integration29\\experiment_006"
+  },
+  "final_model": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\headlines\\integration29\\final_model",
+  "prediction": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "n_predictions": 3232,
+    "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\headlines\\integration29\\predictions.csv",
+    "metadata_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\headlines\\integration29\\predictions.csv.metadata.json",
+    "source_experiment_id": "experiment_006",
+    "classes": [
+      0,
+      1
+    ],
+    "probability_columns": {},
+    "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+    "input_source": "partb",
+    "input_hash_kind": "features_and_ids",
+    "split": "test",
+    "preprocessor_sha256": "62cf454dc5588c7b3b9bd78a02b7c43b7f38da893617487046be12f0081481af",
+    "partb_source_sha256": "0dad32bb325c4d26aedf44d61643acf37724ac75f1fdb3833f0f55280548d160",
+    "model_sha256": "f0900977f0280a59b08c549a4f9be205dc43c528cbd5af7d91f6222815e33342",
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "final_evaluation": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.6701732673267327,
+    "n_samples": 3232,
+    "selected_experiment_id": "experiment_006",
+    "used_for_selection": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "coupon": {
+    "historical_entries_unchanged": true,
+    "new_calls": 5,
+    "new_spent_rmb": "0.031481",
+    "new_held_rmb": "0",
+    "cumulative_spent_rmb": "0.050726",
+    "cumulative_held_rmb": "0.014576"
+  },
+  "headlines": {
+    "historical_entries_unchanged": true,
+    "new_calls": 6,
+    "new_spent_rmb": "0.028938",
+    "new_held_rmb": "0",
+    "cumulative_spent_rmb": "0.053795",
+    "cumulative_held_rmb": "0.010817"
+  }
+}

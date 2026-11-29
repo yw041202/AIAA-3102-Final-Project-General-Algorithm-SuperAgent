@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "selection_owner": "A",
+  "task_identity_lookup": false,
+  "models": [
+    {
+      "name": "logistic_regression",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "baseline",
+      "planner_parameter_fields": [
+        "C",
+        "max_iter",
+        "solver",
+        "class_weight",
+        "feature_scaling",
+        "svd_components"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ]
+    },
+    {
+      "name": "random_forest",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "baseline",
+      "planner_parameter_fields": [
+        "n_estimators",
+        "max_depth",
+        "min_samples_leaf",
+        "max_features",
+        "class_weight",
+        "n_jobs"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ]
+    },
+    {
+      "name": "linear_svm",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "priority",
+      "planner_parameter_fields": [
+        "C",
+        "max_iter",
+        "tol",
+        "class_weight",
+        "calibrate",
+        "feature_scaling",
+        "svd_components"
+      ],
+      "probabilities": "when calibrated",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ]
+    },
+    {
+      "name": "rbf_svm",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "priority",
+      "planner_parameter_fields": [
+        "C",
+        "gamma",
+        "cache_size",
+        "probability",
+        "class_weight",
+        "feature_scaling",
+        "svd_components"
+      ],
+      "probabilities": "when params.probability=true",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ],
+      "resource_note": "bound sample size, cache_size and timeout; compare with linear_svm"
+    },
+    {
+      "name": "complement_nb",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "fast_backup",
+      "planner_parameter_fields": [
+        "alpha",
+        "fit_prior",
+        "norm",
+        "feature_scaling"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": true,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "nonnegative inputs; no signed text difference, standard scaling or SVD"
+      ]
+    },
+    {
+      "name": "mlp",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "optional",
+      "planner_parameter_fields": [
+        "hidden_layer_sizes",
+        "alpha",
+        "max_iter",
+        "early_stopping",
+        "n_iter_no_change",
+        "batch_size",
+        "solver",
+        "learning_rate_init",
+        "feature_scaling",
+        "svd_components"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ],
+      "resource_note": "optional exploration; inspect convergence, memory and seed variability"
+    },
+    {
+      "name": "gradient_boosting",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "priority",
+      "planner_parameter_fields": [
+        "n_estimators",
+        "max_depth",
+        "learning_rate",
+        "min_samples_leaf",
+        "subsample"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ]
+    },
+    {
+      "name": "catboost",
+      "modalities": [
+        "tabular"
+      ],
+      "search_priority": "priority",
+      "planner_parameter_fields": [
+        "iterations",
+        "depth",
+        "learning_rate",
+        "l2_leaf_reg",
+        "thread_count",
+        "max_ctr_complexity",
+        "boosting_type",
+        "random_strength"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": true,
+      "optional_dependency": "catboost==1.2.8",
+      "constraints": [
+        "preprocessing=partb; encoding=native; explicit numeric_columns",
+        "categorical positions are derived by D; do not apply generic scaling or SVD"
+      ]
+    },
+    {
+      "name": "hist_gradient_boosting",
+      "modalities": [
+        "tabular"
+      ],
+      "search_priority": "priority",
+      "planner_parameter_fields": [
+        "max_iter",
+        "learning_rate",
+        "max_leaf_nodes",
+        "max_depth",
+        "min_samples_leaf",
+        "l2_regularization",
+        "early_stopping",
+        "n_iter_no_change",
+        "class_weight"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": true,
+      "optional_dependency": null,
+      "constraints": [
+        "preprocessing=partb; encoding=native; explicit numeric_columns",
+        "categorical positions are derived by D; do not apply generic scaling or SVD",
+        "at most 255 categories per categorical column"
+      ]
+    }
+  ],
+  "metrics": {
+    "accuracy": "maximize",
+    "balanced_accuracy": "maximize",
+    "f1_macro": "maximize",
+    "precision_macro": "maximize",
+    "recall_macro": "maximize",
+    "roc_auc": "maximize",
+    "log_loss": "minimize"
+  },
+  "text_preprocessing": {
+    "analyzer": [
+      "word",
+      "char",
+      "word_char"
+    ],
+    "combine": [
+      "concat",
+      "difference"
+    ],
+    "joint_fields": [
+      "max_features",
+      "min_df",
+      "lowercase",
+      "char_weight"
+    ],
+    "joint_constraints": "word_char uses fixed word [1,2]/char [3,5]; difference requires two ordered columns"
+  },
+  "runtime_path_fields": "A supplies actual paths from deployment config; model-generated paths are not needed",
+  "strategy_document": "ABC_HANDOFF.md",
+  "unavailable_models": []
+}

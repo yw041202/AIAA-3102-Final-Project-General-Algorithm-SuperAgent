@@ -1,0 +1,8 @@
+{
+  "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+  "d_source_sha256": "b41420d36369065b6fba94edea8f88bc12308818b97a18bf4287f406c0dc4db5",
+  "dependency_locks": {
+    "requirements.lock": "acce80aab888c2e31931c7cfff22dfe615dcd70fdd614e01647d97d10ecfd788",
+    "requirements-vision.lock": "be61df8228bf57384f7cea4c79af1eb273d89497933863c58f1f90dbc4f2cd0d"
+  }
+}

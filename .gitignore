@@ -14,3 +14,5 @@ data/
 !parta/evidence/released-20261122/**
 !review-evidence/feedback-20261127/**/logs/
 !review-evidence/feedback-20261127/**/logs/execution.jsonl
+!review-evidence/partd-integration-20261129/**/logs/
+!review-evidence/partd-integration-20261129/**/logs/execution.jsonl

@@ -21,7 +21,9 @@ python -m venv .venv  # CPython 3.11.5 for saved-model reproduction
 
 The demo uses synthetic data and an offline planner, with real B/C/D training and
 prediction. Live runs require the instructor dataset/configuration and a compliant
-model API configured locally. Image training is not yet supported by Part D.
+model API configured locally. The expanded D registry is integrated into A; optional
+frozen-image technical validation requires explicit deployment configuration and
+separate course clarification on pretrained weights. See [current integration acceptance](PARTD_INTEGRATION_20261129_ZH.md).
 
 Exact environment setup and test commands: [ENVIRONMENT.md](ENVIRONMENT.md).
 

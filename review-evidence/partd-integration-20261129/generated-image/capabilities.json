@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "selection_owner": "A",
+  "task_identity_lookup": false,
+  "models": [
+    {
+      "name": "frozen_vision",
+      "modalities": [
+        "image"
+      ],
+      "search_priority": "priority",
+      "details_command": "vision-capabilities",
+      "policy_command": "vision-suggest",
+      "constraints": [
+        "raw B image inputs; pre-provision pinned weights; keep backbone frozen",
+        "D owns weight-specific transforms; do not apply B's 64px preprocessor first"
+      ]
+    }
+  ],
+  "metrics": {
+    "accuracy": "maximize",
+    "balanced_accuracy": "maximize",
+    "f1_macro": "maximize",
+    "precision_macro": "maximize",
+    "recall_macro": "maximize",
+    "roc_auc": "maximize",
+    "log_loss": "minimize"
+  },
+  "text_preprocessing": {
+    "analyzer": [
+      "word",
+      "char",
+      "word_char"
+    ],
+    "combine": [
+      "concat",
+      "difference"
+    ],
+    "joint_fields": [
+      "max_features",
+      "min_df",
+      "lowercase",
+      "char_weight"
+    ],
+    "joint_constraints": "word_char uses fixed word [1,2]/char [3,5]; difference requires two ordered columns"
+  },
+  "runtime_path_fields": "A supplies actual paths from deployment config; model-generated paths are not needed",
+  "strategy_document": "ABC_HANDOFF.md",
+  "unavailable_models": []
+}

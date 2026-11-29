@@ -28,6 +28,25 @@ package builds from fetching a different build environment. Use a fresh venv so
 unrelated packages do not affect resolution. This lock is validated on Windows
 x86-64; other platforms still require their own installation verification.
 
+The November 29 integration adds CatBoost and its exact dependencies to the base
+lock while retaining all prior numerical-library versions. Optional frozen-image
+technical validation uses a separate CPU lock:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-vision.lock
+.\.venv\Scripts\python.exe scripts/check_environment.py --vision
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe partd/examples/prepare_vision_weights.py --weights-root runs/vision-weights --download
+$env:VISION_WEIGHTS_ROOT = (Resolve-Path runs/vision-weights).Path
+```
+
+The preparation command downloads only pinned official checkpoints and verifies
+their full hashes. Autonomous training/prediction never downloads weights. External
+pretrained weights still require course clarification before official use. Tests
+without VISION_WEIGHTS_ROOT skip real-checkpoint cases; such runs must not be
+reported as full vision acceptance. Native/image caches and artifacts must be
+regenerated for their exact source/environment; retain the integrity checks.
+
 The build backend is pinned to setuptools 84.2.1, matching the generator recorded
 by the original successful editable installation. Older setuptools 65.5.0 wrote
 path files that Python 3.11 could not decode in this Chinese Windows checkout;
