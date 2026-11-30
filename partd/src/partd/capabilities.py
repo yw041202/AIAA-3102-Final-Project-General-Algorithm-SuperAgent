@@ -42,6 +42,14 @@ def capabilities(modality=None):
         "details_command": "vision-capabilities", "policy_command": "vision-suggest",
         "constraints": ["raw B image inputs; pre-provision pinned weights; keep backbone frozen",
                         "D owns weight-specific transforms; do not apply B's 64px preprocessor first"]})
+    from .text_pair_pipeline import PARAMETERS
+    models.append({"name": "deberta_pair", "modalities": ["text"], "search_priority": "optional",
+        "planner_parameter_fields": PARAMETERS, "probabilities": "always", "optional_dependency": "requirements-deberta.txt",
+        "primary_metrics": ["accuracy"], "requires_explicit_configuration": "deberta",
+        "constraints": ["exactly two ordered raw text columns; binary label 1 means first text wins",
+                        "preprocess_options must be empty; D owns the tokenizer",
+                        "provision pinned small/base weights before running; GPU recommended for fine-tuning",
+                        "A owns candidate selection and final export; no task identity lookup"]})
     return deepcopy({"schema_version": 1, "selection_owner": "A", "task_identity_lookup": False,
         "models": [m for m in models if modality is None or modality in m["modalities"]], "metrics": DIRECTIONS,
         "text_preprocessing": {"analyzer": ["word", "char", "word_char"], "combine": ["concat", "difference"],

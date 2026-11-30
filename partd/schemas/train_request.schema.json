@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Part D train request v1 with optional frozen vision",
+  "title": "Part D train request v1 with optional vision and text-pair candidates",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -38,7 +38,8 @@
       "enum": [
         "numeric",
         "passthrough",
-        "partb"
+        "partb",
+        "text_pair"
       ]
     },
     "vision": {
@@ -74,6 +75,9 @@
         },
         {
           "$ref": "#/$defs/vision_model"
+        },
+        {
+          "$ref": "#/$defs/deberta_model"
         }
       ]
     },
@@ -103,8 +107,14 @@
         },
         {
           "$ref": "#/$defs/partb"
+        },
+        {
+          "$ref": "#/$defs/text_pair_csv"
         }
       ]
+    },
+    "deberta": {
+      "$ref": "#/$defs/deberta_deployment"
     }
   },
   "allOf": [
@@ -135,7 +145,8 @@
           "preprocessing": {
             "enum": [
               "numeric",
-              "passthrough"
+              "passthrough",
+              "text_pair"
             ]
           }
         }
@@ -167,6 +178,43 @@
         "not": {
           "required": [
             "vision"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model": {
+            "properties": {
+              "name": {
+                "const": "deberta_pair"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "deberta"
+        ],
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/partb"
+              },
+              {
+                "$ref": "#/$defs/text_pair_csv"
+              }
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "deberta"
           ]
         }
       }
@@ -356,6 +404,160 @@
         "preprocess_options": {
           "type": "object",
           "description": "B validates options for the selected modality."
+        }
+      }
+    },
+    "deberta_model": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "deberta_pair"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "enum": [
+                "small",
+                "base"
+              ]
+            },
+            "epochs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "batch_size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "eval_batch_size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gradient_accumulation": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_length": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "patience": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "learning_rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "weight_decay": {
+              "type": "number",
+              "minimum": 0
+            },
+            "warmup_ratio": {
+              "type": "number",
+              "minimum": 0
+            },
+            "swap_augmentation": {
+              "type": "boolean"
+            },
+            "symmetric_prediction": {
+              "type": "boolean"
+            },
+            "gradient_checkpointing": {
+              "type": "boolean"
+            },
+            "precision": {
+              "enum": [
+                "auto",
+                "fp32",
+                "fp16",
+                "bf16"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "text_pair_csv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "train_csv",
+        "validation_csv",
+        "text_columns",
+        "target_column"
+      ],
+      "properties": {
+        "source": {
+          "const": "text_pair_csv"
+        },
+        "train_csv": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation_csv": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "deberta_deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weights_root",
+        "pairwise_preference"
+      ],
+      "properties": {
+        "weights_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pairwise_preference": {
+          "const": true
+        },
+        "require_cuda": {
+          "type": "boolean",
+          "default": true
+        },
+        "fixture_only": {
+          "type": "boolean",
+          "default": false
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_wall_minutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
         }
       }
     }

@@ -9,3 +9,4 @@ review-evidence/partd-integration-20261129/** -text whitespace=cr-at-eol
 review-evidence/main-20261130/** -text whitespace=cr-at-eol
 requirements*.lock -text whitespace=cr-at-eol
 *.zip binary
+partd/src/partd/text_pair/*.json text eol=lf

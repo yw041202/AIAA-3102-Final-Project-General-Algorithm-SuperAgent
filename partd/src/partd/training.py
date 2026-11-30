@@ -27,12 +27,17 @@ def train(request_path):
         request = read_json(request_path)
         if not isinstance(request, dict) or request.get("schema_version") != 1:
             raise ValueError("request.schema_version must be 1")
-        allowed = {"schema_version", "task_id", "run_id", "experiment_id", "data", "model", "metrics", "seed", "preprocessing", "output_dir", "vision"}
+        allowed = {"schema_version", "task_id", "run_id", "experiment_id", "data", "model", "metrics", "seed", "preprocessing", "output_dir", "vision", "deberta"}
         if set(request) - allowed:
             raise ValueError(f"unknown request fields: {sorted(set(request) - allowed)}")
         if isinstance(request.get("model"), dict) and request["model"].get("name") == "frozen_vision":
             from .vision_pipeline import train_image
             return train_image(request_path)
+        if isinstance(request.get("model"), dict) and request["model"].get("name") == "deberta_pair":
+            from .text_pair_pipeline import train_pair
+            return train_pair(request_path)
+        if "deberta" in request:
+            raise ValueError("deberta settings require model.name=deberta_pair")
         if "vision" in request:
             raise ValueError("vision settings require model.name=frozen_vision")
         context = {name: identifier(request[name], name) for name in ("task_id", "run_id", "experiment_id")}

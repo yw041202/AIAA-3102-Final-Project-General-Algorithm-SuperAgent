@@ -1,8 +1,10 @@
 # Part D 训练验证与独立预测
 
-提供数值、B 表格/文本与可选冻结图像的单候选实验工具，完成训练、指定验证指标、模型保存加载及独立预测，并接入 C 执行器。A 决定实验配置、下一步动作和最终候选。图像和分类的角色分工统一见 [ABC_HANDOFF.md](ABC_HANDOFF.md)。
+提供数值、B 表格/文本、可选冻结图像及 DeBERTa 文本对的单候选实验工具，完成训练、指定验证指标、模型保存加载及独立预测，并接入 C 执行器。A 决定实验配置、下一步动作和最终候选。各类模型的角色分工统一见 [ABC_HANDOFF.md](ABC_HANDOFF.md)。
 
-图像入口沿用 train/predict，model.name=frozen_vision，可选 ResNet18 或 EfficientNet-B0，以及 LR/SVM 分类头。特征缓存、反馈、可调用搜索建议、权重来源和 A/B/C 对接见 [图像交付说明](VISION.md)。当前 A 版本还需接入图像分支；D/B/C 验收不等于完整 Agent 自主运行。
+图像入口沿用 train/predict，model.name=frozen_vision，可选 ResNet18 或 EfficientNet-B0，以及 LR/SVM 分类头。特征缓存、反馈、可调用搜索建议、权重来源和 A/B/C 对接见 [图像交付说明](VISION.md)。main 已包含 A 的图像接入；生成数据验收不等于课程任务的完整自主成绩。
+
+DeBERTa 同样沿用 train/predict，model.name=deberta_pair，支持 small/base、交换训练、对称预测和完整 tokenizer 保存。默认不向未配置的 A 任务开放，需要明确的有序文本偏好契约、可选环境及已校验权重。见 [文本对接口与部署](TEXT_PAIR.md)、[开发验证结果](TEXT_PAIR_RESULTS.md)；仓库不包含教师数据、预训练或微调权重。
 
 入口：[ABC 统一对接](ABC_HANDOFF.md)、[分类候选](CANDIDATES.md)、[图像接口与策略](VISION.md)、[通用交接](HANDOFF.md)、[分类发布验收](ACCEPTANCE_CLASSIFICATION.md)。原 [A 整合说明](A_QUICKSTART.md)、[节点清单](MILESTONES_20261117.md)、[V0.2 验收](ACCEPTANCE_20261117.md)、[图像验收](ACCEPTANCE_VISION.md) 保留对应版本的记录。
 

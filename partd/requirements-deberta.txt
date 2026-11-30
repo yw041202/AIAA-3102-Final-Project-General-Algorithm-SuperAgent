@@ -1,0 +1,9 @@
+# Install torch==2.6.0 with the CPU/CUDA build matching your deployment first.
+# Keep this optional extension separate from the team's base environment.
+-r requirements-partb.txt
+transformers==4.51.3
+tokenizers==0.21.1
+huggingface-hub==0.30.2
+safetensors==0.5.3
+sentencepiece==0.2.0
+protobuf==5.29.4
