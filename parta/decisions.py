@@ -9,7 +9,7 @@ MODELS = {m['name']: set(m['planner_parameter_fields']) for m in capabilities()[
 MODELS['frozen_vision'] = {'backbone', 'head', 'feature_scaling', 'preprocessing'}
 PREPROCESS = {
     'tabular': {'encoding', 'numeric_columns'},
-    'text': {'analyzer', 'ngram_range', 'max_features', 'min_df', 'lowercase', 'combine', 'char_weight'},
+    'text': {'analyzer', 'ngram_range', 'max_features', 'min_df', 'lowercase', 'combine', 'char_weight', 'style_features'},
     'image': set(),
 }
 
@@ -62,6 +62,7 @@ def decision_contract(modality, available=None):
                                'preprocess_options': options},
         'constraints': [
             'Native CatBoost/HGB: encoding=native and explicit numeric_columns; no generic scaling/SVD.',
+            'style_features: optional boolean (default false); append train-scaled raw-text counts/ratios once after TF-IDF.',
             'word_char: fixed word [1,2] and char [3,5]; omit ngram_range. char_weight applies only to word_char.',
             'ComplementNB requires nonnegative inputs: no difference, standard scaling or SVD.',
             'log_loss and multiclass roc_auc require probabilities: calibrate linear_svm or enable rbf_svm probability.',
@@ -141,6 +142,8 @@ def parse_decision(text, modality, available=None):
     _fields(model['params'], MODELS[model['name']], set(), 'model.params')
     _fields(decision['preprocess_options'], PREPROCESS[modality], set(), 'preprocess_options')
     options, params = decision['preprocess_options'], model['params']
+    if 'style_features' in options and type(options['style_features']) is not bool:
+        raise DecisionValidationError('invalid_style_features', 'preprocess_options.style_features', 'Use a JSON boolean true or false.')
     problem = None
     if model['name'] in {'catboost', 'hist_gradient_boosting'}:
         if options.get('encoding') != 'native' or 'numeric_columns' not in options:

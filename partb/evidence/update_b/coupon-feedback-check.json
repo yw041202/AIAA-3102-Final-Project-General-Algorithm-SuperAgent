@@ -1,0 +1,40 @@
+{
+  "feedback": {
+    "code": "invalid_numeric_columns",
+    "stage": "fit",
+    "invalid_columns": [
+      {
+        "column": "time",
+        "reason": "non_numeric_or_nonfinite",
+        "invalid_count": 8117,
+        "examples": [
+          "10PM",
+          "6PM",
+          "7AM"
+        ]
+      },
+      {
+        "column": "age",
+        "reason": "non_numeric_or_nonfinite",
+        "invalid_count": 1509,
+        "examples": [
+          "50plus",
+          "below21"
+        ]
+      },
+      {
+        "column": "expiration",
+        "reason": "non_numeric_or_nonfinite",
+        "invalid_count": 8117,
+        "examples": [
+          "1d",
+          "2h"
+        ]
+      }
+    ],
+    "suggestion": "During training, remove incompatible columns from numeric_columns and treat them as categorical. At transform, keep the fitted schema and investigate input drift; do not refit or silently coerce."
+  },
+  "corrected_rows": 8117,
+  "paid_calls": 0,
+  "train_only_profiles": true
+}

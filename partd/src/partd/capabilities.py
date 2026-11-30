@@ -45,7 +45,7 @@ def capabilities(modality=None):
     return deepcopy({"schema_version": 1, "selection_owner": "A", "task_identity_lookup": False,
         "models": [m for m in models if modality is None or modality in m["modalities"]], "metrics": DIRECTIONS,
         "text_preprocessing": {"analyzer": ["word", "char", "word_char"], "combine": ["concat", "difference"],
-            "joint_fields": ["max_features", "min_df", "lowercase", "char_weight"],
+            "joint_fields": ["max_features", "min_df", "lowercase", "char_weight", "style_features"],
             "joint_constraints": "word_char uses fixed word [1,2]/char [3,5]; difference requires two ordered columns"},
         "runtime_path_fields": "A supplies actual paths from deployment config; model-generated paths are not needed",
         "strategy_document": "ABC_HANDOFF.md"})

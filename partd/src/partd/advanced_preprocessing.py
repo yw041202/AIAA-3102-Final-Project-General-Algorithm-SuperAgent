@@ -11,6 +11,7 @@ from sklearn.preprocessing import Normalizer, OrdinalEncoder
 
 from partb import Preprocessor
 from partb.data import is_missing
+from partb.numeric import validate_numeric_columns
 
 
 class AdvancedPreprocessor(Preprocessor):
@@ -27,8 +28,12 @@ class AdvancedPreprocessor(Preprocessor):
             "sample_ids_sha256": hashlib.sha256(json.dumps(train.sample_ids.tolist()).encode()).hexdigest(),
             "config": self.config, "modality": self.modality}
         if self.backend == "word_char":
-            allowed = {"d_backend", "analyzer", "combine", "max_features", "min_df", "lowercase", "char_weight"}
+            allowed = {"d_backend", "analyzer", "combine", "max_features", "min_df", "lowercase", "char_weight", "style_features"}
             if set(self.config) - allowed: raise ValueError("unsupported combined TF-IDF settings")
+            self.style_enabled = self.config.get("style_features", False)
+            if type(self.style_enabled) is not bool:
+                raise ValueError("style_features must be a boolean")
+            self.combine = self.config.get("combine", "concat")
             self.parts = []
             for analyzer, ngrams in (("word", [1, 2]), ("char", [3, 5])):
                 options = {k: v for k, v in self.config.items() if k in {"combine", "max_features", "min_df", "lowercase"}}
@@ -38,12 +43,15 @@ class AdvancedPreprocessor(Preprocessor):
             if type(self.weight) not in {int, float} or not 0 < self.weight < float("inf"):
                 raise ValueError("char_weight must be finite and positive")
             self.normalizer = Normalizer()
+            if self.style_enabled:
+                self._fit_style(self._text_frame(train.x))
         else:
             if set(self.config) - {"numeric_columns", "encoding", "d_backend"}:
                 raise ValueError("native tabular processor accepts numeric_columns and encoding only")
             if self.config.get("encoding", "native") != "native":
                 raise ValueError("native boosting requires encoding=native, not onehot/ordinal preprocessing")
             self.numeric = self.config.get("numeric_columns", [])
+            validate_numeric_columns(train.x, self.numeric)
             if (not isinstance(self.numeric, list) or not all(isinstance(c, str) for c in self.numeric)
                     or len(set(self.numeric)) != len(self.numeric) or not set(self.numeric) <= set(self.columns)):
                 raise ValueError("invalid numeric columns")
@@ -62,6 +70,7 @@ class AdvancedPreprocessor(Preprocessor):
         return self
 
     def _native_frame(self, frame):
+        validate_numeric_columns(frame, self.numeric, stage="transform" if self.fitted else "fit")
         result = frame.copy()
         for column in self.categorical:
             result[column] = result[column].map(lambda v: "__MISSING__" if is_missing(v) else str(v))
@@ -74,7 +83,11 @@ class AdvancedPreprocessor(Preprocessor):
         self._validate(frame)
         if self.backend == "word_char":
             parts = [p.transform(frame) for p in self.parts]
-            return self.normalizer.transform(sparse.hstack([parts[0], parts[1] * self.weight], format="csr"))
+            result = self.normalizer.transform(sparse.hstack([parts[0], parts[1] * self.weight], format="csr"))
+            if getattr(self, "style_enabled", False):
+                styles = sparse.csr_matrix(self._style_frame(self._text_frame(frame)) / self.style_scale)
+                result = sparse.hstack([result, styles], format="csr", dtype=np.float32)
+            return result
         frame = self._native_frame(frame)
         return frame if self.backend == "catboost" else self.transformer.transform(frame)
 
