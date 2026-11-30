@@ -1,0 +1,52 @@
+{
+  "experiment_id": "experiment_004",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Word+char difference TF-IDF with logistic regression (0.693) remains best; linear SVM underperformed. Regularization strength is the main untuned axis for the winning feature set, so try stronger regularization (lower C) with the same word_char difference features to improve generalization.",
+    "model": {
+      "name": "logistic_regression",
+      "params": {
+        "C": 0.3,
+        "max_iter": 1000,
+        "solver": "liblinear",
+        "class_weight": null
+      }
+    },
+    "preprocess_options": {
+      "analyzer": "word_char",
+      "combine": "difference",
+      "char_weight": 0.5,
+      "max_features": 50000,
+      "min_df": 2,
+      "lowercase": true
+    }
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.6936170212765957
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 0.5630000000001019,
+      "validation_seconds": 0.015000000001236913,
+      "classifier": "LogisticRegression",
+      "has_probabilities": true,
+      "iterations": [
+        4
+      ],
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 26.32800000000134,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6936170212765957
+    },
+    "warnings": [],
+    "data_warnings": [],
+    "execution_status": "success"
+  },
+  "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\headlines\\main30\\experiment_004"
+}

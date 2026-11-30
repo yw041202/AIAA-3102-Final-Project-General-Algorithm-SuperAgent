@@ -1,0 +1,52 @@
+{
+  "main_commit": "0df5c575c3ebd0c7fe0fc813d485301133eb5e1a",
+  "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+  "python": "3.11.5",
+  "package_paths": "A/B/C/D explicitly loaded from main via PYTHONPATH; locked interpreter reused from integration-review-20261129",
+  "full_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "238",
+    "time": "1022.382",
+    "timestamp": "2026-11-30T15:18:13.301142+08:00",
+    "hostname": "yw-v-"
+  },
+  "tasks": {
+    "coupon": {
+      "run_id": "main30",
+      "selected_model": "hist_gradient_boosting",
+      "selected_experiment_id": "experiment_001",
+      "validation_accuracy": 0.7630541871921183,
+      "test_accuracy": 0.7698068584942845,
+      "n_predictions": 2537,
+      "calls": 4,
+      "new_cost_rmb": "0.024522",
+      "historical_ledger_entries_unchanged": true,
+      "no_new_uncertain_calls": true,
+      "prediction_sha256": "7081154f97e26747143f1bf0dab2347e253efa18d32ef905cf165da807a2f345",
+      "independent_predictions_byte_identical": true,
+      "stop_reason": "patience",
+      "successful_experiments": 4,
+      "official_result": false
+    },
+    "headlines": {
+      "run_id": "main30",
+      "selected_model": "logistic_regression",
+      "selected_experiment_id": "experiment_004",
+      "validation_accuracy": 0.6936170212765957,
+      "test_accuracy": 0.6698638613861386,
+      "n_predictions": 3232,
+      "calls": 6,
+      "new_cost_rmb": "0.029112",
+      "historical_ledger_entries_unchanged": true,
+      "no_new_uncertain_calls": true,
+      "prediction_sha256": "eb4873d4411624ebca1e855cd01b2c5fc2bdb516477a3b60ddadf1b1d302def8",
+      "independent_predictions_byte_identical": true,
+      "stop_reason": "max_steps",
+      "successful_experiments": 6,
+      "official_result": false
+    }
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Initial baseline on paired headlines: use difference of the two ordered headline columns with word n-grams in a logistic regression, which suits binary headline-pair matching well.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "combine": "difference",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.125,
+          "validation_seconds": 0.0,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 7.29700000000048,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Baseline difference-based word features converged quickly and gave 0.677 accuracy; capture character-level overlap cues (misspellings, punctuation, paraphrases) with word_char features while staying with the fast linear baseline before trying other models.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "combine": "difference",
+          "char_weight": 0.5,
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6925531914893617
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.8119999999998981,
+          "validation_seconds": 0.01599999999962165,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 27.375,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6925531914893617
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Word+char difference features improved accuracy to 0.693. A stronger linear classifier with higher C and calibrated probability-free linear SVM often separates sparse TF-IDF features better than logistic regression, and it is the priority model for text.",
+        "model": {
+          "name": "linear_svm",
+          "params": {
+            "C": 1.0,
+            "max_iter": 5000,
+            "tol": 0.0001,
+            "class_weight": null,
+            "calibrate": false
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "combine": "difference",
+          "char_weight": 0.5,
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6840425531914893
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 1.25,
+          "validation_seconds": 0.014999999999417923,
+          "classifier": "LinearSVC",
+          "has_probabilities": false,
+          "iterations": 39,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 26.0,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6840425531914893
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Word+char difference TF-IDF with logistic regression (0.693) remains best; linear SVM underperformed. Regularization strength is the main untuned axis for the winning feature set, so try stronger regularization (lower C) with the same word_char difference features to improve generalization.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "combine": "difference",
+          "char_weight": 0.5,
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6936170212765957
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.5630000000001019,
+          "validation_seconds": 0.015000000001236913,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 26.32800000000134,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6936170212765957
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Word_char difference features with logistic regression are the best so far (0.6936 at C=0.3). Mining more n-gram vocabulary via a lower min_df (1) and larger feature cap could surface rarer discriminative cues for the same well-behaved linear model, testing whether vocabulary coverage is the current bottleneck before trying heavier models.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "combine": "difference",
+          "char_weight": 0.5,
+          "max_features": 100000,
+          "min_df": 1,
+          "lowercase": true
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6851063829787234
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.625,
+          "validation_seconds": 0.015000000001236913,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 29.484999999998763,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6851063829787234
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_006",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Best result so far is word_char difference TF-IDF with logistic regression at C=0.3 (0.6936); lower C=0.3 helped and min_df=1/more features hurt. With one step left, combine the winning feature set with a stronger regularization sweep in the productive direction (C=0.1) plus balanced class weighting is risky; instead try the priority random_forest is unlikely to beat sparse linear, so stay with the best-behaved model and tune C slightly lower to squeeze generalization.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.1,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "combine": "difference",
+          "char_weight": 0.5,
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6776595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.375,
+          "validation_seconds": 0.014999999999417923,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            3
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 24.26599999999962,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6776595744680851
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    }
+  ],
+  "best": {
+    "experiment_id": "experiment_004",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Word+char difference TF-IDF with logistic regression (0.693) remains best; linear SVM underperformed. Regularization strength is the main untuned axis for the winning feature set, so try stronger regularization (lower C) with the same word_char difference features to improve generalization.",
+      "model": {
+        "name": "logistic_regression",
+        "params": {
+          "C": 0.3,
+          "max_iter": 1000,
+          "solver": "liblinear",
+          "class_weight": null
+        }
+      },
+      "preprocess_options": {
+        "analyzer": "word_char",
+        "combine": "difference",
+        "char_weight": 0.5,
+        "max_features": 50000,
+        "min_df": 2,
+        "lowercase": true
+      }
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6936170212765957
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 0.5630000000001019,
+        "validation_seconds": 0.015000000001236913,
+        "classifier": "LogisticRegression",
+        "has_probabilities": true,
+        "iterations": [
+          4
+        ],
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 26.32800000000134,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6936170212765957
+      },
+      "warnings": [],
+      "data_warnings": [],
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\headlines\\main30\\experiment_004"
+  },
+  "stale": 2
+}

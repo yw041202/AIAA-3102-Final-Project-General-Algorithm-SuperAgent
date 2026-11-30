@@ -1,0 +1,8 @@
+{
+  "split": "test",
+  "metric": "accuracy",
+  "value": 0.7698068584942845,
+  "n_samples": 2537,
+  "selected_experiment_id": "experiment_001",
+  "used_for_selection": false
+}

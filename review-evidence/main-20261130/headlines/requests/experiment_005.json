@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "headlines",
+  "run_id": "main30",
+  "experiment_id": "experiment_005",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb\\configs\\headlines.json",
+    "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\final_project_tasks\\final_project_tasks\\headlines_ctr_clean",
+    "partb_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb",
+    "preprocess_options": {
+      "analyzer": "word_char",
+      "combine": "difference",
+      "char_weight": 0.5,
+      "max_features": 100000,
+      "min_df": 1,
+      "lowercase": true
+    }
+  },
+  "model": {
+    "name": "logistic_regression",
+    "params": {
+      "C": 0.3,
+      "max_iter": 1000,
+      "solver": "liblinear",
+      "class_weight": null
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": []
+  },
+  "preprocessing": "partb",
+  "output_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts"
+}

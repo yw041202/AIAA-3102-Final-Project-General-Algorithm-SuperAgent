@@ -1,35 +1,137 @@
-# AIAA3102-Final Project-General Algorithm SuperAgent
-Autonomous LLM-powered SuperAgent for end-to-end algorithm development on unseen classification tasks — data analysis, solution design, experimentation, and iterative refinement with logged, reproducible runs.
+# AIAA3102 — General Algorithm SuperAgent
 
-## Integrated entry point (Part A)
+A course project for autonomous classification development: inspect task data, plan experiments with an LLM, train and validate candidates, improve from results or failures, and export a selected model, preprocessing, predictions and usage records through one entry point.
 
-See [Part A setup, execution and architecture](parta/README.md),
-[integration review and plan](parta/REVIEW_AND_PLAN_ZH.md), and
-[verification results](parta/VERIFICATION.md).
+**Latest verified main:** `0df5c575c3ebd0c7fe0fc813d485301133eb5e1a` (2026-11-30). **238 tests passed**, and both released tasks completed fresh autonomous runs. Scores below are recorded outcomes for identified runs, not guaranteed results for every execution.
 
-Released-task live runs completed on 2026-11-22: coupon test accuracy **75.13%**,
-headlines **65.84%**, with **142 passing tests**. See [results, saved model bundles,
-execution evidence and cross-review instructions](parta/LIVE_RESULTS_ZH.md).
+## Team and responsibilities
+
+| Part | Member | Main responsibilities | Module |
+|---|---|---|---|
+| **A — Agent planning and integration** | **Yingwen PENG** · [@yw041202](https://github.com/yw041202) | Unified entry point; LLM planning and configuration validation; scheduling and feedback; stopping, validation-based selection, export and integration verification. | [parta](parta/README.md) |
+| **B — Data and preprocessing** | **Anqi ZHAO** · [@azhao258](https://github.com/azhao258) | Dataset loading and auditing; split and label/ID checks; train-only preprocessing; saved transformations and prediction-input handling. | [partb](partb/README.md) |
+| **C — LLM, execution and accounting** | **Yilin WU** · [@ywu044](https://github.com/ywu044) | Model API access; persistent token/cost accounting and budget limits; subprocess execution, timeouts, structured logs and credential isolation. | [partc](partc/README.md) |
+| **D — Training, evaluation and prediction** | **Wenjun LU** · [@Capry26](https://github.com/Capry26) | Candidate registry; training and metrics; native categorical/joint-text adapters; optional frozen-image pipeline; model save/load and independent prediction. | [partd](partd/README.md) |
+
+Each member documents and explains their own technical work, contributes tests and cross-review, and collaborates on the shared report, presentation and AI usage statement. D's model-specific adapters build on B's data interfaces; A orchestrates the tools and owns final selection. See the [A/B/C/D handoff](partd/ABC_HANDOFF.md).
+
+## System overview
+
+```mermaid
+flowchart LR
+    Task[Task configuration] --> Data[B: development data audit]
+    Data --> Plan[A via C: LLM experiment plan]
+    Plan --> Check[A: validate configuration]
+    Check --> Train[C executes D: train and validate]
+    Train --> Feedback[Validation results or errors]
+    Feedback --> Plan
+    Feedback --> Select[A: stop and select by validation]
+    Select --> Predict[Export model and preprocessing; predict]
+    Predict --> Test[Optional final test evaluation]
+```
+
+- **Tabular:** LR/RF, linear/RBF SVM, ComplementNB, MLP, Gradient Boosting, CatBoost and HistGradientBoosting, subject to input and metric constraints.
+- **Text:** word, character or joint word/character TF-IDF; concatenation or ordered two-text difference; compatible classifiers selected by the Agent.
+- **Images:** optional frozen ResNet18/EfficientNet-B0 features with classification heads. Requires explicit local settings and verified weights.
+
+A discovers D's available capabilities and receives training warnings, failure stages, timings and cache feedback. It generates structured configurations, not arbitrary executable training code, and does not select solutions by dataset name.
+
+Default released-task settings: `max_steps=6`, `patience=3`, local estimator `seed=42`, zero automatic client retries and a cumulative **RMB 20 per-task** model-usage limit. Preprocessing fits training data only. Selection uses validation results; test labels are read only after the selected model and predictions are fixed. Automatic final test scoring currently implements accuracy; other supported primary metrics can guide validation search with `final_evaluation=false`.
+
+## Released tasks
+
+| Task | Input and objective | Train / validation / test | Required final metric |
+|---|---|---:|---|
+| Coupon | 21 coupon, driver and context features; predict accept/decline | 8,117 / 2,030 / 2,537 | Accuracy |
+| Headlines | Two headlines; predict which had higher observed A/B-test click-through rate | 8,301 / 940 / 3,232 | Accuracy |
+
+Instructor data are not distributed here. Configure their local paths using [coupon.released.json](parta/configs/coupon.released.json) or [headlines.released.json](parta/configs/headlines.released.json).
+
+## Recorded autonomous results
+
+Both run groups below use the **same production source**, SHA-256 `5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e`. Implementation commit `642aa83` was merged into main as `0df5c57`. Models were selected by validation accuracy within each run; test scores did not select experiments or determine which run to display.
+
+| Date / run ID | Task | Automatically selected model | Validation accuracy | Final test accuracy | LLM calls / run cost (RMB) |
+|---|---|---|---:|---:|---:|
+| 2026-11-29 / `integration29` | Coupon | HGB | 75.7143% | 76.6259% | 5 / 0.031481 |
+| 2026-11-29 / `integration29` | Headlines | Joint word/character difference + LR | 69.7872% | 67.0173% | 6 / 0.028938 |
+| 2026-11-30 / `main30` | Coupon | HGB | 76.3054% | 76.9807% | 4 / 0.024522 |
+| 2026-11-30 / `main30` | Headlines | Joint word/character difference + LR | 69.3617% | 66.9864% | 6 / 0.029112 |
+
+The latest runs produced **2,537 / 3,232 predictions**, respectively. Independent processes reloaded both saved models and produced byte-identical prediction CSVs. November 30 verification incurred **10 calls / RMB 0.053634**; historical ledger entries and uncertain reservations were preserved, with no new uncertain calls. These are course-accounted costs, not verified provider account deductions.
+
+- [November 30 main verification, models, logs and test evidence](review-evidence/main-20261130/README.md)
+- [November 29 integration report](PARTD_INTEGRATION_20261129_ZH.md) and [archived evidence](review-evidence/partd-integration-20261129)
+
+These completed engineering verification runs retain `official_result=false` until the team confirms its final submission. Earlier results remain attached to their original versions. Two repetitions are not a statistical benchmark or evidence of the best achievable score.
+
+### Why can a fresh run produce different results?
+
+1. **Reloading a saved model:** with the same inputs and locked environment, the tested artifacts reproduce identical predictions. This reuses the model and fitted preprocessing without planning or retraining.
+2. **Starting a new SuperAgent run:** the LLM may propose different models, parameters or experiment sequences, changing stopping, cost and predictions. The current planner sets neither an explicit LLM temperature nor a provider seed. The local training seed of 42 does not control the remote LLM. The runs above selected different parameters despite identical production source; a new run may differ, but need not differ every time.
+
+Describe a score as **“observed final test accuracy for the specified run and version”**, not as guaranteed accuracy. Use development data to compare changes; do not use test scores to select a winning run or steer further tuning. Preserve all run IDs, decisions, configurations and cumulative usage records.
+
+## Setup and execution
+
+Use **64-bit CPython 3.11.5**. The base lock pins 46 packages; optional CPU vision support adds 9 separately pinned packages. Windows is the verified platform; other environments require their own checks. Full instructions: [ENVIRONMENT.md](ENVIRONMENT.md).
 
 ```powershell
-python -m venv .venv  # CPython 3.11.5 for saved-model reproduction
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe -m pip install --no-build-isolation -r requirements.txt
 .\.venv\Scripts\python.exe scripts/check_environment.py
-.\.venv\Scripts\python.exe run_superagent.py demo --output runs/demo-tabular
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-The demo uses synthetic data and an offline planner, with real B/C/D training and
-prediction. Live runs require the instructor dataset/configuration and a compliant
-model API configured locally. The expanded D registry is integrated into A; optional
-frozen-image technical validation requires explicit deployment configuration and
-separate course clarification on pretrained weights. See [current integration acceptance](PARTD_INTEGRATION_20261129_ZH.md).
+Offline demos use generated data and a deterministic test planner, with real B/C/D training and prediction and no paid LLM calls. Each output directory must be new:
 
-Exact environment setup and test commands: [ENVIRONMENT.md](ENVIRONMENT.md).
+```powershell
+.\.venv\Scripts\python.exe run_superagent.py demo --output runs/demo-tabular --modality tabular
+.\.venv\Scripts\python.exe run_superagent.py demo --output runs/demo-text --modality text
+```
 
-## Group Members:
+For live execution, prepare a task configuration from the examples, set dataset paths and choose a **new `run_id`**. Relative paths resolve against the configuration file's directory. Retain the existing `task_id` and shared `output_root` so spending continues accumulating. Existing run directories cannot be overwritten.
 
-* Anqi ZHAO
-* Wenjun LU
-* Yilin WU
-* Yingwen PENG
+Store the API key locally as `AIAA3102_API_KEY`; never put it in task JSON or Git. The public [school API settings](parta/configs/hkust.env.example) contain no key. See [API setup](parta/HKUST_API_ZH.md).
+
+```powershell
+# Replace the placeholder with your prepared task configuration.
+.\.venv\Scripts\python.exe run_superagent.py run --config <task-config.json> --env-file parta/configs/hkust.env.example
+```
+
+Runs save configurations, capabilities, data audit, decisions, requests/results, execution and LLM logs, selected model/preprocessing, predictions and summary. The ledger is at `output_root/budget/ledger.json`. **Do not delete or relocate it to reset spending.** Run tasks serially against this ledger. Unknown usage/provider failures retain conservative reservations and stop further calls.
+
+To reproduce predictions, extract the recorded run's `final_model.zip`, keep its files together, and use the same environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m partd predict --artifact <extracted-model-directory> --data-root <dataset-directory> --output <new-predictions.csv>
+```
+
+## Tests and verification
+
+Latest main verification: **238 passed, 0 failed, 0 errors, 0 skipped** on 2026-11-30. Coverage includes data isolation, planner validation/recovery, budget persistence, key isolation, subprocess failures/timeouts, candidate training, image cache integrity, model loading and independent prediction.
+
+```powershell
+$env:PARTB_ROOT = (Resolve-Path partb).Path
+$env:PARTC_ROOT = (Resolve-Path partc).Path
+New-Item -ItemType Directory -Force runs | Out-Null
+# For full image coverage, first follow ENVIRONMENT.md to install the vision
+# lock and provision both verified checkpoints, then set VISION_WEIGHTS_ROOT.
+.\.venv\Scripts\python.exe -m pytest parta/tests partb/tests partc/tests partd/tests --import-mode=importlib --basetemp=runs/tests -q -o addopts=
+```
+
+Pytest clears its base directory; keep it separate from experiments and ledgers. Image tests skip without optional dependencies/weights, so a reduced run is not full image acceptance. Windows timeout tests need permission to terminate their own child processes. Autonomous training/prediction never downloads checkpoints.
+
+## Submission and documentation
+
+Course deliverables include source and a unified entry point, environment instructions, runnable final solutions and predictions, `report.pdf`, execution/usage logs, a shared presentation and an AI usage statement. Formal reported results must come from the same final submitted Agent version. If execution-affecting code/configuration changes, rerun the full autonomous workflow and retain previous evidence under its original version.
+
+- [Part A architecture and operating details](parta/README.md)
+- [D integration and cross-review](PARTD_INTEGRATION_20261129_ZH.md)
+- [Configuration feedback and historical ledger reconciliation](PLANNER_FEEDBACK_AND_LEDGER_20261127_ZH.md)
+- [Budget, key isolation and environment fixes](FIXES_20261126_ZH.md)
+
+External visual-weight eligibility and dated pricing evidence require team/course confirmation. B's separately reported calls remain pending original-log verification; local verified ledgers do not claim to cover every member's independent usage. No arbitrary-code sandbox, parallel ledger service or automatic resume is claimed.
+
+AI tools, including Codex, assisted development, integration, tests and documentation. Every member remains responsible for understanding the system and disclosing their AI usage in the shared submission.

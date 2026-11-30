@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "coupon",
+  "run_id": "main30",
+  "experiment_id": "experiment_004",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb\\configs\\coupon.json",
+    "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\final_project_tasks\\final_project_tasks\\in_vehicle_coupon_recommendation",
+    "partb_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb",
+    "preprocess_options": {
+      "encoding": "native",
+      "numeric_columns": []
+    }
+  },
+  "model": {
+    "name": "hist_gradient_boosting",
+    "params": {
+      "max_iter": 400,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 63,
+      "max_depth": null,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.5,
+      "early_stopping": false,
+      "class_weight": null
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": []
+  },
+  "preprocessing": "partb",
+  "output_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts"
+}

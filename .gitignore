@@ -16,3 +16,5 @@ data/
 !review-evidence/feedback-20261127/**/logs/execution.jsonl
 !review-evidence/partd-integration-20261129/**/logs/
 !review-evidence/partd-integration-20261129/**/logs/execution.jsonl
+!review-evidence/main-20261130/**/logs/
+!review-evidence/main-20261130/**/logs/execution.jsonl
