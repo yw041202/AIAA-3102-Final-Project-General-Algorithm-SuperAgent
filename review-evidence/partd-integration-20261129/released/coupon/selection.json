@@ -1,0 +1,61 @@
+{
+  "experiment_id": "experiment_002",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Previous run failed during data preparation because a categorical time column like '10PM' was parsed as numeric. Switching to a tree model with native encoding and explicitly listing only truly numeric columns (temperature, time) — but time is '10PM' style, so it must be categorical. However native HGB derives categorical positions from D; declaring numeric_columns as only truly continuous columns avoids the parse error. Since time strings cannot be numeric, I list temperature and distance columns as numeric and let the rest be native categorical.",
+    "model": {
+      "name": "hist_gradient_boosting",
+      "params": {
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "early_stopping": true,
+        "n_iter_no_change": 20,
+        "class_weight": null
+      }
+    },
+    "preprocess_options": {
+      "encoding": "native",
+      "numeric_columns": [
+        "temperature",
+        "toCoupon_GEQ5min",
+        "toCoupon_GEQ15min",
+        "toCoupon_GEQ25min",
+        "direction_same",
+        "direction_opp"
+      ]
+    }
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7571428571428571
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 1.1560000000172295,
+      "validation_seconds": 0.03200000000651926,
+      "classifier": "HistGradientBoostingClassifier",
+      "has_probabilities": true,
+      "iterations": 292,
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 2.875,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7571428571428571
+    },
+    "warnings": [
+      "{'category': 'UserWarning', 'message': 'Could not find the number of physical cores for the following reason:\\n[WinError 2] 系统找不到指定的文件。\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.'}"
+    ],
+    "data_warnings": [
+      "Shared input rows detected; official splits were preserved."
+    ],
+    "execution_status": "success"
+  },
+  "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\integration29\\experiment_002"
+}

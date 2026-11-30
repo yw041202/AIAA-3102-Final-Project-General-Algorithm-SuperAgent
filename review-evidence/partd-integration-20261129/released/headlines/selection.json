@@ -1,0 +1,51 @@
+{
+  "experiment_id": "experiment_006",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Best remains LR word_char difference at 0.6936 (C=0.3). With one round left, a slight C adjustment in the same winning representation is the highest-value, low-risk probe, since difference encoding consistently beat concat and char features helped.",
+    "model": {
+      "name": "logistic_regression",
+      "params": {
+        "C": 0.5,
+        "max_iter": 1000,
+        "solver": "liblinear"
+      }
+    },
+    "preprocess_options": {
+      "analyzer": "word_char",
+      "max_features": 50000,
+      "min_df": 2,
+      "lowercase": true,
+      "combine": "difference",
+      "char_weight": 0.5
+    }
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.6978723404255319
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 0.3279999999795109,
+      "validation_seconds": 0.01600000000325963,
+      "classifier": "LogisticRegression",
+      "has_probabilities": true,
+      "iterations": [
+        4
+      ],
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 9.03200000000652,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6978723404255319
+    },
+    "warnings": [],
+    "data_warnings": [],
+    "execution_status": "success"
+  },
+  "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\headlines\\integration29\\experiment_006"
+}

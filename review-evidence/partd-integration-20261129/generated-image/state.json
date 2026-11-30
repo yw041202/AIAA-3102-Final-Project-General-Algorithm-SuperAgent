@@ -1,0 +1,150 @@
+{
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Generated-data integration check",
+        "model": {
+          "name": "frozen_vision",
+          "params": {
+            "head": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1
+              }
+            }
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.005453200021293014,
+          "validation_seconds": 0.0014782999642193317,
+          "has_probabilities": true,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 10.150861100002658,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 1.0
+        },
+        "warnings": [
+          "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+        ],
+        "data_warnings": [],
+        "cache": {
+          "hit": false,
+          "seconds": 1.51992320001591
+        },
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Generated-data integration check",
+        "model": {
+          "name": "frozen_vision",
+          "params": {
+            "head": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 0.1
+              }
+            }
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.011642700002994388,
+          "validation_seconds": 0.0020987000316381454,
+          "has_probabilities": true,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 8.652272100036498,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 1.0
+        },
+        "warnings": [
+          "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+        ],
+        "data_warnings": [],
+        "cache": {
+          "hit": true,
+          "seconds": 0.020683700044173747
+        },
+        "execution_status": "success"
+      }
+    }
+  ],
+  "best": {
+    "experiment_id": "experiment_001",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Generated-data integration check",
+      "model": {
+        "name": "frozen_vision",
+        "params": {
+          "head": {
+            "name": "logistic_regression",
+            "params": {
+              "C": 1
+            }
+          }
+        }
+      },
+      "preprocess_options": {}
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 1.0
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 0.005453200021293014,
+        "validation_seconds": 0.0014782999642193317,
+        "has_probabilities": true,
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 10.150861100002658,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "warnings": [
+        "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+      ],
+      "data_warnings": [],
+      "cache": {
+        "hit": false,
+        "seconds": 1.51992320001591
+      },
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\runs\\t\\img0\\out\\artifacts\\generated_image\\offline\\experiment_001\\model"
+  },
+  "stale": 1
+}

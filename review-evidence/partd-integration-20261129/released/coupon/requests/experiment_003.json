@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "task_id": "coupon",
+  "run_id": "integration29",
+  "experiment_id": "experiment_003",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\partb\\configs\\coupon.json",
+    "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\final_project_tasks\\final_project_tasks\\in_vehicle_coupon_recommendation",
+    "partb_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\partb",
+    "preprocess_options": {
+      "encoding": "native",
+      "numeric_columns": [
+        "temperature",
+        "toCoupon_GEQ5min",
+        "toCoupon_GEQ15min",
+        "toCoupon_GEQ25min",
+        "direction_same",
+        "direction_opp"
+      ]
+    }
+  },
+  "model": {
+    "name": "catboost",
+    "params": {
+      "iterations": 500,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3.0,
+      "boosting_type": "Plain",
+      "max_ctr_complexity": 2,
+      "random_strength": 1.0,
+      "thread_count": 4
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": []
+  },
+  "preprocessing": "partb",
+  "output_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts"
+}

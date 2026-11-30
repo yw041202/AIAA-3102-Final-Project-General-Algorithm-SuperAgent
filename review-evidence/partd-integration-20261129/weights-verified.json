@@ -1,0 +1,1 @@
+[{"backbone": "resnet18", "file": "resnet18-f37072fd.pth", "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec", "status": "verified"}, {"backbone": "efficientnet_b0", "file": "efficientnet_b0_rwightman-7f5810bc.pth", "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934", "status": "verified"}]

@@ -1,0 +1,363 @@
+{
+  "status": "success",
+  "task_id": "coupon",
+  "run_id": "integration29",
+  "offline": false,
+  "official_result": false,
+  "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+  "run_directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\integration29",
+  "stop_reason": "patience",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "error",
+      "error": "{\"type\": \"ValueError\", \"message\": \"Unable to parse string \\\"10PM\\\" at position 0\"}",
+      "training_feedback": {
+        "elapsed_seconds": 0.9690000000409782,
+        "stage": "data_preparation",
+        "error": "{'type': 'ValueError', 'message': 'Unable to parse string \"10PM\" at position 0'}",
+        "execution_status": "error"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Previous run failed during data preparation because a categorical time column like '10PM' was parsed as numeric. Switching to a tree model with native encoding and explicitly listing only truly numeric columns (temperature, time) — but time is '10PM' style, so it must be categorical. However native HGB derives categorical positions from D; declaring numeric_columns as only truly continuous columns avoids the parse error. Since time strings cannot be numeric, I list temperature and distance columns as numeric and let the rest be native categorical.",
+        "model": {
+          "name": "hist_gradient_boosting",
+          "params": {
+            "max_iter": 300,
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "early_stopping": true,
+            "n_iter_no_change": 20,
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "encoding": "native",
+          "numeric_columns": [
+            "temperature",
+            "toCoupon_GEQ5min",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ]
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7571428571428571
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 1.1560000000172295,
+          "validation_seconds": 0.03200000000651926,
+          "classifier": "HistGradientBoostingClassifier",
+          "has_probabilities": true,
+          "iterations": 292,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.875,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7571428571428571
+        },
+        "warnings": [
+          "{'category': 'UserWarning', 'message': 'Could not find the number of physical cores for the following reason:\\n[WinError 2] 系统找不到指定的文件。\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.'}"
+        ],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "HGB native baseline reached 0.757 accuracy. CatBoost with native categorical handling and ordered CTRs typically improves on this dataset; try it with a moderate depth and learning rate while keeping the same native numeric column set that avoided the parse error.",
+        "model": {
+          "name": "catboost",
+          "params": {
+            "iterations": 500,
+            "depth": 6,
+            "learning_rate": 0.05,
+            "l2_leaf_reg": 3.0,
+            "boosting_type": "Plain",
+            "max_ctr_complexity": 2,
+            "random_strength": 1.0,
+            "thread_count": 4
+          }
+        },
+        "preprocess_options": {
+          "encoding": "native",
+          "numeric_columns": [
+            "temperature",
+            "toCoupon_GEQ5min",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ]
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7330049261083744
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 47.23399999999674,
+          "validation_seconds": 0.031000000017229468,
+          "classifier": "FlatCatBoostClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 48.64100000000326,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7330049261083744
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "HGB native baseline (0.757) beat CatBoost (0.733) and CatBoost was slow. Try an untuned tree ensemble alternative with onehot encoding on this mixed categorical tabular data; random forest is a robust baseline that handles categoricals after onehot and may match or exceed HGB. Using onehot encoding avoids the numeric parsing error from experiment_001, with numeric_columns left empty since all columns are low-cardinality categorical/ordinal.",
+        "model": {
+          "name": "random_forest",
+          "params": {
+            "n_estimators": 400,
+            "max_depth": null,
+            "min_samples_leaf": 5,
+            "max_features": "sqrt",
+            "class_weight": null,
+            "n_jobs": -1
+          }
+        },
+        "preprocess_options": {
+          "encoding": "onehot",
+          "numeric_columns": []
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7320197044334975
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 1.6570000000065193,
+          "validation_seconds": 0.18700000003445894,
+          "classifier": "RandomForestClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 3.89000000001397,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7320197044334975
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "HGB native (0.757) remains best; CatBoost and random forest underperformed. A tuned HGB variant is the most promising next step: increase regularization slightly, use more leaves and a lower learning rate with early stopping to refine the top model.",
+        "model": {
+          "name": "hist_gradient_boosting",
+          "params": {
+            "max_iter": 500,
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 63,
+            "min_samples_leaf": 30,
+            "l2_regularization": 3.0,
+            "early_stopping": true,
+            "n_iter_no_change": 30,
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "encoding": "native",
+          "numeric_columns": [
+            "temperature",
+            "toCoupon_GEQ5min",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ]
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7448275862068966
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 2.844000000040978,
+          "validation_seconds": 0.1559999999590218,
+          "classifier": "HistGradientBoostingClassifier",
+          "has_probabilities": true,
+          "iterations": 366,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 4.5,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7448275862068966
+        },
+        "warnings": [
+          "{'category': 'UserWarning', 'message': 'Could not find the number of physical cores for the following reason:\\n[WinError 2] 系统找不到指定的文件。\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.'}"
+        ],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      }
+    }
+  ],
+  "budget": {
+    "task_id": "coupon",
+    "budget_rmb": "20",
+    "spent_rmb": "0.050726",
+    "held_reserved_rmb": "0.014576",
+    "available_rmb": "19.934698",
+    "calls": 15,
+    "settled": 14,
+    "uncertain": 1,
+    "errors": 1,
+    "over_budget": false
+  },
+  "selected": {
+    "experiment_id": "experiment_002",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Previous run failed during data preparation because a categorical time column like '10PM' was parsed as numeric. Switching to a tree model with native encoding and explicitly listing only truly numeric columns (temperature, time) — but time is '10PM' style, so it must be categorical. However native HGB derives categorical positions from D; declaring numeric_columns as only truly continuous columns avoids the parse error. Since time strings cannot be numeric, I list temperature and distance columns as numeric and let the rest be native categorical.",
+      "model": {
+        "name": "hist_gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 20,
+          "l2_regularization": 1.0,
+          "early_stopping": true,
+          "n_iter_no_change": 20,
+          "class_weight": null
+        }
+      },
+      "preprocess_options": {
+        "encoding": "native",
+        "numeric_columns": [
+          "temperature",
+          "toCoupon_GEQ5min",
+          "toCoupon_GEQ15min",
+          "toCoupon_GEQ25min",
+          "direction_same",
+          "direction_opp"
+        ]
+      }
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7571428571428571
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 1.1560000000172295,
+        "validation_seconds": 0.03200000000651926,
+        "classifier": "HistGradientBoostingClassifier",
+        "has_probabilities": true,
+        "iterations": 292,
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 2.875,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7571428571428571
+      },
+      "warnings": [
+        "{'category': 'UserWarning', 'message': 'Could not find the number of physical cores for the following reason:\\n[WinError 2] 系统找不到指定的文件。\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.'}"
+      ],
+      "data_warnings": [
+        "Shared input rows detected; official splits were preserved."
+      ],
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\integration29\\experiment_002"
+  },
+  "final_model": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\integration29\\final_model",
+  "prediction": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "n_predictions": 2537,
+    "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\integration29\\predictions.csv",
+    "metadata_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\integration29\\predictions.csv.metadata.json",
+    "source_experiment_id": "experiment_002",
+    "classes": [
+      0,
+      1
+    ],
+    "probability_columns": {},
+    "input_sha256": "00087144709da48364606509340535352bdfda4800437f0a5f6b5c1b1d9e75a5",
+    "input_source": "partb",
+    "input_hash_kind": "features_and_ids",
+    "split": "test",
+    "preprocessor_sha256": "a666de22c587839f64b1441b04e4169860a7574f61e11f1bfc14bf4734b5726c",
+    "partb_source_sha256": "0dad32bb325c4d26aedf44d61643acf37724ac75f1fdb3833f0f55280548d160",
+    "model_sha256": "667f5af5345f11323b59b4f490b52fdd3435a4a7fe321c9ac012393be494cdc6",
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "final_evaluation": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.7662593614505321,
+    "n_samples": 2537,
+    "selected_experiment_id": "experiment_002",
+    "used_for_selection": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "image_task",
+  "run_id": "technical_001",
+  "data_config": "../../runs/image_inputs/config.json",
+  "data_root": "../../runs/image_inputs",
+  "output_root": "../../runs/image_acceptance",
+  "budget_rmb": "20",
+  "llm_model": "DeepSeek-V4.1-Flash",
+  "max_steps": 6,
+  "patience": 3,
+  "seed": 42,
+  "execution_timeout": 600,
+  "max_tokens": 2048,
+  "final_evaluation": false,
+  "vision": {
+    "weights_root": "../../runs/vision-weights",
+    "cache_dir": "../../runs/image_acceptance/cache",
+    "batch_size": 16,
+    "threads": 2
+  }
+}

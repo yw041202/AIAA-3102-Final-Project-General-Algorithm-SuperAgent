@@ -1,0 +1,42 @@
+{
+  "status": "success",
+  "source_sha256": "b41420d36369065b6fba94edea8f88bc12308818b97a18bf4287f406c0dc4db5",
+  "official_result": false,
+  "paid_llm_calls": 0,
+  "teacher_test_used": false,
+  "results": [
+    {
+      "model": "catboost",
+      "status": "success",
+      "metrics": {
+        "accuracy": 1.0,
+        "f1_macro": 1.0
+      },
+      "predictions_identical": true,
+      "prediction_inputs_have_labels": false,
+      "prediction_inputs_have_training_files": false
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "status": "success",
+      "metrics": {
+        "accuracy": 1.0,
+        "f1_macro": 1.0
+      },
+      "predictions_identical": true,
+      "prediction_inputs_have_labels": false,
+      "prediction_inputs_have_training_files": false
+    },
+    {
+      "model": "linear_svm",
+      "status": "success",
+      "metrics": {
+        "accuracy": 1.0,
+        "f1_macro": 1.0
+      },
+      "predictions_identical": true,
+      "prediction_inputs_have_labels": false,
+      "prediction_inputs_have_training_files": false
+    }
+  ]
+}

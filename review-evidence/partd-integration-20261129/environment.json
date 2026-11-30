@@ -1,0 +1,8 @@
+{
+  "python": "3.11.5",
+  "original_35_pins_unchanged": true,
+  "base_lock_packages": 46,
+  "optional_vision_packages": 9,
+  "pip_check": "No broken requirements found.",
+  "editable_packages_from_current_worktree": true
+}

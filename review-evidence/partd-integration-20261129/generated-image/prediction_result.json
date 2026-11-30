@@ -1,0 +1,69 @@
+{
+  "execution": {
+    "execution_id": "exec_c7fecfc967494f84",
+    "task_id": "generated_image",
+    "run_id": "offline",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"predict\", \"status\": \"success\", \"task_id\": \"generated_image\", \"run_id\": \"offline\", \"source_experiment_id\": \"experiment_001\", \"n_predictions\": 9, \"output_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\integration-review-20261129\\\\runs\\\\t\\\\img0\\\\out\\\\generated_image\\\\offline\\\\predictions.csv\", \"classes\": [\"shape_0\", \"shape_1\", \"shape_2\"], \"probability_columns\": {}, \"labels_loaded\": false, \"fit_called\": false, \"split\": \"test\", \"encoding_seconds\": 0.3558779999730177, \"elapsed_seconds\": 9.41184279997833, \"versions\": {\"python\": \"3.11.5\", \"numpy\": \"1.26.4\", \"scikit-learn\": \"1.4.2\", \"joblib\": \"1.4.2\", \"pandas\": \"3.0.6\", \"scipy\": \"1.17.1\", \"Pillow\": \"12.3.0\", \"torch\": \"2.6.0+cpu\", \"torchvision\": \"0.21.0+cpu\"}, \"artifact_manifest_sha256\": \"6e62576486cf2d41195426c1b81fd0017cd25efd5efe9d87ed601e01f40b918e\", \"input_source\": \"partb_image\", \"metadata_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\integration-review-20261129\\\\runs\\\\t\\\\img0\\\\out\\\\generated_image\\\\offline\\\\predictions.csv.metadata.json\"}\n",
+    "stderr": "",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\runs\\t\\img0\\out\\generated_image\\offline\\prediction_execution\\stdout_stderr\\partc_out__dtsv4x0.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\runs\\t\\img0\\out\\generated_image\\offline\\prediction_execution\\stdout_stderr\\partc_err_cb5rk8dc.txt",
+    "elapsed_seconds": 13.046999999962281,
+    "timeout_seconds": 180,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-11-29T11:45:06.984533+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "task_id": "generated_image",
+    "run_id": "offline",
+    "source_experiment_id": "experiment_001",
+    "n_predictions": 9,
+    "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\runs\\t\\img0\\out\\generated_image\\offline\\predictions.csv",
+    "classes": [
+      "shape_0",
+      "shape_1",
+      "shape_2"
+    ],
+    "probability_columns": {},
+    "labels_loaded": false,
+    "fit_called": false,
+    "split": "test",
+    "encoding_seconds": 0.3558779999730177,
+    "elapsed_seconds": 9.41184279997833,
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0",
+      "torch": "2.6.0+cpu",
+      "torchvision": "0.21.0+cpu"
+    },
+    "artifact_manifest_sha256": "6e62576486cf2d41195426c1b81fd0017cd25efd5efe9d87ed601e01f40b918e",
+    "input_source": "partb_image",
+    "metadata_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\runs\\t\\img0\\out\\generated_image\\offline\\predictions.csv.metadata.json"
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "generated_image",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\runs\\t\\img0\\out\\generated_image\\offline\\prediction_execution\\logs\\execution.jsonl"
+}
