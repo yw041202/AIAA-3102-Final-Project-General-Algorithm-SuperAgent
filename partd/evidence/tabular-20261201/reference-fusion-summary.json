@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "selected": {
+    "name": "previous_fixed_reference",
+    "algorithms": [
+      "lightgbm"
+    ],
+    "kind": "reference",
+    "new_weight": 0.0,
+    "threshold": 0.5,
+    "validation": {
+      "accuracy": 0.7719211822660098,
+      "correct": 1567,
+      "total": 2030,
+      "log_loss": 0.48067891860659157
+    }
+  },
+  "seed_validation": [
+    {
+      "seed": 42,
+      "accuracy": 0.770935960591133,
+      "correct": 1565,
+      "total": 2030,
+      "log_loss": 0.4806738642227044
+    },
+    {
+      "seed": 17,
+      "accuracy": 0.7714285714285715,
+      "correct": 1566,
+      "total": 2030,
+      "log_loss": 0.4812180594040876
+    },
+    {
+      "seed": 123,
+      "accuracy": 0.7694581280788177,
+      "correct": 1562,
+      "total": 2030,
+      "log_loss": 0.4808885805074777
+    },
+    {
+      "seed": 2026,
+      "accuracy": 0.7694581280788177,
+      "correct": 1562,
+      "total": 2030,
+      "log_loss": 0.4807462329783134
+    },
+    {
+      "seed": 61201,
+      "accuracy": 0.7733990147783252,
+      "correct": 1570,
+      "total": 2030,
+      "log_loss": 0.481379993167724
+    }
+  ],
+  "seed_mean": 0.770935960591133,
+  "stability_scope": "Reference unchanged; reused prior partial two-GBDT perturbation record, not a new all-component retraining.",
+  "improved_over_previous_validation": false,
+  "validation_tuned": true,
+  "test_data_used": false,
+  "official_autonomous_result": false
+}
