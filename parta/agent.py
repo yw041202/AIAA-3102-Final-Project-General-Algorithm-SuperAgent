@@ -45,7 +45,7 @@ def load_task(path):
     path = Path(path).resolve()
     config = read_json(path)
     allowed = {"task_id", "run_id", "data_config", "data_root", "output_root", "budget_rmb",
-               "max_steps", "patience", "seed", "execution_timeout", "max_tokens", "llm_model", "final_evaluation", "vision"}
+               "max_steps", "patience", "seed", "execution_timeout", "max_tokens", "llm_model", "final_evaluation", "vision", "deberta"}
     if set(config) - allowed:
         raise ValueError(f"Unknown task fields: {sorted(set(config) - allowed)}")
     for key in ("task_id", "run_id"):
@@ -80,6 +80,11 @@ def load_task(path):
             vision.setdefault(key, default)
             if type(vision[key]) is not int or vision[key] < 1:
                 raise ValueError(f"vision.{key} must be a positive integer")
+    if "deberta" in config:
+        from partd.text_pair_pipeline import deployment_options
+        config["deberta"] = deployment_options(config["deberta"], path.parent)
+        if config["execution_timeout"] < config["deberta"]["max_wall_minutes"] * 60 + 120:
+            raise ValueError("execution_timeout must exceed the DeBERTa training limit by at least 120 seconds")
     return config
 
 
@@ -188,7 +193,13 @@ def run(config, *, planner=None, env_file=None, executor=execute_via_c, offline=
 
     try:
         loader = DataModule(config["data_config"], config["data_root"])
-        available = runtime_capabilities(loader.modality, config.get("vision"))
+        deberta = config.get("deberta")
+        if deberta:
+            if loader.modality != "text" or len(loader.features) != 2 or loader.config["metric"] != "accuracy":
+                raise ValueError("DeBERTa opt-in requires two ordered text fields and primary accuracy")
+            if deberta.get("fixture_only") and not offline:
+                raise ValueError("fixture_only cannot be used for a live Agent run")
+        available = runtime_capabilities(loader.modality, config.get("vision"), deberta)
         if not available["models"]:
             raise ValueError(f"No available candidates: {available['unavailable_models']}")
         if loader.modality == "image":
@@ -241,6 +252,8 @@ def run(config, *, planner=None, env_file=None, executor=execute_via_c, offline=
                            "preprocessing": "partb", "output_dir": str(Path(config["output_root"]) / "artifacts")}
                 if loader.modality == "image":
                     request["vision"] = dict(config["vision"])
+                if decision["model"]["name"] == "deberta_pair":
+                    request["deberta"] = dict(config["deberta"])
                 request_path = directory / "requests" / f"{experiment_id}.json"
                 write_json(request_path, request)
                 result = executor(["train", "--request", str(request_path)], workdir=directory / "execution" / experiment_id,

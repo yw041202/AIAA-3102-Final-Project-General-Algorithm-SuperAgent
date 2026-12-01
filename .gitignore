@@ -8,6 +8,13 @@ logs/
 .partc_state/
 runs/
 data/
+weights/
+checkpoints/
+.cache/
+*.safetensors
+pytorch_model.bin
+*.tar.gz
+/partd/build/
 *.egg-info/
 
 # Curated review evidence includes executor logs; runtime logs remain ignored.

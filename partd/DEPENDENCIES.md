@@ -12,3 +12,7 @@ README 提供固定提交的独立克隆命令，放入本目录已忽略的 .de
 模型记录 B 源码字节指纹；恢复旧模型时使用匹配快照/安装包，不在保存状态与恢复之间重新格式化或更换 B 源码。依赖以 requirements-partb.txt 和每个 artifact.json 的实际版本为准。
 
 本轮没有调用收费 API，C 的调用仅使用 PythonExecutor/StructuredLogger。C 的 Windows 超时清理和计费边界待 C 后续修复，本包未修改它们。
+
+# DeBERTa 可选扩展（2026-12-01）
+
+有序文本对候选使用独立的 [requirements-deberta.txt](requirements-deberta.txt)。先安装与部署匹配的 PyTorch 2.6.0 CPU/CUDA 构建，再安装该文件；不修改全组现有基础锁文件。训练建议 GPU，保存后的模型可在 CPU 预测。权重预先下载并校验，正式 train/predict 离线运行。完整步骤及 Python 3.10–3.12 要求见 [TEXT_PAIR.md](TEXT_PAIR.md)。

@@ -19,5 +19,8 @@ partd = "partd.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"partd.text_pair" = ["official_sources.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

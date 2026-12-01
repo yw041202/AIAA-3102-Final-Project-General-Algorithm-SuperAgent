@@ -14,7 +14,7 @@ PREPROCESS = {
 }
 
 
-def runtime_capabilities(modality, vision=None):
+def runtime_capabilities(modality, vision=None, deberta=None):
     """Discover D's contract without importing optional training backends."""
     result = capabilities(modality)
     result['unavailable_models'] = []
@@ -28,6 +28,35 @@ def runtime_capabilities(modality, vision=None):
                 reason = 'Image execution requires explicit local vision configuration; external weights need course clarification.'
             elif any(find_spec(name) is None for name in ('torch', 'torchvision')):
                 reason = 'Install the locked vision extension before running this task.'
+        if model['name'] == 'deberta_pair':
+            if not deberta or deberta.get('pairwise_preference') is not True:
+                reason = 'Enable an explicit deberta deployment for ordered binary text preference tasks.'
+            elif any(find_spec(name) is None for name in ('torch', 'transformers', 'sentencepiece')):
+                reason = 'Install requirements-deberta.txt and the matching PyTorch build.'
+            else:
+                import torch
+                if deberta.get('require_cuda', True) and not torch.cuda.is_available():
+                    reason = 'This DeBERTa deployment requires a CUDA GPU.'
+                else:
+                    from pathlib import Path
+                    from partd.text_pair.core import SOURCES
+                    from partd.text_pair.provision import verify_official_files
+                    sizes = []
+                    for size, spec in SOURCES.items():
+                        path = Path(deberta['weights_root']) / spec['repo_id'].split('/')[-1]
+                        try:
+                            if deberta.get('fixture_only'):
+                                if not (path / 'LOCAL_FIXTURE_ONLY.json').is_file():
+                                    continue
+                            else:
+                                verify_official_files(path, spec)
+                            sizes.append(size)
+                        except (OSError, ValueError):
+                            continue
+                    if sizes:
+                        model['available_sizes'] = sizes
+                    else:
+                        reason = 'Provision at least one pinned, checksum-verified DeBERTa source before planning.'
         if reason:
             result['unavailable_models'].append({'name': model['name'], 'reason': reason})
         else:
@@ -68,6 +97,7 @@ def decision_contract(modality, available=None):
             'log_loss and multiclass roc_auc require probabilities: calibrate linear_svm or enable rbf_svm probability.',
             'Image: preprocess_options must be empty; frozen backbones resnet18/efficientnet_b0, heads logistic_regression/linear_svm.',
             'Image head params: C, max_iter, class_weight, tol, calibrate (linear_svm only). Scaling: l2/standard/none; preprocessing: official/resize224.',
+            'deberta_pair: two ordered text fields, binary label 1 means first wins, primary accuracy; preprocess_options must be empty. Local weights/paths come from deployment, never the model decision.',
             'Never generate runtime paths. Inspect warnings, failure stage, convergence, timings and cache feedback.',
         ],
         'stop_example': {'action': 'stop', 'reason': 'Explain why to stop.'},
@@ -155,6 +185,12 @@ def parse_decision(text, modality, available=None):
     if model['name'] == 'complement_nb' and (options.get('combine') == 'difference'
             or params.get('feature_scaling') == 'standard' or params.get('svd_components') is not None):
         problem = 'ComplementNB requires nonnegative features; use concat without standard scaling or SVD.'
+    if model['name'] == 'deberta_pair' and options:
+        problem = 'DeBERTa requires raw ordered text; preprocess_options must be empty.'
+    if model['name'] == 'deberta_pair' and available is not None:
+        record = next(m for m in available['models'] if m['name'] == 'deberta_pair')
+        if params.get('size', 'small') not in record.get('available_sizes', ['small', 'base']):
+            problem = 'Choose a DeBERTa size from available_sizes; its weights must already be provisioned.'
     if problem:
         raise DecisionValidationError('incompatible_preprocessing', 'preprocess_options', problem)
     if modality == 'image':

@@ -15,7 +15,7 @@ def main(argv=None):
     training.add_argument("--request", required=True)
     prediction = commands.add_parser("predict")
     prediction.add_argument("--artifact", required=True)
-    prediction.add_argument("--input", help="numeric CSV input; omit for Part B artifacts")
+    prediction.add_argument("--input", help="numeric or raw text-pair CSV input; omit for Part B artifacts")
     prediction.add_argument("--data-root", help="Part B raw prediction data root")
     prediction.add_argument("--config", help="optional Part B config override (otherwise use saved config)")
     prediction.add_argument("--split", default="test", help="Part B prediction split; default test")
@@ -36,9 +36,17 @@ def main(argv=None):
     discovery = commands.add_parser("capabilities")
     discovery.add_argument("--modality", choices=["tabular", "text", "image"])
     commands.add_parser("vision-suggest").add_argument("--request", required=True)
+    weights = commands.add_parser("text-pair-fetch", help="provision pinned weights before autonomous execution")
+    weights.add_argument("--size", choices=["small", "base"], required=True)
+    weights.add_argument("--weights-root", required=True)
+    weights.add_argument("--endpoint", help="optional download endpoint; official checksums remain mandatory")
     args = parser.parse_args(argv)
     try:
-        if args.command == "capabilities":
+        if args.command == "text-pair-fetch":
+            from .text_pair.provision import fetch
+            result = {"event": "partd.result", "schema_version": 1, "command": args.command,
+                      "status": "success", **fetch(args.size, args.weights_root, args.endpoint)}
+        elif args.command == "capabilities":
             from .capabilities import capabilities
             result = {"event": "partd.result", "schema_version": 1, "command": args.command,
                       "status": "success", "capabilities": capabilities(args.modality)}
