@@ -96,7 +96,7 @@ def decision_contract(modality, available=None):
             algorithm = records[name].get('coverage_required_algorithms', records[name]['available_algorithms'])[0]
             encoding = 'catboost' if algorithm == 'catboost' else 'native' if algorithm == 'lightgbm' else 'onehot'
             model['params'] = {'members': [{'candidate': {'algorithm': algorithm, 'encoding': encoding,
-                'params': {}, 'rules': {'numeric_columns': []}}, 'seed': 42, 'weight': 1}], 'threshold': .5}
+                'params': {}, 'rules': {'numeric_columns': []}}, 'seed': records[name].get('limits', {}).get('allowed_seeds', [42])[0], 'weight': 1}], 'threshold': .5}
             options = {}
         elif name in ('catboost', 'hist_gradient_boosting'):
             options = {'encoding': 'native', 'numeric_columns': []}
@@ -200,7 +200,15 @@ def parse_decision(text, modality, available=None):
     if model['name'] == 'tabular_ensemble':
         from partd.tabular_pipeline import validate_plan
         try:
-            validate_plan(params)
+            resource = next((m.get('limits') for m in (available or {}).get('models', []) if m['name']=='tabular_ensemble'), None)
+            params = validate_plan(params, resource)
+            model['params'] = params
+            if available is not None:
+                record = next(m for m in available['models'] if m['name']=='tabular_ensemble')
+                if any(m['candidate']['algorithm'] not in record.get('available_algorithms', ['catboost','lightgbm','xgboost','extra_trees']) for m in params['members']):
+                    raise ValueError('candidate algorithm unavailable in this deployment')
+                if resource and any(m['seed'] not in resource['allowed_seeds'] for m in params['members']):
+                    raise ValueError('use deployment allowed_seeds')
             if options:
                 raise ValueError('tabular_ensemble requires empty preprocess_options')
         except (ValueError, TypeError, KeyError) as exc:

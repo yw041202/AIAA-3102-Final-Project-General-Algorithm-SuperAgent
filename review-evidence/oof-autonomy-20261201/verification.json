@@ -1,0 +1,203 @@
+{
+  "source_sha256": "aa009ac4f6dedc93a7f0b9bbe17e8fc60b40a510508bc25b9e8cbed7b71d1e23",
+  "regression": {
+    "tests": 207,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reference": {
+    "source_sha256": "aa009ac4f6dedc93a7f0b9bbe17e8fc60b40a510508bc25b9e8cbed7b71d1e23",
+    "status": "success",
+    "validation_metrics": {
+      "accuracy": 0.7719211822660098,
+      "balanced_accuracy": 0.761443223095368,
+      "f1_macro": 0.764214689086955,
+      "precision_macro": 0.7701726875074751,
+      "recall_macro": 0.761443223095368
+    },
+    "members": 16,
+    "distinct_seeds": 5,
+    "classifier_fit_calls": 26,
+    "independent_probability_difference": 0.0,
+    "previous_reference_probability_difference": 0.0,
+    "autonomous_agent_result": false,
+    "test_data_used": false,
+    "paid_llm_calls": 0
+  },
+  "autonomous": {
+    "task": "coupon",
+    "status": "success",
+    "source_sha256": "aa009ac4f6dedc93a7f0b9bbe17e8fc60b40a510508bc25b9e8cbed7b71d1e23",
+    "validation": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7546798029556651
+    },
+    "validation_metrics": {
+      "accuracy": 0.7546798029556651,
+      "balanced_accuracy": 0.7438035659172384,
+      "f1_macro": 0.7463439749731274,
+      "precision_macro": 0.7520618050612405,
+      "recall_macro": 0.7438035659172384
+    },
+    "model": {
+      "name": "tabular_ensemble",
+      "params": {
+        "members": [
+          {
+            "candidate": {
+              "algorithm": "lightgbm",
+              "encoding": "native",
+              "params": {
+                "n_estimators": 600,
+                "learning_rate": 0.05,
+                "num_leaves": 31,
+                "min_child_samples": 20,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.0,
+                "n_jobs": 4
+              },
+              "rules": {
+                "numeric_columns": []
+              }
+            },
+            "seed": 42,
+            "weight": 1
+          }
+        ],
+        "threshold": 0.5
+      }
+    },
+    "test": {
+      "split": "test",
+      "metric": "accuracy",
+      "value": 0.7737485218762318,
+      "n_samples": 2537,
+      "selected_experiment_id": "experiment_004",
+      "used_for_selection": false
+    },
+    "coverage": {
+      "mode": "family_coverage",
+      "phase": "refinement",
+      "coverage_round_limit": 6,
+      "coverage_rounds_remaining": 0,
+      "required_next_families": [],
+      "successful_families": [
+        "bagged_trees",
+        "encoded_non_tree",
+        "lightgbm",
+        "native_or_classic_boosting"
+      ],
+      "pending_families": [],
+      "failure_limited_families": [],
+      "coverage_complete": true,
+      "families": {
+        "encoded_non_tree": {
+          "candidates": [
+            {
+              "model": "logistic_regression",
+              "variant": null
+            },
+            {
+              "model": "linear_svm",
+              "variant": null
+            },
+            {
+              "model": "rbf_svm",
+              "variant": null
+            },
+            {
+              "model": "complement_nb",
+              "variant": null
+            },
+            {
+              "model": "mlp",
+              "variant": null
+            }
+          ],
+          "attempts": 1,
+          "failures": 0
+        },
+        "bagged_trees": {
+          "candidates": [
+            {
+              "model": "random_forest",
+              "variant": null
+            },
+            {
+              "model": "tabular_ensemble",
+              "variant": "extra_trees"
+            }
+          ],
+          "attempts": 3,
+          "failures": 0
+        },
+        "native_or_classic_boosting": {
+          "candidates": [
+            {
+              "model": "gradient_boosting",
+              "variant": null
+            },
+            {
+              "model": "catboost",
+              "variant": null
+            },
+            {
+              "model": "hist_gradient_boosting",
+              "variant": null
+            },
+            {
+              "model": "tabular_ensemble",
+              "variant": "catboost"
+            }
+          ],
+          "attempts": 4,
+          "failures": 0
+        },
+        "lightgbm": {
+          "candidates": [
+            {
+              "model": "tabular_ensemble",
+              "variant": "lightgbm"
+            }
+          ],
+          "attempts": 5,
+          "failures": 0
+        }
+      },
+      "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+    },
+    "ensemble_exploration": {
+      "enabled": true,
+      "required_stage": null,
+      "successful": [
+        "multiseed",
+        "oof_fusion"
+      ],
+      "attempts": {
+        "multiseed": 2,
+        "oof_fusion": 2
+      },
+      "training_budget": {
+        "classifier_fit_calls": 41,
+        "completed": 41,
+        "limit": 800
+      },
+      "skip_reasons": {},
+      "failure_limited": [],
+      "instruction": "When required_stage is set, propose a raw tabular experiment satisfying it; no stop. multiseed: fixed fusion, >=2 allowed seeds for at least one identical candidate. oof_fusion: >=2 distinct candidate specifications, fusion method simplex/logistic with five common folds. Choose members from validation feedback, OOF diversity and resource budget; no predetermined winner."
+    },
+    "stop_reason": "patience",
+    "calls": 11,
+    "cost_rmb": "0.142020",
+    "predictions_identical": true,
+    "predictions_sha256": "b5619b3f8e83377cc335d406459c670c3d117e68577a95fd2474854194829ea3",
+    "successful_experiments": 9,
+    "failed_experiments": 2
+  },
+  "ledger_append_verified": true,
+  "archive_sha256_and_crc": true,
+  "github_pushed": false
+}

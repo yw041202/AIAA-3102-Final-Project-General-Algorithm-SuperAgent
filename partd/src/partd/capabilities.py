@@ -43,14 +43,22 @@ def capabilities(modality=None):
         "constraints": ["raw B image inputs; pre-provision pinned weights; keep backbone frozen",
                         "D owns weight-specific transforms; do not apply B's 64px preprocessor first"]})
     models.append({"name": "tabular_ensemble", "modalities": ["tabular"],
-        "planner_parameter_fields": ["members", "threshold"], "probabilities": "always",
+        "planner_parameter_fields": ["members", "groups", "threshold", "fusion"], "probabilities": "always",
         "constraints": ["binary 0/1 labels only; preprocess_options must be empty",
-            "members: 1-4 objects with candidate, seed, weight; threshold fixed at 0.5",
+            "members OR compact groups; deployment max_members applies after expansion; threshold fixed at 0.5",
             "candidate: algorithm (lightgbm/catboost/xgboost/extra_trees), encoding, params, rules",
             "rules.numeric_columns must explicitly list numeric columns; other fields remain categorical",
             "catboost encoding=catboost; lightgbm encoding=native/onehot; xgboost/extra_trees encoding=onehot",
-            "Only available_algorithms may be used; seeds are fixed by A; maximum 4 CPU threads",
-            "Optional rules: ordinal_maps, frequency_columns, crosses, selected_values, aggregates, sums, drop_columns"]})
+            "Only available_algorithms and deployment allowed_seeds may be used; CPU threads bounded by deployment",
+            "Optional rules: ordinal_maps, frequency_columns, crosses, selected_values, aggregates, sums, drop_columns",
+            "groups: [{candidate, seeds:[allowed integers], weight:positive number}]; each group weight is divided across its seeds",
+            "fusion optional: {method:equal/simplex/logistic, folds:3/5, strength:0.1}; learns only on aligned training OOF; same members used at inference",
+            "Without fusion use supplied fixed weights; with fusion equal ignores supplied weights, simplex learns nonnegative weights, logistic fits logit Stacking",
+            "target_columns: transformed categorical columns for train-only cross-fitted target encoding; smooth: nonnegative number",
+            "specialist: {group_column:raw column, weight:0..1, min_rows:integer>=2, local_params:object}; global fallback for unseen groups",
+            "ordinal_maps: {column:{category:number}}; crosses:[[column1,column2]]; frequency_columns:[column]; drop_columns:[column]",
+            "selected_values: [{name,selector,columns:{selector_value:source_column},value_map:{category:number}}]",
+            "aggregates: [{name,columns:[column],value_map:{category:number}}]; sums:[{name,columns:[numeric_column]}]"]})
     from .text_pair_pipeline import PARAMETERS
     models.append({"name": "deberta_pair", "modalities": ["text"], "search_priority": "optional",
         "planner_parameter_fields": PARAMETERS, "probabilities": "always", "optional_dependency": "requirements-deberta.txt",

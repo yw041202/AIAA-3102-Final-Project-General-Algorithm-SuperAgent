@@ -6,11 +6,11 @@
   "output_root": "../../runs/released",
   "budget_rmb": "20",
   "llm_model": "DeepSeek-V4.1-Flash",
-  "max_steps": 10,
+  "max_steps": 14,
   "patience": 5,
   "seed": 42,
-  "execution_timeout": 600,
-  "max_tokens": 2048,
+  "execution_timeout": 1800,
+  "max_tokens": 6144,
   "final_evaluation": true,
   "summary_mode": "enhanced",
   "additional_metrics": [
@@ -28,5 +28,24 @@
     "mode": "family_coverage",
     "max_rounds": 6,
     "max_failures_per_family": 2
+  },
+  "tabular_search": {
+    "limits": {
+      "max_members": 16,
+      "allowed_seeds": [
+        42,
+        17,
+        123,
+        2026,
+        61201
+      ],
+      "max_fit_calls": 800,
+      "max_experiment_fit_calls": 400,
+      "threads": 4,
+      "max_candidates": 8
+    },
+    "split_seed": 42,
+    "health_check": true,
+    "max_stage_attempts": 2
   }
 }

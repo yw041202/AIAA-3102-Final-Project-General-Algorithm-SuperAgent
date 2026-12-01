@@ -43,6 +43,9 @@ def fit_candidate(X, y, spec, seed=42):
             models[group] = fit_candidate(X.loc[mask], y[mask], local, seed)
         return GroupBlend(global_model, models, column, weight)
     algorithm = spec['algorithm']
+    from .execution import ACTIVE_METER
+    meter = ACTIVE_METER.get()
+    reservation = meter.reserve(algorithm) if meter is not None else None
     params = dict(spec.get('params', {}))
     if any(name in params for name in ['random_state', 'random_seed', 'cat_features', 'categorical_feature']):
         raise ValueError('random seed and column metadata are derived by D, not model params')
@@ -89,6 +92,8 @@ def fit_candidate(X, y, spec, seed=42):
         defaults.update(params)
         classifier = LGBMClassifier(**defaults, random_state=seed)
     classifier.fit(matrix, y)
+    if meter is not None:
+        meter.finish(reservation)
     steps.append(('classifier', classifier))
     return Pipeline(steps)
 

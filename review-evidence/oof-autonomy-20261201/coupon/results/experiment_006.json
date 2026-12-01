@@ -1,0 +1,214 @@
+{
+  "execution": {
+    "execution_id": "exec_a3d12852ab4a455f",
+    "task_id": "coupon",
+    "run_id": "oof_dec1_coupon",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"status\": \"success\", \"training\": {\"test_data_used\": false, \"selection_owner\": \"A\", \"members\": [{\"candidate\": {\"algorithm\": \"lightgbm\", \"encoding\": \"native\", \"params\": {\"n_estimators\": 600, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"subsample\": 0.9, \"colsample_bytree\": 0.9, \"reg_lambda\": 1.0, \"n_jobs\": 4}, \"rules\": {\"numeric_columns\": [], \"frequency_columns\": [\"occupation\", \"income\"]}}, \"seed\": 42, \"weight\": 1}, {\"candidate\": {\"algorithm\": \"lightgbm\", \"encoding\": \"native\", \"params\": {\"n_estimators\": 600, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"subsample\": 0.9, \"colsample_bytree\": 0.9, \"reg_lambda\": 1.0, \"n_jobs\": 4}, \"rules\": {\"numeric_columns\": [], \"frequency_columns\": [\"occupation\", \"income\"]}}, \"seed\": 17, \"weight\": 1}, {\"candidate\": {\"algorithm\": \"catboost\", \"encoding\": \"catboost\", \"params\": {\"iterations\": 500, \"depth\": 6, \"learning_rate\": 0.05, \"l2_leaf_reg\": 3.0, \"thread_count\": 4}, \"rules\": {\"numeric_columns\": []}}, \"seed\": 2026, \"weight\": 1}, {\"candidate\": {\"algorithm\": \"extra_trees\", \"encoding\": \"onehot\", \"params\": {\"n_estimators\": 400, \"max_depth\": null, \"min_samples_leaf\": 2, \"n_jobs\": 4}, \"rules\": {\"numeric_columns\": []}}, \"seed\": 123, \"weight\": 1}], \"mode\": \"oof\", \"threshold\": 0.5, \"fusion\": {\"method\": \"simplex\", \"folds\": 5, \"strength\": 0.1}, \"oof_alignment_sha256\": \"b623656f8457d98ee98faabf87b6bfa623c4f3e1f9b71da848be29fbeb5c0ee7\", \"oof_member_accuracy\": [0.7485524208451398, 0.7499076013305408, 0.739558950351115, 0.7108537637058027], \"oof_probability_correlation\": [[0.9999999999999998, 0.9850054165332632, 0.9010603876592604, 0.7653129587105435], [0.9850054165332633, 1.0, 0.900701664186716, 0.7669190339592218], [0.9010603876592604, 0.9007016641867159, 1.0, 0.7527723199719578], [0.7653129587105436, 0.7669190339592219, 0.7527723199719578, 1.0]], \"meta_training_fit\": {\"accuracy\": 0.7550819268202538, \"log_loss\": 0.5070464584208336, \"unbiased_cv_estimate\": false}, \"learned_weights\": [0.2642481818157022, 0.26445441631083794, 0.27585288096535604, 0.19544452090810388], \"meta_fit_calls\": 1, \"classifier_fit_calls\": 21, \"cache_hits\": 3, \"cache_misses\": 5, \"elapsed_seconds\": 369.07800000000134, \"provenance\": {\"source\": \"partb\", \"source_sha256\": \"33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8\"}}, \"elapsed_seconds\": 370.57800000000134, \"model_sha256\": \"87da49f193ccd41a9fddf0b616c40bc2f8150b986086fa2d600bde685facfcac\", \"cache\": {\"hit\": true, \"hits\": 3, \"misses\": 5}, \"task_id\": \"coupon\", \"run_id\": \"oof_dec1_coupon\", \"experiment_id\": \"experiment_006\", \"event\": \"partd.result\", \"schema_version\": 1, \"metrics\": {\"accuracy\": 0.7541871921182266, \"balanced_accuracy\": 0.7417202820445858, \"f1_macro\": 0.7447164441500911, \"precision_macro\": 0.7527678616684648, \"recall_macro\": 0.7417202820445858}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.7541871921182266}, \"artifact\": {\"directory\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_006\"}}\n",
+    "stderr": "",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\execution\\experiment_006\\stdout_stderr\\partc_out_kjx47_97.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\execution\\experiment_006\\stdout_stderr\\partc_err_i1p7p4d7.txt",
+    "elapsed_seconds": 376.32800000000134,
+    "timeout_seconds": 1800,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T16:07:45.346195+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "status": "success",
+    "training": {
+      "test_data_used": false,
+      "selection_owner": "A",
+      "members": [
+        {
+          "candidate": {
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_estimators": 600,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "subsample": 0.9,
+              "colsample_bytree": 0.9,
+              "reg_lambda": 1.0,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": [],
+              "frequency_columns": [
+                "occupation",
+                "income"
+              ]
+            }
+          },
+          "seed": 42,
+          "weight": 1
+        },
+        {
+          "candidate": {
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_estimators": 600,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "subsample": 0.9,
+              "colsample_bytree": 0.9,
+              "reg_lambda": 1.0,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": [],
+              "frequency_columns": [
+                "occupation",
+                "income"
+              ]
+            }
+          },
+          "seed": 17,
+          "weight": 1
+        },
+        {
+          "candidate": {
+            "algorithm": "catboost",
+            "encoding": "catboost",
+            "params": {
+              "iterations": 500,
+              "depth": 6,
+              "learning_rate": 0.05,
+              "l2_leaf_reg": 3.0,
+              "thread_count": 4
+            },
+            "rules": {
+              "numeric_columns": []
+            }
+          },
+          "seed": 2026,
+          "weight": 1
+        },
+        {
+          "candidate": {
+            "algorithm": "extra_trees",
+            "encoding": "onehot",
+            "params": {
+              "n_estimators": 400,
+              "max_depth": null,
+              "min_samples_leaf": 2,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": []
+            }
+          },
+          "seed": 123,
+          "weight": 1
+        }
+      ],
+      "mode": "oof",
+      "threshold": 0.5,
+      "fusion": {
+        "method": "simplex",
+        "folds": 5,
+        "strength": 0.1
+      },
+      "oof_alignment_sha256": "b623656f8457d98ee98faabf87b6bfa623c4f3e1f9b71da848be29fbeb5c0ee7",
+      "oof_member_accuracy": [
+        0.7485524208451398,
+        0.7499076013305408,
+        0.739558950351115,
+        0.7108537637058027
+      ],
+      "oof_probability_correlation": [
+        [
+          0.9999999999999998,
+          0.9850054165332632,
+          0.9010603876592604,
+          0.7653129587105435
+        ],
+        [
+          0.9850054165332633,
+          1.0,
+          0.900701664186716,
+          0.7669190339592218
+        ],
+        [
+          0.9010603876592604,
+          0.9007016641867159,
+          1.0,
+          0.7527723199719578
+        ],
+        [
+          0.7653129587105436,
+          0.7669190339592219,
+          0.7527723199719578,
+          1.0
+        ]
+      ],
+      "meta_training_fit": {
+        "accuracy": 0.7550819268202538,
+        "log_loss": 0.5070464584208336,
+        "unbiased_cv_estimate": false
+      },
+      "learned_weights": [
+        0.2642481818157022,
+        0.26445441631083794,
+        0.27585288096535604,
+        0.19544452090810388
+      ],
+      "meta_fit_calls": 1,
+      "classifier_fit_calls": 21,
+      "cache_hits": 3,
+      "cache_misses": 5,
+      "elapsed_seconds": 369.07800000000134,
+      "provenance": {
+        "source": "partb",
+        "source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8"
+      }
+    },
+    "elapsed_seconds": 370.57800000000134,
+    "model_sha256": "87da49f193ccd41a9fddf0b616c40bc2f8150b986086fa2d600bde685facfcac",
+    "cache": {
+      "hit": true,
+      "hits": 3,
+      "misses": 5
+    },
+    "task_id": "coupon",
+    "run_id": "oof_dec1_coupon",
+    "experiment_id": "experiment_006",
+    "event": "partd.result",
+    "schema_version": 1,
+    "metrics": {
+      "accuracy": 0.7541871921182266,
+      "balanced_accuracy": 0.7417202820445858,
+      "f1_macro": 0.7447164441500911,
+      "precision_macro": 0.7527678616684648,
+      "recall_macro": 0.7417202820445858
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7541871921182266
+    },
+    "artifact": {
+      "directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_006"
+    }
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "coupon",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\execution\\experiment_006\\logs\\execution.jsonl"
+}

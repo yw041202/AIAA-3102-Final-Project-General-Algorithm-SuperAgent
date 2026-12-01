@@ -27,7 +27,7 @@ def train(request_path):
         request = read_json(request_path)
         if not isinstance(request, dict) or request.get("schema_version") != 1:
             raise ValueError("request.schema_version must be 1")
-        allowed = {"schema_version", "task_id", "run_id", "experiment_id", "data", "model", "metrics", "seed", "preprocessing", "output_dir", "vision", "deberta"}
+        allowed = {"schema_version", "task_id", "run_id", "experiment_id", "data", "model", "metrics", "seed", "preprocessing", "output_dir", "vision", "deberta", "tabular"}
         if set(request) - allowed:
             raise ValueError(f"unknown request fields: {sorted(set(request) - allowed)}")
         if isinstance(request.get("model"), dict) and request["model"].get("name") == "tabular_ensemble":

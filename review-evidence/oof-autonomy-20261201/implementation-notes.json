@@ -1,0 +1,13 @@
+{
+  "source_sha256": "aa009ac4f6dedc93a7f0b9bbe17e8fc60b40a510508bc25b9e8cbed7b71d1e23",
+  "windows_quarantine": [
+    "xgboost"
+  ],
+  "quarantine_reason": "repeated native exit 3221226505 after intermittent passing probes; root cause not established",
+  "linux_backend_tests": 2,
+  "reference_validation_only": true,
+  "autonomous_test_used_for_selection": false,
+  "manual_changes_during_search": false,
+  "gpu_training": false,
+  "github_pushed": false
+}

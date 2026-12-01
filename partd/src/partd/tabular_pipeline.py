@@ -8,54 +8,46 @@ from .common import read_json, write_json, identifier, source_fingerprint
 from .metrics import calculate_metrics, DIRECTIONS
 
 
-def validate_plan(plan):
-    if not isinstance(plan, dict) or set(plan) - {'members', 'threshold'}:
-        raise ValueError('plan accepts members and threshold only')
-    if plan.get('threshold', .5) != .5:
-        raise ValueError('classification threshold is fixed at 0.5')
-    members = plan.get('members')
-    if not isinstance(members, list) or not 1 <= len(members) <= 4:
-        raise ValueError('use 1-4 ensemble members')
-    for member in members:
-        if not isinstance(member, dict) or set(member) != {'candidate', 'seed', 'weight'}:
-            raise ValueError('members require candidate/seed/weight')
-        if type(member['seed']) is not int or not 0 <= member['seed'] < 2**32:
-            raise ValueError('seed must be uint32')
-        if type(member['weight']) not in (int, float) or not math.isfinite(member['weight']) or member['weight'] < 0:
-            raise ValueError('weight must be finite and nonnegative')
-        candidate = member['candidate']
-        if not isinstance(candidate, dict) or candidate.get('algorithm') not in ('catboost', 'lightgbm', 'xgboost', 'extra_trees'):
-            raise ValueError('unsupported algorithm')
-        if set(candidate) - {'algorithm', 'encoding', 'params', 'rules', 'target_columns', 'smooth', 'specialist'}:
-            raise ValueError('unknown candidate fields')
-        if not isinstance(candidate.get('rules'), dict) or not isinstance(candidate['rules'].get('numeric_columns'), list):
-            raise ValueError('declare rules.numeric_columns explicitly')
-        params = candidate.get('params', {})
-        if not isinstance(params, dict):
-            raise ValueError('params must be an object')
-        for name in ('n_jobs', 'thread_count'):
-            if name in params and (type(params[name]) is not int or not 1 <= params[name] <= 4):
-                raise ValueError('use 1-4 CPU threads')
-    if sum(m['weight'] for m in members) <= 0:
-        raise ValueError('at least one weight must be positive')
+def validate_plan(plan, resource=None):
+    from .tabular.planning import normalize_plan
+    return normalize_plan(plan, resource)
 
 
 def train_tabular(request_path):
-    from .tabular.__main__ import train, load_development
+    from .tabular.__main__ import load_development
+    from .tabular.planning import normalize_plan, limits
+    from .tabular.execution import execute_plan
     path = Path(request_path).resolve()
     request = read_json(path)
-    plan = request['model']['params']
-    validate_plan(plan)
-    if any(m['seed'] != request['seed'] for m in plan['members']):
-        raise ValueError('member seeds must match the task seed')
     context = {k: identifier(request[k], k) for k in ('task_id', 'run_id', 'experiment_id')}
+    settings = request.get('tabular', {})
+    if not isinstance(settings, dict) or set(settings) - {'limits', 'cache_dir', 'ledger_path', 'split_seed'}:
+        raise ValueError('invalid tabular deployment')
+    resource = limits(settings.get('limits'), request['seed'])
+    plan = normalize_plan(request['model']['params'], resource, enforce_seeds=True)
     out = (path.parent / request['output_dir']).resolve().joinpath(*context.values())
+    if out.exists():
+        raise FileExistsError('choose a new experiment output')
     out.parent.mkdir(parents=True, exist_ok=True)
-    adapted = {'schema_version': 1, 'data': request['data'], 'plan': plan, 'output_dir': str(out)}
-    adapter_request = path.with_name(path.stem + '.tabular.json')
-    write_json(adapter_request, adapted)
-    result = train(adapter_request)
-    _, _, _, _, labels, _, _ = load_development(request['data'], path.parent)
+    X, y, ids, val, labels, val_ids, provenance = load_development(request['data'], path.parent)
+    if len(set(ids)) != len(ids) or len(set(val_ids)) != len(val_ids) or set(ids) & set(val_ids) or '' in ids or '' in val_ids:
+        raise ValueError('train/validation IDs must be unique, nonempty and disjoint')
+    if set(np.unique(y)) != {0,1} or set(np.unique(labels)) - {0,1}:
+        raise ValueError('binary 0/1 development labels required')
+    from .tabular.features import FeatureRules
+    for m in plan['members']:
+        spec = m['candidate']
+        transformed = FeatureRules(spec['rules']).fit_transform(X)
+        if not set(spec.get('target_columns', [])) <= set(transformed.columns):
+            raise ValueError('target_columns reference missing transformed features')
+        if spec.get('specialist') and spec['specialist']['group_column'] not in X:
+            raise ValueError('specialist references absent raw feature')
+    deployment = dict(limits=resource, cache_dir=str((path.parent/settings.get('cache_dir', str(out.parent/'tabular-cache'))).resolve()),
+                      ledger_path=str((path.parent/settings.get('ledger_path', str(out.parent/'training-budget.json'))).resolve()),
+                      split_seed=settings.get('split_seed', request['seed']), experiment_id=context['experiment_id'])
+    if type(deployment['split_seed']) is not int or not 0 <= deployment['split_seed'] < 2**32:
+        raise ValueError('invalid split seed')
+    result = execute_plan(X,y,ids,val,labels,val_ids,provenance,plan,deployment,out)
     predictions = pd.read_csv(out / 'validation_predictions.csv')
     names = list(dict.fromkeys([request['metrics']['primary'], *request['metrics'].get('additional', [])]))
     values = calculate_metrics(labels, predictions.prediction.to_numpy(),
@@ -66,9 +58,11 @@ def train_tabular(request_path):
     write_json(out / 'tabular_adapter.json', {**context, 'task_config': cfg,
         'source_sha256': source_fingerprint(), 'partb_sha256': code_fingerprint(module)})
     primary = request['metrics']['primary']
-    return {**result, **context, 'event': 'partd.result', 'schema_version': 1,
-        'metrics': values, 'primary_metric': {'name': primary, 'direction': DIRECTIONS[primary], 'value': values[primary]},
-        'artifact': {'directory': str(out)}}
+    result.update(**context, event='partd.result', schema_version=1,
+        metrics=values, primary_metric={'name': primary, 'direction': DIRECTIONS[primary], 'value': values[primary]},
+        artifact={'directory': str(out)})
+    write_json(out / 'result.json', result)
+    return result
 
 
 def predict_tabular(artifact, input_csv, output, *, data_root=None, config_path=None, split='test', partb_root=None):

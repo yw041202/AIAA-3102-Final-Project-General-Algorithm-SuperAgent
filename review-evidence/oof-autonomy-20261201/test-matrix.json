@@ -1,0 +1,8 @@
+{
+  "windows_tests": 205,
+  "windows_xgboost_tests_deselected": 2,
+  "linux_tests": 2,
+  "source_sha256": "aa009ac4f6dedc93a7f0b9bbe17e8fc60b40a510508bc25b9e8cbed7b71d1e23",
+  "windows_native_failure_not_counted_as_pass": true,
+  "linux_xgboost_version": "2.1.4"
+}

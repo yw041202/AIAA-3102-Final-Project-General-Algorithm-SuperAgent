@@ -1,0 +1,14 @@
+[
+  {
+    "probe": "fresh_xgboost",
+    "exit_code": 3221226505,
+    "stdout": "before-fit\r\n",
+    "stderr": ""
+  },
+  {
+    "probe": "torch_then_xgboost",
+    "exit_code": 3221226505,
+    "stdout": "torch-forward-ok\r\nbefore-fit\r\n",
+    "stderr": ""
+  }
+]

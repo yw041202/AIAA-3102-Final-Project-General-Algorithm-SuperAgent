@@ -1,0 +1,21 @@
+{
+  "xgboost": {
+    "status": "disabled",
+    "reason": "explicit deployment quarantine"
+  },
+  "extra_trees": {
+    "status": "success",
+    "exit_code": 0,
+    "seconds": 3.6569999999992433
+  },
+  "catboost": {
+    "status": "success",
+    "exit_code": 0,
+    "seconds": 2.6559999999990396
+  },
+  "lightgbm": {
+    "status": "success",
+    "exit_code": 0,
+    "seconds": 5.672000000002299
+  }
+}

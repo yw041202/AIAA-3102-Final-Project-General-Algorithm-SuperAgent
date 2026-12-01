@@ -17,5 +17,6 @@ review-evidence/integration-20261201/** -text whitespace=cr-at-eol
 review-evidence/followup-20261201/** -text whitespace=cr-at-eol
 review-evidence/exploration-20261201/** -text whitespace=cr-at-eol
 review-evidence/coverage-live-20261201/** -text whitespace=cr-at-eol
+review-evidence/oof-autonomy-20261201/** -text whitespace=-blank-at-eol,cr-at-eol
 # Preserve original pytest failure XML, including whitespace-only traceback lines.
 review-evidence/integration-20261201/windows-full.xml -text whitespace=-blank-at-eol,cr-at-eol

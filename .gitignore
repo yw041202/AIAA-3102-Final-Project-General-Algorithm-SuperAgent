@@ -33,3 +33,5 @@ pytorch_model.bin
 !review-evidence/followup-20261201/**/logs/execution.jsonl
 !review-evidence/coverage-live-20261201/**/logs/
 !review-evidence/coverage-live-20261201/**/logs/execution.jsonl
+!review-evidence/oof-autonomy-20261201/**/logs/
+!review-evidence/oof-autonomy-20261201/**/logs/execution.jsonl

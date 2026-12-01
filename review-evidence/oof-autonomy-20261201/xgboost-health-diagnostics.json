@@ -1,0 +1,1 @@
+{"previous_run":"coverage_dec1_coupon","previous_exit_code":3221226505,"current_isolated_dense_probes":[{"threads":1,"n_estimators":3,"rows":40,"exit_code":0},{"threads":4,"n_estimators":3,"rows":40,"exit_code":0}],"current_raw_adapter_probe":{"exit_code":0},"environment_changed_to_fix_xgboost":false,"root_cause":"not established; failure not reproduced in current checks"}
