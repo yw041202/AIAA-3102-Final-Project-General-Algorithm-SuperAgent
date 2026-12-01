@@ -1,0 +1,51 @@
+{
+  "experiment_id": "experiment_001",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Compare an eligible family",
+    "model": {
+      "name": "logistic_regression",
+      "params": {}
+    },
+    "preprocess_options": {}
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 1.0
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 0.0,
+      "validation_seconds": 0.0,
+      "classifier": "LogisticRegression",
+      "has_probabilities": true,
+      "iterations": [
+        5
+      ],
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 1.4060000000026776,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 1.0
+    },
+    "metrics": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0
+    },
+    "warnings": [
+      "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+    ],
+    "data_warnings": [
+      "Shared input rows detected; official splits were preserved."
+    ],
+    "execution_status": "success"
+  },
+  "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\artifacts\\synthetic_tabular\\offline_001\\experiment_001"
+}

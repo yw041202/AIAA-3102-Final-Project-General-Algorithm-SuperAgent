@@ -1,0 +1,20 @@
+{
+  "event": "partd.tabular.result",
+  "status": "success",
+  "command": "train",
+  "metrics": {
+    "accuracy": 0.7719211822660098,
+    "log_loss": 0.48067891860659157
+  },
+  "primary_metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7719211822660098
+  },
+  "artifact": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\coupon-reference-dec1\\model",
+  "model_sha256": "2cecc20beb37a793f499f08c17924e32ffc14ee3628f6b5980b2ee135f560721",
+  "candidate_fit_requests": 16,
+  "elapsed_seconds": 126.89099999998871,
+  "test_data_used": false,
+  "selection_owner": "A"
+}

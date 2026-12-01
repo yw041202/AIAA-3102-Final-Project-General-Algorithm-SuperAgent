@@ -2,7 +2,7 @@
 
 本文件合并表格、文本、冻结图像及 DeBERTa 文本对的对接事项，按 A、B、C 分工。D 提供单候选训练、验证、完整保存加载、独立预测及能力发现；最终规划、停止和选型由 A 完成。普通分类和图像的 A 接入已在 main；本次另提供 DeBERTa 的可选配置与请求传递适配。
 
-新增原始表格工具的独立接口、依赖、OOF 融合规则及 A/B/C 分工见 [TABULAR.md](TABULAR.md)。这是 `python -m partd.tabular` 可选入口，当前 A 默认流程和原 `partd train/predict` 均未改动；新旧产物入口不能混用。
+新增原始表格工具的独立接口、依赖、OOF 融合规则及 A/B/C 分工见 [TABULAR.md](TABULAR.md)。独立 `python -m partd.tabular` 入口保留；12月1日本地整合已添加统一 tabular_ensemble 适配器，A/C 可训练、选型、导出和预测。纯独立入口旧包仍使用原独立预测入口，不能混用。
 
 
 接口详见 [分类候选](CANDIDATES.md)、[图像流水线](VISION.md)、[DeBERTa 文本对](TEXT_PAIR.md)、[通用请求返回](HANDOFF.md)。开发成绩不等于正式完整自主 Agent 成绩，最终报告须由同一冻结版本自主运行产生。

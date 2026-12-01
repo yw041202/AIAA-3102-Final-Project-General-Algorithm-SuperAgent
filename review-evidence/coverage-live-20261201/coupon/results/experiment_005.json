@@ -1,0 +1,34 @@
+{
+  "execution": {
+    "execution_id": "exec_0f1c33dc1136495f",
+    "task_id": "coupon",
+    "run_id": "coverage_dec1_coupon",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "runtime_error",
+    "exit_code": 3221226505,
+    "stdout": "",
+    "stderr": "",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\execution\\experiment_005\\stdout_stderr\\partc_out_zkyww93v.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\execution\\experiment_005\\stdout_stderr\\partc_err_fiduhpcq.txt",
+    "elapsed_seconds": 8.4849999999999,
+    "timeout_seconds": 600,
+    "error_type": "non_zero_exit",
+    "error_details": "",
+    "timestamp": "2026-12-01T11:42:05.059575+00:00",
+    "extra": {}
+  },
+  "partd_result": null,
+  "status": "error",
+  "execution_summary": {
+    "task_id": "coupon",
+    "n_executions": 1,
+    "n_success": 0,
+    "n_runtime_error": 1,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\execution\\experiment_005\\logs\\execution.jsonl"
+}

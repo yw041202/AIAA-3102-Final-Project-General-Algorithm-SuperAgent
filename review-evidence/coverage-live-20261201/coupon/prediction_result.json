@@ -1,0 +1,48 @@
+{
+  "execution": {
+    "execution_id": "exec_428909a600a246cd",
+    "task_id": "coupon",
+    "run_id": "coverage_dec1_coupon",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"status\": \"success\", \"command\": \"predict\", \"rows\": 2537, \"fit_calls\": 0, \"labels_read\": false, \"threshold\": 0.5, \"output_sha256\": \"74d31241cf6a2368df2fd0b75a7cb2bb21ed0555c82794c8da91fdf0ac1ceb22\", \"elapsed_seconds\": 1.5310000000001764, \"schema_version\": 1, \"n_predictions\": 2537, \"source_experiment_id\": \"experiment_008\", \"output_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\coupon\\\\coverage_dec1_coupon\\\\predictions.csv\"}\n",
+    "stderr": "",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\prediction_execution\\stdout_stderr\\partc_out_tp_yb7x8.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\prediction_execution\\stdout_stderr\\partc_err_cj3hvyu2.txt",
+    "elapsed_seconds": 8.952999999999975,
+    "timeout_seconds": 600,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T11:43:50.094037+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "status": "success",
+    "command": "predict",
+    "rows": 2537,
+    "fit_calls": 0,
+    "labels_read": false,
+    "threshold": 0.5,
+    "output_sha256": "74d31241cf6a2368df2fd0b75a7cb2bb21ed0555c82794c8da91fdf0ac1ceb22",
+    "elapsed_seconds": 1.5310000000001764,
+    "schema_version": 1,
+    "n_predictions": 2537,
+    "source_experiment_id": "experiment_008",
+    "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\predictions.csv"
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "coupon",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\prediction_execution\\logs\\execution.jsonl"
+}

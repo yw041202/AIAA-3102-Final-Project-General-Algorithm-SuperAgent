@@ -21,6 +21,8 @@ def runtime_capabilities(modality, vision=None, deberta=None):
     available = []
     for model in result['models']:
         reason = None
+        if model['name'] == 'tabular_ensemble':
+            model['available_algorithms'] = ['extra_trees'] + [x for x in ('catboost', 'lightgbm', 'xgboost') if find_spec(x) is not None]
         if model['name'] == 'catboost' and find_spec('catboost') is None:
             reason = 'Install the locked native extension before running this task.'
         if model['name'] == 'frozen_vision':
@@ -77,6 +79,27 @@ def decision_contract(modality, available=None):
         model = {'name': 'frozen_vision', 'params': {'backbone': 'resnet18',
                  'head': {'name': 'logistic_regression', 'params': {'C': 1.0}},
                  'feature_scaling': 'l2', 'preprocessing': 'official'}}
+    # A coverage round may exclude LR or one pretrained size. Examples must fit
+    # the filtered contract, or the example itself would invite a rejected call.
+    records = {m['name']: m for m in available['models']}
+    if modality == 'image':
+        choices = records.get('frozen_vision', {}).get('coverage_allowed_backbones', ['resnet18'])
+        model['params']['backbone'] = choices[0]
+    elif 'logistic_regression' not in names and names:
+        name = 'deberta_pair' if 'deberta_pair' in names else sorted(names)[0]
+        model = {'name': name, 'params': {}}
+        if name == 'deberta_pair':
+            model['params'] = {'size': records[name]['available_sizes'][0], 'epochs': 4,
+                               'learning_rate': 2e-5, 'batch_size': 8, 'gradient_accumulation': 4}
+            options = {}
+        elif name == 'tabular_ensemble':
+            algorithm = records[name].get('coverage_required_algorithms', records[name]['available_algorithms'])[0]
+            encoding = 'catboost' if algorithm == 'catboost' else 'native' if algorithm == 'lightgbm' else 'onehot'
+            model['params'] = {'members': [{'candidate': {'algorithm': algorithm, 'encoding': encoding,
+                'params': {}, 'rules': {'numeric_columns': []}}, 'seed': 42, 'weight': 1}], 'threshold': .5}
+            options = {}
+        elif name in ('catboost', 'hist_gradient_boosting'):
+            options = {'encoding': 'native', 'numeric_columns': []}
     return {
         'format': 'Exactly one strict JSON object. Double-quoted keys/strings; null, true, false. '
                   'Never Python None/True/False, NaN, Infinity, comments, duplicate keys or markdown fences.',
@@ -174,6 +197,14 @@ def parse_decision(text, modality, available=None):
     options, params = decision['preprocess_options'], model['params']
     if 'style_features' in options and type(options['style_features']) is not bool:
         raise DecisionValidationError('invalid_style_features', 'preprocess_options.style_features', 'Use a JSON boolean true or false.')
+    if model['name'] == 'tabular_ensemble':
+        from partd.tabular_pipeline import validate_plan
+        try:
+            validate_plan(params)
+            if options:
+                raise ValueError('tabular_ensemble requires empty preprocess_options')
+        except (ValueError, TypeError, KeyError) as exc:
+            raise DecisionValidationError('invalid_tabular_plan', 'model.params', str(exc)) from None
     problem = None
     if model['name'] in {'catboost', 'hist_gradient_boosting'}:
         if options.get('encoding') != 'native' or 'numeric_columns' not in options:

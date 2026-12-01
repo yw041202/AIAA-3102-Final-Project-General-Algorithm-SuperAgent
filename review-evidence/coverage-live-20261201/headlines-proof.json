@@ -1,0 +1,122 @@
+{
+  "task": "headlines",
+  "status": "success",
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "validation": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7819148936170213
+  },
+  "validation_metrics": {
+    "accuracy": 0.7819148936170213,
+    "balanced_accuracy": 0.7818701053995172,
+    "f1_macro": 0.781825757241245,
+    "precision_macro": 0.7817973518810339,
+    "recall_macro": 0.7818701053995172
+  },
+  "model": {
+    "name": "deberta_pair",
+    "params": {
+      "size": "base",
+      "epochs": 4,
+      "batch_size": 8,
+      "eval_batch_size": 16,
+      "gradient_accumulation": 2,
+      "learning_rate": 1.5e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_length": 96,
+      "patience": 2,
+      "swap_augmentation": true,
+      "symmetric_prediction": true,
+      "precision": "fp16",
+      "gradient_checkpointing": false
+    }
+  },
+  "test": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.7530940594059405,
+    "n_samples": 3232,
+    "selected_experiment_id": "experiment_006",
+    "used_for_selection": false
+  },
+  "coverage": {
+    "mode": "family_coverage",
+    "phase": "refinement",
+    "coverage_round_limit": 6,
+    "coverage_rounds_remaining": 0,
+    "required_next_families": [],
+    "successful_families": [
+      "pretrained_text/base",
+      "pretrained_text/small",
+      "sparse_text"
+    ],
+    "pending_families": [],
+    "failure_limited_families": [],
+    "coverage_complete": true,
+    "families": {
+      "sparse_text": {
+        "candidates": [
+          {
+            "model": "logistic_regression",
+            "variant": null
+          },
+          {
+            "model": "random_forest",
+            "variant": null
+          },
+          {
+            "model": "linear_svm",
+            "variant": null
+          },
+          {
+            "model": "rbf_svm",
+            "variant": null
+          },
+          {
+            "model": "complement_nb",
+            "variant": null
+          },
+          {
+            "model": "mlp",
+            "variant": null
+          },
+          {
+            "model": "gradient_boosting",
+            "variant": null
+          }
+        ],
+        "attempts": 2,
+        "failures": 1
+      },
+      "pretrained_text/small": {
+        "candidates": [
+          {
+            "model": "deberta_pair",
+            "variant": "small"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "pretrained_text/base": {
+        "candidates": [
+          {
+            "model": "deberta_pair",
+            "variant": "base"
+          }
+        ],
+        "attempts": 6,
+        "failures": 0
+      }
+    },
+    "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+  },
+  "calls": 10,
+  "cost_rmb": "0.069016",
+  "predictions_identical": true,
+  "predictions_sha256": "991ea5743e700ee1d48eb94c08ff682931bbaab2692fb0b9072df341eb168c5c",
+  "successful_experiments": 8,
+  "failed_experiments": 2
+}

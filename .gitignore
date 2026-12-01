@@ -1,4 +1,5 @@
 .DS_Store
+!requirements-models.lock
 .env
 .venv/
 __pycache__/
@@ -25,3 +26,10 @@ pytorch_model.bin
 !review-evidence/partd-integration-20261129/**/logs/execution.jsonl
 !review-evidence/main-20261130/**/logs/
 !review-evidence/main-20261130/**/logs/execution.jsonl
+
+!review-evidence/integration-20261201/**/logs/
+!review-evidence/integration-20261201/**/logs/execution.jsonl
+!review-evidence/followup-20261201/**/logs/
+!review-evidence/followup-20261201/**/logs/execution.jsonl
+!review-evidence/coverage-live-20261201/**/logs/
+!review-evidence/coverage-live-20261201/**/logs/execution.jsonl

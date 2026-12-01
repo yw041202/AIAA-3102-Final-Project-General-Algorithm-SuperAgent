@@ -30,6 +30,9 @@ def train(request_path):
         allowed = {"schema_version", "task_id", "run_id", "experiment_id", "data", "model", "metrics", "seed", "preprocessing", "output_dir", "vision", "deberta"}
         if set(request) - allowed:
             raise ValueError(f"unknown request fields: {sorted(set(request) - allowed)}")
+        if isinstance(request.get("model"), dict) and request["model"].get("name") == "tabular_ensemble":
+            from .tabular_pipeline import train_tabular
+            return train_tabular(request_path)
         if isinstance(request.get("model"), dict) and request["model"].get("name") == "frozen_vision":
             from .vision_pipeline import train_image
             return train_image(request_path)

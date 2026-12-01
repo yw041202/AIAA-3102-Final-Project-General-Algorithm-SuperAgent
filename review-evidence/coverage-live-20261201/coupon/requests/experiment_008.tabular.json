@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "data": {
+    "source": "partb",
+    "config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb\\configs\\coupon.json",
+    "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\final_project_tasks\\final_project_tasks\\in_vehicle_coupon_recommendation",
+    "partb_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb",
+    "preprocess_options": {}
+  },
+  "plan": {
+    "threshold": 0.5,
+    "members": [
+      {
+        "candidate": {
+          "algorithm": "lightgbm",
+          "encoding": "native",
+          "params": {
+            "n_estimators": 700,
+            "learning_rate": 0.03,
+            "num_leaves": 127,
+            "min_child_samples": 10,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0,
+            "n_jobs": 4
+          },
+          "rules": {
+            "numeric_columns": [
+              "temperature",
+              "has_children",
+              "toCoupon_GEQ5min",
+              "toCoupon_GEQ15min",
+              "toCoupon_GEQ25min",
+              "direction_same",
+              "direction_opp"
+            ]
+          }
+        },
+        "seed": 42,
+        "weight": 1
+      }
+    ]
+  },
+  "output_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\coverage_dec1_coupon\\experiment_008"
+}

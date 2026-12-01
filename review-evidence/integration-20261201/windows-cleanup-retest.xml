@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.980" timestamp="2026-12-01T16:35:52.195704+08:00" hostname="yw-v-"><testcase classname="tests.test_code_executor" name="test_child_process_group_cleaned_up" time="1.941" /></testsuite></testsuites>

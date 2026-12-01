@@ -1,0 +1,306 @@
+{
+  "status": "success",
+  "task_id": "synthetic_tabular",
+  "run_id": "offline_001",
+  "offline": true,
+  "official_result": false,
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "run_directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001",
+  "stop_reason": "planner_stop",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Compare an eligible family",
+        "model": {
+          "name": "logistic_regression",
+          "params": {}
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.0,
+          "validation_seconds": 0.0,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            5
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 1.4060000000026776,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 1.0
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1_macro": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0
+        },
+        "warnings": [
+          "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+        ],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "encoded_non_tree"
+      ]
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Compare an eligible family",
+        "model": {
+          "name": "random_forest",
+          "params": {
+            "n_estimators": 10
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.031000000002677552,
+          "validation_seconds": 0.0,
+          "classifier": "RandomForestClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.2039999999979045,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 1.0
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1_macro": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "bagged_trees"
+      ]
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Compare an eligible family",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "rules": {
+                    "numeric_columns": []
+                  },
+                  "params": {
+                    "n_estimators": 20,
+                    "n_jobs": 1,
+                    "min_child_samples": 1
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "training_feedback": {
+        "elapsed_seconds": 0.6870000000053551,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 1.0
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1_macro": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    }
+  ],
+  "budget": {
+    "offline": true
+  },
+  "selected": {
+    "experiment_id": "experiment_001",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Compare an eligible family",
+      "model": {
+        "name": "logistic_regression",
+        "params": {}
+      },
+      "preprocess_options": {}
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 1.0
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 0.0,
+        "validation_seconds": 0.0,
+        "classifier": "LogisticRegression",
+        "has_probabilities": true,
+        "iterations": [
+          5
+        ],
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 1.4060000000026776,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 1.0
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0
+      },
+      "warnings": [
+        "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+      ],
+      "data_warnings": [
+        "Shared input rows detected; official splits were preserved."
+      ],
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\artifacts\\synthetic_tabular\\offline_001\\experiment_001"
+  },
+  "final_model": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001\\final_model",
+  "prediction": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "n_predictions": 12,
+    "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001\\predictions.csv",
+    "metadata_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001\\predictions.csv.metadata.json",
+    "source_experiment_id": "experiment_001",
+    "classes": [
+      0,
+      1
+    ],
+    "probability_columns": {},
+    "input_sha256": "2fb6f0363d638c565d7ef7075b0e14c1e630d299d84bf4ab5bd5130588897129",
+    "input_source": "partb",
+    "input_hash_kind": "features_and_ids",
+    "split": "test",
+    "preprocessor_sha256": "741cd6f90ce0d2b6841205fba330df09f1e02b083c08d46759f4979e6ba84e7c",
+    "partb_source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8",
+    "model_sha256": "f32a3483b221a42749c075cd3325829b4a1ec68bd92b3be1a916bfc00137dc4b",
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "exploration": {
+    "mode": "family_coverage",
+    "phase": "refinement",
+    "coverage_round_limit": 3,
+    "coverage_rounds_remaining": 0,
+    "required_next_families": [],
+    "successful_families": [
+      "bagged_trees",
+      "encoded_non_tree",
+      "lightgbm"
+    ],
+    "pending_families": [],
+    "failure_limited_families": [],
+    "coverage_complete": true,
+    "families": {
+      "encoded_non_tree": {
+        "candidates": [
+          {
+            "model": "logistic_regression",
+            "variant": null
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "bagged_trees": {
+        "candidates": [
+          {
+            "model": "random_forest",
+            "variant": null
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "lightgbm": {
+        "candidates": [
+          {
+            "model": "tabular_ensemble",
+            "variant": "lightgbm"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      }
+    },
+    "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+  }
+}

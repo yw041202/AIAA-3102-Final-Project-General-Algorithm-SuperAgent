@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "selection_owner": "A",
+  "task_identity_lookup": false,
+  "models": [
+    {
+      "name": "logistic_regression",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "baseline",
+      "planner_parameter_fields": [
+        "C",
+        "max_iter",
+        "solver",
+        "class_weight",
+        "feature_scaling",
+        "svd_components"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ]
+    },
+    {
+      "name": "random_forest",
+      "modalities": [
+        "tabular",
+        "text"
+      ],
+      "search_priority": "baseline",
+      "planner_parameter_fields": [
+        "n_estimators",
+        "max_depth",
+        "min_samples_leaf",
+        "max_features",
+        "class_weight",
+        "n_jobs"
+      ],
+      "probabilities": "always",
+      "requires_nonnegative_features": false,
+      "raw_native_tabular": false,
+      "optional_dependency": null,
+      "constraints": [
+        "fit preprocessing on training data only; retain its state for prediction"
+      ]
+    },
+    {
+      "name": "tabular_ensemble",
+      "modalities": [
+        "tabular"
+      ],
+      "planner_parameter_fields": [
+        "members",
+        "threshold"
+      ],
+      "probabilities": "always",
+      "constraints": [
+        "binary 0/1 labels only; preprocess_options must be empty",
+        "members: 1-4 objects with candidate, seed, weight; threshold fixed at 0.5",
+        "candidate: algorithm (lightgbm/catboost/xgboost/extra_trees), encoding, params, rules",
+        "rules.numeric_columns must explicitly list numeric columns; other fields remain categorical",
+        "catboost encoding=catboost; lightgbm encoding=native/onehot; xgboost/extra_trees encoding=onehot",
+        "Only available_algorithms may be used; seeds are fixed by A; maximum 4 CPU threads",
+        "Optional rules: ordinal_maps, frequency_columns, crosses, selected_values, aggregates, sums, drop_columns"
+      ],
+      "available_algorithms": [
+        "lightgbm"
+      ]
+    }
+  ],
+  "metrics": {
+    "accuracy": "maximize",
+    "balanced_accuracy": "maximize",
+    "f1_macro": "maximize",
+    "precision_macro": "maximize",
+    "recall_macro": "maximize",
+    "roc_auc": "maximize",
+    "log_loss": "minimize"
+  },
+  "text_preprocessing": {
+    "analyzer": [
+      "word",
+      "char",
+      "word_char"
+    ],
+    "combine": [
+      "concat",
+      "difference"
+    ],
+    "joint_fields": [
+      "max_features",
+      "min_df",
+      "lowercase",
+      "char_weight",
+      "style_features"
+    ],
+    "joint_constraints": "word_char uses fixed word [1,2]/char [3,5]; difference requires two ordered columns"
+  },
+  "runtime_path_fields": "A supplies actual paths from deployment config; model-generated paths are not needed",
+  "strategy_document": "ABC_HANDOFF.md",
+  "unavailable_models": []
+}

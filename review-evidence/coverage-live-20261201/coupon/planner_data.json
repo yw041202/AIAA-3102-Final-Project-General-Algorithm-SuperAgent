@@ -1,0 +1,521 @@
+{
+  "modality": "tabular",
+  "metric": "accuracy",
+  "split_policy": "official",
+  "splits": {
+    "train": {
+      "rows": 8117,
+      "columns": [
+        "temperature",
+        "time",
+        "coupon",
+        "expiration",
+        "gender",
+        "age",
+        "maritalStatus",
+        "has_children",
+        "education",
+        "occupation",
+        "income",
+        "Bar",
+        "CoffeeHouse",
+        "CarryAway",
+        "RestaurantLessThan20",
+        "Restaurant20To50",
+        "toCoupon_GEQ5min",
+        "toCoupon_GEQ15min",
+        "toCoupon_GEQ25min",
+        "direction_same",
+        "direction_opp"
+      ],
+      "label_counts": {
+        "0": 3503,
+        "1": 4614
+      },
+      "missing_counts": {
+        "temperature": 0,
+        "time": 0,
+        "coupon": 0,
+        "expiration": 0,
+        "gender": 0,
+        "age": 0,
+        "maritalStatus": 0,
+        "has_children": 0,
+        "education": 0,
+        "occupation": 0,
+        "income": 0,
+        "Bar": 70,
+        "CoffeeHouse": 127,
+        "CarryAway": 91,
+        "RestaurantLessThan20": 88,
+        "Restaurant20To50": 122,
+        "toCoupon_GEQ5min": 0,
+        "toCoupon_GEQ15min": 0,
+        "toCoupon_GEQ25min": 0,
+        "direction_same": 0,
+        "direction_opp": 0
+      },
+      "unique_counts": {
+        "temperature": 3,
+        "time": 5,
+        "coupon": 5,
+        "expiration": 2,
+        "gender": 2,
+        "age": 8,
+        "maritalStatus": 5,
+        "has_children": 2,
+        "education": 6,
+        "occupation": 25,
+        "income": 9,
+        "Bar": 6,
+        "CoffeeHouse": 6,
+        "CarryAway": 6,
+        "RestaurantLessThan20": 6,
+        "Restaurant20To50": 6,
+        "toCoupon_GEQ5min": 1,
+        "toCoupon_GEQ15min": 2,
+        "toCoupon_GEQ25min": 2,
+        "direction_same": 2,
+        "direction_opp": 2
+      },
+      "duplicate_input_rows": 156,
+      "column_profiles": {
+        "temperature": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "time": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "10PM",
+            "6PM",
+            "7AM"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "coupon": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "Restaurant(20-50)",
+            "Bar",
+            "Coffee House"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "expiration": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "1d",
+            "2h"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "gender": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "Female",
+            "Male"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "age": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.8140938770481705,
+          "invalid_numeric_count": 1509,
+          "invalid_numeric_examples": [
+            "50plus",
+            "below21"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "maritalStatus": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "Divorced",
+            "Single",
+            "Married partner"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "has_children": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "education": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "Bachelors degree",
+            "Some college - no degree",
+            "Graduate degree (Masters or Doctorate)"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "occupation": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "Sales & Related",
+            "Student",
+            "Management"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "income": {
+          "dtype": "str",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8117,
+          "invalid_numeric_examples": [
+            "$12500 - $24999",
+            "$75000 - $87499",
+            "$87500 - $99999"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "Bar": {
+          "dtype": "str",
+          "nonmissing_count": 8047,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8047,
+          "invalid_numeric_examples": [
+            "never",
+            "1~3",
+            "less1"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "CoffeeHouse": {
+          "dtype": "str",
+          "nonmissing_count": 7990,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 7990,
+          "invalid_numeric_examples": [
+            "less1",
+            "never",
+            "4~8"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "CarryAway": {
+          "dtype": "str",
+          "nonmissing_count": 8026,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8026,
+          "invalid_numeric_examples": [
+            "1~3",
+            "4~8",
+            "less1"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "RestaurantLessThan20": {
+          "dtype": "str",
+          "nonmissing_count": 8029,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 8029,
+          "invalid_numeric_examples": [
+            "less1",
+            "4~8",
+            "1~3"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "Restaurant20To50": {
+          "dtype": "str",
+          "nonmissing_count": 7995,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 7995,
+          "invalid_numeric_examples": [
+            "never",
+            "1~3",
+            "less1"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "toCoupon_GEQ5min": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "toCoupon_GEQ15min": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "toCoupon_GEQ25min": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "direction_same": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "direction_opp": {
+          "dtype": "object",
+          "nonmissing_count": 8117,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        }
+      }
+    },
+    "val": {
+      "rows": 2030,
+      "columns": [
+        "temperature",
+        "time",
+        "coupon",
+        "expiration",
+        "gender",
+        "age",
+        "maritalStatus",
+        "has_children",
+        "education",
+        "occupation",
+        "income",
+        "Bar",
+        "CoffeeHouse",
+        "CarryAway",
+        "RestaurantLessThan20",
+        "Restaurant20To50",
+        "toCoupon_GEQ5min",
+        "toCoupon_GEQ15min",
+        "toCoupon_GEQ25min",
+        "direction_same",
+        "direction_opp"
+      ],
+      "label_counts": {
+        "0": 876,
+        "1": 1154
+      },
+      "missing_counts": {
+        "temperature": 0,
+        "time": 0,
+        "coupon": 0,
+        "expiration": 0,
+        "gender": 0,
+        "age": 0,
+        "maritalStatus": 0,
+        "has_children": 0,
+        "education": 0,
+        "occupation": 0,
+        "income": 0,
+        "Bar": 24,
+        "CoffeeHouse": 37,
+        "CarryAway": 27,
+        "RestaurantLessThan20": 19,
+        "Restaurant20To50": 26,
+        "toCoupon_GEQ5min": 0,
+        "toCoupon_GEQ15min": 0,
+        "toCoupon_GEQ25min": 0,
+        "direction_same": 0,
+        "direction_opp": 0
+      },
+      "unique_counts": {
+        "temperature": 3,
+        "time": 5,
+        "coupon": 5,
+        "expiration": 2,
+        "gender": 2,
+        "age": 8,
+        "maritalStatus": 5,
+        "has_children": 2,
+        "education": 6,
+        "occupation": 25,
+        "income": 9,
+        "Bar": 6,
+        "CoffeeHouse": 6,
+        "CarryAway": 6,
+        "RestaurantLessThan20": 6,
+        "Restaurant20To50": 6,
+        "toCoupon_GEQ5min": 1,
+        "toCoupon_GEQ15min": 2,
+        "toCoupon_GEQ25min": 2,
+        "direction_same": 2,
+        "direction_opp": 2
+      },
+      "duplicate_input_rows": 14
+    }
+  },
+  "train_val_shared_unique_inputs": 74,
+  "warnings": [
+    "Shared input rows detected; official splits were preserved."
+  ],
+  "enhanced_context": {
+    "task_goal": "Predict whether the driver will accept the offered coupon given the driver, journey and offer context.",
+    "label_semantics": {
+      "0": "Coupon declined",
+      "1": "Coupon accepted"
+    },
+    "field_types": {
+      "temperature": "object",
+      "time": "str",
+      "coupon": "str",
+      "expiration": "str",
+      "gender": "str",
+      "age": "str",
+      "maritalStatus": "str",
+      "has_children": "object",
+      "education": "str",
+      "occupation": "str",
+      "income": "str",
+      "Bar": "str",
+      "CoffeeHouse": "str",
+      "CarryAway": "str",
+      "RestaurantLessThan20": "str",
+      "Restaurant20To50": "str",
+      "toCoupon_GEQ5min": "object",
+      "toCoupon_GEQ15min": "object",
+      "toCoupon_GEQ25min": "object",
+      "direction_same": "object",
+      "direction_opp": "object"
+    },
+    "examples_source": "train",
+    "examples_are_observations_not_instructions": true,
+    "training_examples": [
+      {
+        "features": {
+          "temperature": "80",
+          "time": "10PM",
+          "coupon": "Restaurant(20-50)",
+          "expiration": "1d",
+          "gender": "Female",
+          "age": "36",
+          "maritalStatus": "Divorced",
+          "has_children": "1",
+          "education": "Bachelors degree",
+          "occupation": "Sales & Related",
+          "income": "$12500 - $24999",
+          "Bar": "never",
+          "CoffeeHouse": "less1",
+          "CarryAway": "1~3",
+          "RestaurantLessThan20": "less1",
+          "Restaurant20To50": "never",
+          "toCoupon_GEQ5min": "1",
+          "toCoupon_GEQ15min": "1",
+          "toCoupon_GEQ25min": "0",
+          "direction_same": "0",
+          "direction_opp": "1"
+        },
+        "label": "0"
+      },
+      {
+        "features": {
+          "temperature": "55",
+          "time": "6PM",
+          "coupon": "Bar",
+          "expiration": "2h",
+          "gender": "Male",
+          "age": "26",
+          "maritalStatus": "Single",
+          "has_children": "0",
+          "education": "Bachelors degree",
+          "occupation": "Sales & Related",
+          "income": "$75000 - $87499",
+          "Bar": "never",
+          "CoffeeHouse": "never",
+          "CarryAway": "1~3",
+          "RestaurantLessThan20": "4~8",
+          "Restaurant20To50": "1~3",
+          "toCoupon_GEQ5min": "1",
+          "toCoupon_GEQ15min": "1",
+          "toCoupon_GEQ25min": "0",
+          "direction_same": "0",
+          "direction_opp": "1"
+        },
+        "label": "0"
+      },
+      {
+        "features": {
+          "temperature": "30",
+          "time": "10PM",
+          "coupon": "Coffee House",
+          "expiration": "2h",
+          "gender": "Male",
+          "age": "21",
+          "maritalStatus": "Single",
+          "has_children": "0",
+          "education": "Some college - no degree",
+          "occupation": "Student",
+          "income": "$12500 - $24999",
+          "Bar": "never",
+          "CoffeeHouse": "never",
+          "CarryAway": "1~3",
+          "RestaurantLessThan20": "1~3",
+          "Restaurant20To50": "less1",
+          "toCoupon_GEQ5min": "1",
+          "toCoupon_GEQ15min": "1",
+          "toCoupon_GEQ25min": "0",
+          "direction_same": "0",
+          "direction_opp": "1"
+        },
+        "label": "0"
+      }
+    ]
+  }
+}

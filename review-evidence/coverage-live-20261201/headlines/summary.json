@@ -1,0 +1,756 @@
+{
+  "status": "success",
+  "task_id": "headlines",
+  "run_id": "coverage_dec1_headlines",
+  "offline": false,
+  "official_result": false,
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "run_directory": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines",
+  "stop_reason": "max_steps",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "error",
+      "error": "{\"code\": \"invalid_json\", \"path\": \"$\", \"message\": \"Return strict JSON only: double quotes, null/true/false instead of None/True/False; no comments or markdown.\", \"line\": 1, \"column\": 417, \"parser_message\": \"Expecting ',' delimiter\"}",
+      "validation_error": {
+        "code": "invalid_json",
+        "path": "$",
+        "message": "Return strict JSON only: double quotes, null/true/false instead of None/True/False; no comments or markdown.",
+        "line": 1,
+        "column": 417,
+        "parser_message": "Expecting ',' delimiter"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "error",
+      "error": "{\"type\": \"ValueError\", \"message\": \"feature_scaling must be auto, none, standard or maxabs\"}",
+      "training_feedback": {
+        "elapsed_seconds": 1.6865142079986981,
+        "stage": "model_configuration",
+        "error": "{'type': 'ValueError', 'message': 'feature_scaling must be auto, none, standard or maxabs'}",
+        "execution_status": "error"
+      },
+      "decision": {
+        "action": "experiment",
+        "reason": "Prior attempt was an invalid-JSON error with no model result; coverage phase requires untested families. Start with a strong sparse-text baseline using ordered headline difference features for a pairwise comparison task.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null,
+            "feature_scaling": null,
+            "svd_components": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference",
+          "style_features": false
+        }
+      },
+      "exploration_families": [
+        "sparse_text"
+      ]
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase requires an untested required family; prior sparse-text attempt failed only on an invalid feature_scaling value, but required_next_families prioritize pretrained_text/small. Use a conservative DeBERTa small config within the 30-minute limit, preprocess_options empty as mandated.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "small",
+            "epochs": 3,
+            "batch_size": 8,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 2,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.01,
+            "warmup_ratio": 0.1,
+            "max_length": 64,
+            "patience": 1,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7319148936170212
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 3,
+          "stop_reason": "epochs_complete",
+          "optimizer_steps": 3112,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 2867354112
+        },
+        "elapsed_seconds": 339.95335084900034,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7319148936170212
+        },
+        "metrics": {
+          "accuracy": 0.7319148936170212,
+          "balanced_accuracy": 0.7314690255866727,
+          "f1_macro": 0.731563702625889,
+          "precision_macro": 0.7318975727296242,
+          "recall_macro": 0.7314690255866727
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/small"
+      ]
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase requires pretrained_text/base; small achieved 0.732 in ~340s, so base with similar modest config fits the 30-minute training limit and can improve accuracy. Preprocess options empty as mandated.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "base",
+            "epochs": 3,
+            "batch_size": 8,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 2,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.01,
+            "warmup_ratio": 0.1,
+            "max_length": 64,
+            "patience": 1,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7670212765957447
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 2,
+          "stop_reason": "early_stopping",
+          "optimizer_steps": 3111,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 3803377664
+        },
+        "elapsed_seconds": 597.4875370420013,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7670212765957447
+        },
+        "metrics": {
+          "accuracy": 0.7670212765957447,
+          "balanced_accuracy": 0.7667192078956785,
+          "f1_macro": 0.7667993189534177,
+          "precision_macro": 0.7669646743072682,
+          "recall_macro": 0.7667192078956785
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/base"
+      ]
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase still requires sparse_text, and prior sparse attempt failed only on an invalid feature_scaling value. Retry with a strong sparse-text pairwise baseline using signed headline difference features; feature_scaling set to the valid 'auto' value.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null,
+            "feature_scaling": "auto",
+            "svd_components": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference",
+          "style_features": false
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.06971644300028856,
+          "validation_seconds": 0.00806699600070715,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.701676201999362,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "metrics": {
+          "accuracy": 0.676595744680851,
+          "balanced_accuracy": 0.6760697348932643,
+          "f1_macro": 0.6761207021616132,
+          "precision_macro": 0.6764725910793327,
+          "recall_macro": 0.6760697348932643
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "sparse_text"
+      ]
+    },
+    {
+      "experiment_id": "experiment_006",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete; DeBERTa base leads at 0.767 vs sparse_text 0.677. Refinement should strengthen the best family. Base stopped early at epoch 2; use a lower learning rate, more patience and longer max_length to improve fine-tuning within the 30-minute limit.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "base",
+            "epochs": 4,
+            "batch_size": 8,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 2,
+            "learning_rate": 1.5e-05,
+            "weight_decay": 0.01,
+            "warmup_ratio": 0.1,
+            "max_length": 96,
+            "patience": 2,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7819148936170213
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 2,
+          "stop_reason": "early_stopping",
+          "optimizer_steps": 4148,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 3908504064
+        },
+        "elapsed_seconds": 771.6927077150012,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7819148936170213
+        },
+        "metrics": {
+          "accuracy": 0.7819148936170213,
+          "balanced_accuracy": 0.7818701053995172,
+          "f1_macro": 0.781825757241245,
+          "precision_macro": 0.7817973518810339,
+          "recall_macro": 0.7818701053995172
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/base"
+      ]
+    },
+    {
+      "experiment_id": "experiment_007",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete and DeBERTa base leads at 0.782. Refinement of the best family: previous base run early-stopped at epoch 2 with lr 1.5e-05 and max_length 96. Slightly longer sequences, a modestly lower learning rate, and patience 2 can capture more signal for these headline-vs-headline pairs while staying within the 30-minute training limit.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "base",
+            "epochs": 5,
+            "batch_size": 8,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 2,
+            "learning_rate": 1e-05,
+            "weight_decay": 0.01,
+            "warmup_ratio": 0.1,
+            "max_length": 128,
+            "patience": 2,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.774468085106383
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 2,
+          "stop_reason": "early_stopping",
+          "optimizer_steps": 4149,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 3908504064
+        },
+        "elapsed_seconds": 777.7365102889999,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.774468085106383
+        },
+        "metrics": {
+          "accuracy": 0.774468085106383,
+          "balanced_accuracy": 0.7742946566475979,
+          "f1_macro": 0.7743209697584663,
+          "precision_macro": 0.7743543045607549,
+          "recall_macro": 0.7742946566475979
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/base"
+      ]
+    },
+    {
+      "experiment_id": "experiment_008",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete and DeBERTa base leads at 0.782 (experiment_006). That config early-stopped at epoch 2; reducing max_length hurt (experiment_007). Return to the winning max_length=96 with slightly stronger regularization and a marginally higher learning rate to get more useful epochs while staying within the 30-minute limit.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "base",
+            "epochs": 4,
+            "batch_size": 8,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 2,
+            "learning_rate": 1.8e-05,
+            "weight_decay": 0.02,
+            "warmup_ratio": 0.1,
+            "max_length": 96,
+            "patience": 2,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.774468085106383
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 2,
+          "stop_reason": "early_stopping",
+          "optimizer_steps": 4148,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 3908504064
+        },
+        "elapsed_seconds": 787.1910118389987,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.774468085106383
+        },
+        "metrics": {
+          "accuracy": 0.774468085106383,
+          "balanced_accuracy": 0.7743943038060686,
+          "f1_macro": 0.7743659420289855,
+          "precision_macro": 0.7743445989701974,
+          "recall_macro": 0.7743943038060686
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/base"
+      ]
+    },
+    {
+      "experiment_id": "experiment_009",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete; DeBERTa base leads at 0.782 with max_length 96, lr 1.5e-05, patience 2 (experiment_006). The lower-patience variants and max_length 128 underperformed. A grounded refinement returns to the winning max_length=96 but increases batch size to 16 with lr 1.5e-05 and more epochs to smooth updates and allow a longer patient schedule; keep swap/symmetric prediction to match the pairwise setup, all within the 30-minute limit.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "base",
+            "epochs": 5,
+            "batch_size": 16,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 1,
+            "learning_rate": 1.5e-05,
+            "weight_decay": 0.01,
+            "warmup_ratio": 0.1,
+            "max_length": 96,
+            "patience": 3,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7787234042553192
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 2,
+          "stop_reason": "early_stopping",
+          "optimizer_steps": 5185,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 3883720192
+        },
+        "elapsed_seconds": 579.6565666440001,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7787234042553192
+        },
+        "metrics": {
+          "accuracy": 0.7787234042553192,
+          "balanced_accuracy": 0.77815371933019,
+          "f1_macro": 0.7783219954648526,
+          "precision_macro": 0.779063796527295,
+          "recall_macro": 0.77815371933019
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/base"
+      ]
+    },
+    {
+      "experiment_id": "experiment_010",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete and DeBERTa base leads at 0.782 (experiment_006: max_length 96, lr 1.5e-05, patience 2, batch 8, 2 grad accumulation). Batch-16 variant reached 0.779 and lower-lr/longer variants underperformed. With one remaining step, refine the winning family by returning to the exact winning shape but slightly increasing regularization strength via a lower weight_decay-free tweak is risky; instead add symmetric_prediction-preserving config with batch 8 and only extend epochs to 5 while keeping patience 2 and the winning lr/length, letting the best epoch be selected if it stops early.",
+        "model": {
+          "name": "deberta_pair",
+          "params": {
+            "size": "base",
+            "epochs": 5,
+            "batch_size": 8,
+            "eval_batch_size": 16,
+            "gradient_accumulation": 2,
+            "learning_rate": 1.5e-05,
+            "weight_decay": 0.01,
+            "warmup_ratio": 0.1,
+            "max_length": 96,
+            "patience": 2,
+            "swap_augmentation": true,
+            "symmetric_prediction": true,
+            "precision": "fp16",
+            "gradient_checkpointing": false
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7574468085106383
+      },
+      "training_feedback": {
+        "training": {
+          "best_epoch": 1,
+          "stop_reason": "early_stopping",
+          "optimizer_steps": 3111,
+          "train_rows": 8301,
+          "augmented_rows": 16602,
+          "precision": "fp16",
+          "cuda_peak_allocated_bytes": 3908504064
+        },
+        "elapsed_seconds": 591.8814172330003,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7574468085106383
+        },
+        "metrics": {
+          "accuracy": 0.7574468085106383,
+          "balanced_accuracy": 0.7567658155893451,
+          "f1_macro": 0.7569141986062717,
+          "precision_macro": 0.75789655658725,
+          "recall_macro": 0.7567658155893451
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "pretrained_text/base"
+      ]
+    }
+  ],
+  "budget": {
+    "task_id": "headlines",
+    "budget_rmb": "20",
+    "spent_rmb": "0.546124",
+    "held_reserved_rmb": "0.010817",
+    "available_rmb": "19.443059",
+    "calls": 73,
+    "settled": 72,
+    "uncertain": 1,
+    "errors": 1,
+    "over_budget": false
+  },
+  "selected": {
+    "experiment_id": "experiment_006",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Coverage is complete; DeBERTa base leads at 0.767 vs sparse_text 0.677. Refinement should strengthen the best family. Base stopped early at epoch 2; use a lower learning rate, more patience and longer max_length to improve fine-tuning within the 30-minute limit.",
+      "model": {
+        "name": "deberta_pair",
+        "params": {
+          "size": "base",
+          "epochs": 4,
+          "batch_size": 8,
+          "eval_batch_size": 16,
+          "gradient_accumulation": 2,
+          "learning_rate": 1.5e-05,
+          "weight_decay": 0.01,
+          "warmup_ratio": 0.1,
+          "max_length": 96,
+          "patience": 2,
+          "swap_augmentation": true,
+          "symmetric_prediction": true,
+          "precision": "fp16",
+          "gradient_checkpointing": false
+        }
+      },
+      "preprocess_options": {}
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7819148936170213
+    },
+    "training_feedback": {
+      "training": {
+        "best_epoch": 2,
+        "stop_reason": "early_stopping",
+        "optimizer_steps": 4148,
+        "train_rows": 8301,
+        "augmented_rows": 16602,
+        "precision": "fp16",
+        "cuda_peak_allocated_bytes": 3908504064
+      },
+      "elapsed_seconds": 771.6927077150012,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7819148936170213
+      },
+      "metrics": {
+        "accuracy": 0.7819148936170213,
+        "balanced_accuracy": 0.7818701053995172,
+        "f1_macro": 0.781825757241245,
+        "precision_macro": 0.7817973518810339,
+        "recall_macro": 0.7818701053995172
+      },
+      "warnings": [],
+      "data_warnings": [],
+      "execution_status": "success"
+    },
+    "artifact": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_006/model"
+  },
+  "final_model": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/final_model",
+  "prediction": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "output": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/predictions.csv",
+    "output_sha256": "991ea5743e700ee1d48eb94c08ff682931bbaab2692fb0b9072df341eb168c5c",
+    "input_sha256": "dd53284eca841b60bd83f852b1e44c6e01b94a01446e5dcbe0931b435ef5f2fd",
+    "artifact_manifest_sha256": "04b92803cb0f3873c0500f095c65bf8953383c062d5dd692e5958e3783f238bc",
+    "label_mapping": {
+      "0": "second_text_higher",
+      "1": "first_text_higher"
+    },
+    "symmetric_prediction": true,
+    "elapsed_seconds": 15.432834613999148,
+    "precision": "fp16",
+    "fit_calls": 0,
+    "n_predictions": 3232,
+    "output_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/predictions.csv",
+    "source_experiment_id": "experiment_006",
+    "classes": [
+      0,
+      1
+    ],
+    "input_source": "partb",
+    "fixture_only": false,
+    "probability_columns": {}
+  },
+  "final_evaluation": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.7530940594059405,
+    "n_samples": 3232,
+    "selected_experiment_id": "experiment_006",
+    "used_for_selection": false
+  },
+  "exploration": {
+    "mode": "family_coverage",
+    "phase": "refinement",
+    "coverage_round_limit": 6,
+    "coverage_rounds_remaining": 0,
+    "required_next_families": [],
+    "successful_families": [
+      "pretrained_text/base",
+      "pretrained_text/small",
+      "sparse_text"
+    ],
+    "pending_families": [],
+    "failure_limited_families": [],
+    "coverage_complete": true,
+    "families": {
+      "sparse_text": {
+        "candidates": [
+          {
+            "model": "logistic_regression",
+            "variant": null
+          },
+          {
+            "model": "random_forest",
+            "variant": null
+          },
+          {
+            "model": "linear_svm",
+            "variant": null
+          },
+          {
+            "model": "rbf_svm",
+            "variant": null
+          },
+          {
+            "model": "complement_nb",
+            "variant": null
+          },
+          {
+            "model": "mlp",
+            "variant": null
+          },
+          {
+            "model": "gradient_boosting",
+            "variant": null
+          }
+        ],
+        "attempts": 2,
+        "failures": 1
+      },
+      "pretrained_text/small": {
+        "candidates": [
+          {
+            "model": "deberta_pair",
+            "variant": "small"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "pretrained_text/base": {
+        "candidates": [
+          {
+            "model": "deberta_pair",
+            "variant": "base"
+          }
+        ],
+        "attempts": 6,
+        "failures": 0
+      }
+    },
+    "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+  }
+}

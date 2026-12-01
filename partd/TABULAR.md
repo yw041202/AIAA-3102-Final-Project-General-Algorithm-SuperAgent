@@ -2,7 +2,7 @@
 
 本工具扩展 D 的 CPU 候选范围：LightGBM、CatBoost、XGBoost、ExtraTrees，支持显式特征规则、训练内交叉拟合统计、分组模型、种子平均、概率平均和 OOF 融合。当前仅支持标签为 0/1 的二分类。
 
-这是独立的 `partd.tabular` 入口。现有 `partd train/predict`、A/B/C 源码和默认搜索流程不变；队长决定是否接入。新入口的请求与产物结构独立，不能直接交给旧 `partd predict` 或让 A 猜测其目录。
+原独立 `partd.tabular` 入口保留。12月1日本地整合新增 `tabular_pipeline` 适配器：A 可通过统一 train/predict 调用 `tabular_ensemble`，包装产物包含 tabular_adapter.json，支持主指标与附加指标、B 的预测输入及源码校验。纯独立入口生成的旧包仍须使用独立入口预测。详见根目录 INTEGRATION_20261201_ZH.md。
 
 ## 安装与发现
 
@@ -74,7 +74,7 @@ python partd/examples/tabular_demo.py --output /new/path/tabular-demo --algorith
 
 ## 按角色对接
 
-- **A：** 增加新入口的调度和结果解析，读取 `event=partd.tabular.result`；将 `primary_metric`、artifact、错误、时长送回规划器。先运行 capabilities 再生成合法列规则；不要将本文或开发最优配置变成按任务名查表的答案。最终选择、停止、OOF 计划和融合预算由 A 决定。当前默认 Agent 未自动调用此入口。
+- **A：** 增加新入口的调度和结果解析，读取 `event=partd.tabular.result`；将 `primary_metric`、artifact、错误、时长送回规划器。先运行 capabilities 再生成合法列规则；不要将本文或开发最优配置变成按任务名查表的答案。最终选择、停止、OOF 计划和融合预算由 A 决定。当前 A 通过统一适配器开放有限的固定成员融合；OOF 搜索驱动尚未由 A 自动调度。
 - **B：** 提供未经编码的原始帧、固定列顺序、标签与唯一且跨 split 不重叠的 ID；`preprocess_options={}`。如需 B 读取预测 NPY 或其他格式，调用 `load_prediction()` 后将原始特征与 ID 写入本入口的预测 CSV；不能先把类别变成数值编码再走原始规则。
 - **C：** 安装 requirements-tabular.txt，统一 Python/依赖并重新训练产物；通过 `tabular_worker.py` 的 `train/predict` 参数调用 PythonExecutor。工作环境的 PYTHONPATH 指向仓库 `partd/src`，使用绝对路径并保留 stdout/stderr 与执行日志。设置合适的 CPU 线程、候选数、种子数和超时；本地规模不能代表其他任务耗时。模型训练不需要 API key。
 

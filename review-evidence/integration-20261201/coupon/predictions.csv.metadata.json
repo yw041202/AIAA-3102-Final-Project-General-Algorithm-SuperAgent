@@ -1,0 +1,31 @@
+{
+  "event": "partd.result",
+  "schema_version": 1,
+  "command": "predict",
+  "status": "success",
+  "n_predictions": 2537,
+  "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\integration_dec1_cpu\\predictions.csv",
+  "metadata_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\integration_dec1_cpu\\predictions.csv.metadata.json",
+  "source_experiment_id": "experiment_006",
+  "classes": [
+    0,
+    1
+  ],
+  "probability_columns": {},
+  "input_sha256": "00087144709da48364606509340535352bdfda4800437f0a5f6b5c1b1d9e75a5",
+  "input_source": "partb",
+  "input_hash_kind": "features_and_ids",
+  "split": "test",
+  "preprocessor_sha256": "2d436f160e8ba0aff10806a3f05bc88d060f555deb52a6b8ab03b2f0d5d76831",
+  "partb_source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8",
+  "model_sha256": "b737d247e305e134cd2e3ed4cdb67d2d0e928d26cd3a31935a864f98bef81807",
+  "versions": {
+    "python": "3.11.5",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "joblib": "1.4.2",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "Pillow": "12.3.0"
+  }
+}

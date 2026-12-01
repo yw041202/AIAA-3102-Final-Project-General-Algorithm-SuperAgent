@@ -42,6 +42,15 @@ def capabilities(modality=None):
         "details_command": "vision-capabilities", "policy_command": "vision-suggest",
         "constraints": ["raw B image inputs; pre-provision pinned weights; keep backbone frozen",
                         "D owns weight-specific transforms; do not apply B's 64px preprocessor first"]})
+    models.append({"name": "tabular_ensemble", "modalities": ["tabular"],
+        "planner_parameter_fields": ["members", "threshold"], "probabilities": "always",
+        "constraints": ["binary 0/1 labels only; preprocess_options must be empty",
+            "members: 1-4 objects with candidate, seed, weight; threshold fixed at 0.5",
+            "candidate: algorithm (lightgbm/catboost/xgboost/extra_trees), encoding, params, rules",
+            "rules.numeric_columns must explicitly list numeric columns; other fields remain categorical",
+            "catboost encoding=catboost; lightgbm encoding=native/onehot; xgboost/extra_trees encoding=onehot",
+            "Only available_algorithms may be used; seeds are fixed by A; maximum 4 CPU threads",
+            "Optional rules: ordinal_maps, frequency_columns, crosses, selected_values, aggregates, sums, drop_columns"]})
     from .text_pair_pipeline import PARAMETERS
     models.append({"name": "deberta_pair", "modalities": ["text"], "search_priority": "optional",
         "planner_parameter_fields": PARAMETERS, "probabilities": "always", "optional_dependency": "requirements-deberta.txt",

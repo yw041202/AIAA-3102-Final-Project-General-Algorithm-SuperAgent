@@ -69,3 +69,9 @@ These production fixes change the SuperAgent source fingerprint. Historical live
 results remain evidence for their recorded version; before final submission,
 generate report results through complete autonomous runs of the final approved
 version. Offline tests and reloaded predictions do not replace those runs.
+
+## December classifier extension
+
+Install `requirements-models.lock` on top of the base lock (and the CPU vision lock for local DeBERTa interface tests), then run `python scripts/check_environment.py --models` and `python -m pip check`. This retains the team pandas/scipy versions rather than applying the older standalone D tabular requirements. The extension adds LightGBM/XGBoost and the pinned Transformers stack.
+
+GPU training uses the same base and model locks with PyTorch 2.6.0+cu124 and torchvision 0.21.0+cu124, replacing their CPU builds. Its full resolved package snapshot is archived with the December evidence; CPU and CUDA builds must not be installed together. Provision and verify DeBERTa weights before an autonomous run. See `INTEGRATION_20261201_ZH.md` for deployment and verification details.

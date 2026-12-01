@@ -1,0 +1,62 @@
+{
+  "execution": {
+    "execution_id": "exec_a07ab8250dce4186",
+    "task_id": "coupon",
+    "run_id": "coverage_dec1_coupon",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"status\": \"success\", \"command\": \"train\", \"metrics\": {\"accuracy\": 0.7546798029556651, \"balanced_accuracy\": 0.7442160679945871, \"f1_macro\": 0.7466224344938764, \"precision_macro\": 0.751789910412689, \"recall_macro\": 0.7442160679945871}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.7546798029556651}, \"artifact\": {\"directory\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\coverage_dec1_coupon\\\\experiment_008\"}, \"model_sha256\": \"02298705b913fffa7d34f1506f8ab5a6641c0bd33724bd9f6d04985f509a6328\", \"candidate_fit_requests\": 1, \"elapsed_seconds\": 7.686999999999898, \"test_data_used\": false, \"selection_owner\": \"A\", \"task_id\": \"coupon\", \"run_id\": \"coverage_dec1_coupon\", \"experiment_id\": \"experiment_008\", \"schema_version\": 1}\n",
+    "stderr": "",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\execution\\experiment_008\\stdout_stderr\\partc_out_g4uk3c0q.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\execution\\experiment_008\\stdout_stderr\\partc_err_z59qwiey.txt",
+    "elapsed_seconds": 14.468000000000075,
+    "timeout_seconds": 600,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T11:42:53.887865+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "status": "success",
+    "command": "train",
+    "metrics": {
+      "accuracy": 0.7546798029556651,
+      "balanced_accuracy": 0.7442160679945871,
+      "f1_macro": 0.7466224344938764,
+      "precision_macro": 0.751789910412689,
+      "recall_macro": 0.7442160679945871
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7546798029556651
+    },
+    "artifact": {
+      "directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\coverage_dec1_coupon\\experiment_008"
+    },
+    "model_sha256": "02298705b913fffa7d34f1506f8ab5a6641c0bd33724bd9f6d04985f509a6328",
+    "candidate_fit_requests": 1,
+    "elapsed_seconds": 7.686999999999898,
+    "test_data_used": false,
+    "selection_owner": "A",
+    "task_id": "coupon",
+    "run_id": "coverage_dec1_coupon",
+    "experiment_id": "experiment_008",
+    "schema_version": 1
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "coupon",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\execution\\experiment_008\\logs\\execution.jsonl"
+}

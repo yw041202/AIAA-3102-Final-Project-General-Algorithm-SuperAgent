@@ -1,0 +1,58 @@
+{
+  "experiment_id": "experiment_009",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Best remains word_char difference TF-IDF C=0.3 char_weight=0.5 (0.6936); char_weight 0.8, 0.35, and min_df=1 hurt. With 2 steps left, the most valuable move is a priority model (gradient_boosting) on the proven winning feature space to test nonlinear interactions; but tree ensembles on 50k sparse features can be costly. Instead, a compact linear_svm at the winning regularization (calibrated, C near 0.3) on the exact winning features is a cheap, untried, distinct configuration that directly compares the priority SVM against the LR winner under the same representation.",
+    "model": {
+      "name": "linear_svm",
+      "params": {
+        "C": 0.3,
+        "max_iter": 5000,
+        "tol": 0.0001,
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "preprocess_options": {
+      "analyzer": "word_char",
+      "max_features": 50000,
+      "min_df": 2,
+      "lowercase": true,
+      "char_weight": 0.5,
+      "combine": "difference"
+    }
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.6968085106382979
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 0.8752692919997571,
+      "validation_seconds": 0.01867695199962327,
+      "classifier": "CalibratedClassifierCV",
+      "has_probabilities": true,
+      "iterations": null,
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 12.8004379540007,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6968085106382979
+    },
+    "metrics": {
+      "accuracy": 0.6968085106382979,
+      "balanced_accuracy": 0.6965177847530788,
+      "f1_macro": 0.6965581608185114,
+      "precision_macro": 0.6966380232410581,
+      "recall_macro": 0.6965177847530788
+    },
+    "warnings": [],
+    "data_warnings": [],
+    "execution_status": "success"
+  },
+  "artifact": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009"
+}

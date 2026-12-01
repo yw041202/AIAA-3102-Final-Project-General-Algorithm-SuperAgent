@@ -78,6 +78,9 @@
         },
         {
           "$ref": "#/$defs/deberta_model"
+        },
+        {
+          "$ref": "#/$defs/tabular_ensemble_model"
         }
       ]
     },
@@ -558,6 +561,59 @@
         "max_wall_minutes": {
           "type": "number",
           "exclusiveMinimum": 0
+        }
+      }
+    },
+    "tabular_ensemble_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "params"
+      ],
+      "properties": {
+        "name": {
+          "const": "tabular_ensemble"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "members"
+          ],
+          "properties": {
+            "threshold": {
+              "const": 0.5
+            },
+            "members": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "candidate",
+                  "seed",
+                  "weight"
+                ],
+                "properties": {
+                  "candidate": {
+                    "type": "object"
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "weight": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

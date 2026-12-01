@@ -113,3 +113,37 @@ AI assistance: Part A implementation, integration review, tests and documentatio
 ## Released datasets and historical platform notes
 
 Both instructor datasets have completed live runs. Task configs reference the existing extracted folders without copying raw data into Git. [Earlier Diandong investigation](DATA_AND_DIANDONG_ZH.md) is historical; use the school HPC endpoint documented above. Existing run directories cannot be overwritten: for a new autonomous run, set a new run_id while keeping task_id, output_root and the persistent budget ledger unchanged.
+
+## December configuration additions
+
+`summary_mode` accepts `basic` (default) or `enhanced`. Enhanced mode adds the configuration fields `task_description` and `label_semantics`, training dtypes and up to three bounded training examples. It does not expose validation/test examples. `additional_metrics` defaults to balanced_accuracy, f1_macro, precision_macro and recall_macro; all are returned in planning feedback while the declared primary metric continues to select the final model. Probability-based metrics can be explicitly requested for compatible candidates.
+
+Released configurations use 10 steps and patience 5. Optional `deberta` deployment settings gate the text-pair candidate. For binary 0/1 tabular tasks, `tabular_ensemble` adapts raw D candidates and up to four fixed weighted members into the unified C execution/export/predict flow. OOF research tools are merged but are not automatically orchestrated by this adapter. See the repository December integration report for results and limits.
+
+## Family exploration policy
+
+A now defaults to `family_coverage`: compare available families before repeatedly tuning one family. The LLM still selects candidate parameters and exploration order; final selection remains the best successful validation metric. The policy never reads task names or historical benchmark scores to choose candidates.
+
+```json
+"exploration": {
+  "mode": "family_coverage",
+  "max_rounds": 6,
+  "max_failures_per_family": 2
+}
+```
+
+Both released configs use this six-round coverage limit within ten total planning rounds. Omitted `max_rounds` defaults to `max(1, max_steps - 2)`; omitted failure limit is two. Use `mode: "legacy"` for the earlier unconstrained strategy and controlled comparisons. The deterministic offline demo explicitly uses legacy mode.
+
+Families are scheduling groups, not an exhaustive algorithm taxonomy:
+
+- Tabular: encoded non-tree candidates; bagged trees; native/classic boosting; LightGBM; XGBoost. Raw CatBoost/ExtraTrees share their corresponding families with existing candidates. Only installed, contract-compatible algorithms enter the inventory; binary-only adapters remain excluded for other labels.
+- Text: sparse-text candidates; each verified pretrained size (DeBERTa small/base separately). A GPU or weights that have not passed runtime discovery cannot create a required family.
+- Images: each provisioned frozen backbone separately.
+
+During coverage, the planner receives filtered capabilities, remaining families, attempt/failure counts and deployment limits. Covered families alone and early `stop` are rejected before execution. Mixed tabular ensembles can include earlier families, but a positive-weight member must cover an eligible family. Examples in the decision contract follow the filtered capabilities, including the remaining DeBERTa size.
+
+Only a successful experiment with a valid validation metric marks a family successful. Untouched families precede retries; after the configured number of execution failures, a family is marked failure-limited for the coverage phase. Invalid decisions do not count as attempts. Consecutive rejected decisions are bounded by `patience`, preventing an invalid planner from looping indefinitely.
+
+Ordinary no-improvement patience is deferred during coverage and reset when entering refinement. Coverage ends when all families succeed, remaining families reach their failure limits, or its planning-round allowance expires. The remaining rounds permit normal validation-driven refinement and stopping. Total `max_steps`, the existing cumulative API budget, uncertain-call stopping and per-execution timeout always apply. Coverage can therefore remain incomplete; it is never silently reported as successful.
+
+`decisions.jsonl` records each `exploration_state`; `state.json` and `summary.json` expose successful, pending and failure-limited families. The coverage report distinguishes actual validated trials from rejected plans. These changes improve search breadth, but do not guarantee higher validation or test accuracy. Existing four-member/single-seed ensemble limits are unchanged by this policy update.

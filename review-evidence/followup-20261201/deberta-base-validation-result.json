@@ -1,0 +1,128 @@
+{
+  "execution": {
+    "execution_id": "exec_6ed7233bb7354250",
+    "task_id": "headlines",
+    "run_id": "deberta_base_validation_dec1",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"epoch\", \"epoch\": 1, \"train_loss\": 0.6719070061827666, \"validation\": {\"accuracy\": 0.7627659574468085, \"correct\": 717, \"total\": 940, \"log_loss\": 0.4949172866102251}, \"optimizer_steps\": 519, \"epoch_seconds\": 178.85794550500032, \"elapsed_seconds\": 185.95837456499976}\n{\"event\": \"epoch\", \"epoch\": 2, \"train_loss\": 0.4204643746868715, \"validation\": {\"accuracy\": 0.7819148936170213, \"correct\": 735, \"total\": 940, \"log_loss\": 0.5005190739427479}, \"optimizer_steps\": 1038, \"epoch_seconds\": 173.08790385500015, \"elapsed_seconds\": 360.28877602300054}\n{\"event\": \"epoch\", \"epoch\": 3, \"train_loss\": 0.2041731147034303, \"validation\": {\"accuracy\": 0.7606382978723404, \"correct\": 715, \"total\": 940, \"log_loss\": 0.7081246831753109}, \"optimizer_steps\": 1557, \"epoch_seconds\": 176.28887156900055, \"elapsed_seconds\": 537.5323264440003}\n{\"event\": \"epoch\", \"epoch\": 4, \"train_loss\": 0.12037911736663871, \"validation\": {\"accuracy\": 0.7691489361702127, \"correct\": 723, \"total\": 940, \"log_loss\": 0.8478036549413448}, \"optimizer_steps\": 2076, \"epoch_seconds\": 172.48819322999952, \"elapsed_seconds\": 710.0223351570003}\n{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"train\", \"status\": \"success\", \"task_id\": \"headlines\", \"run_id\": \"deberta_base_validation_dec1\", \"experiment_id\": \"base_reference\", \"metrics\": {\"accuracy\": 0.7819148936170213, \"balanced_accuracy\": 0.7815711639241051, \"f1_macro\": 0.7816774468384016, \"precision_macro\": 0.7819274376417233, \"recall_macro\": 0.7815711639241051, \"roc_auc\": 0.864423246776188, \"log_loss\": 0.500519073942748}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.7819148936170213}, \"artifact\": {\"directory\": \"/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model\", \"kind\": \"deberta_pair\", \"manifest\": \"/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model/text_pair.json\"}, \"input_source\": \"partb\", \"validation\": {\"accuracy\": 0.7819148936170213, \"correct\": 735, \"total\": 940, \"log_loss\": 0.5005190739427479}, \"candidate\": {\"size\": \"base\", \"epochs\": 4, \"batch_size\": 8, \"eval_batch_size\": 16, \"gradient_accumulation\": 4, \"learning_rate\": 2e-05, \"weight_decay\": 0.01, \"warmup_ratio\": 0.1, \"max_length\": 128, \"patience\": 2, \"swap_augmentation\": true, \"symmetric_prediction\": true, \"precision\": \"bf16\", \"gradient_checkpointing\": false}, \"training\": {\"best_epoch\": 2, \"stop_reason\": \"early_stopping\", \"optimizer_steps\": 2076, \"train_rows\": 8301, \"augmented_rows\": 16602, \"precision\": \"bf16\", \"cuda_peak_allocated_bytes\": 3905971712}, \"validation_predictions_path\": \"/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model/validation-predictions.csv\", \"data\": {\"train_rows\": 8301, \"validation_rows\": 940, \"train_sha256\": \"effdd8f72039ef62a1ec0356d4c4b93401af952772aa60fb7a65d24496f9c42c\", \"validation_sha256\": \"e163077f24a265a909d512ceb81025a8b4c5223b197bd41d1bd321537cd244b8\", \"validation_pairs_overlapping_train\": 0, \"validation_rows_with_seen_text\": 0, \"target_1_meaning\": \"first text has the higher target preference\", \"test_data_used\": false}, \"versions\": {\"python\": \"3.11.5 (main, Aug 26 2023, 07:22:50) [Clang 16.0.3 ]\", \"versions\": {\"torch\": \"2.6.0+cu124\", \"transformers\": \"4.51.3\", \"tokenizers\": \"0.21.1\", \"numpy\": \"1.26.4\", \"safetensors\": \"0.5.3\", \"sentencepiece\": \"0.2.0\"}, \"cuda_available\": true, \"torch_cuda\": \"12.4\", \"gpu\": \"NVIDIA GeForce RTX 4090\", \"gpu_memory_bytes\": 25261047808}, \"partd_source_sha256\": \"dc542b99c0541a33416884cee22f2e9889fc62e3dc7a5d9b2ff2bc2ed29501cc\", \"fixture_only\": false, \"official_autonomous_result\": false, \"test_data_used\": false, \"llm_api_calls\": 0, \"warnings\": [], \"data_warnings\": [], \"elapsed_seconds\": 713.9096470859995, \"result_path\": \"/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/result.json\"}\n",
+    "stderr": "/home/user/aiaa3102-dec1/.venv/lib/python3.11/site-packages/transformers/convert_slow_tokenizer.py:559: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.\n  warnings.warn(\nSome weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at /home/user/aiaa3102-dec1/weights/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']\nYou should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.\nYou're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.\n",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/deberta-base-validation-execution/stdout_stderr/partc_out_f3ci_98v.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/deberta-base-validation-execution/stdout_stderr/partc_err_cyxlvcb5.txt",
+    "elapsed_seconds": 716.3375183649996,
+    "timeout_seconds": 1920,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T10:08:39.171937+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "train",
+    "status": "success",
+    "task_id": "headlines",
+    "run_id": "deberta_base_validation_dec1",
+    "experiment_id": "base_reference",
+    "metrics": {
+      "accuracy": 0.7819148936170213,
+      "balanced_accuracy": 0.7815711639241051,
+      "f1_macro": 0.7816774468384016,
+      "precision_macro": 0.7819274376417233,
+      "recall_macro": 0.7815711639241051,
+      "roc_auc": 0.864423246776188,
+      "log_loss": 0.500519073942748
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7819148936170213
+    },
+    "artifact": {
+      "directory": "/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model",
+      "kind": "deberta_pair",
+      "manifest": "/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model/text_pair.json"
+    },
+    "input_source": "partb",
+    "validation": {
+      "accuracy": 0.7819148936170213,
+      "correct": 735,
+      "total": 940,
+      "log_loss": 0.5005190739427479
+    },
+    "candidate": {
+      "size": "base",
+      "epochs": 4,
+      "batch_size": 8,
+      "eval_batch_size": 16,
+      "gradient_accumulation": 4,
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_length": 128,
+      "patience": 2,
+      "swap_augmentation": true,
+      "symmetric_prediction": true,
+      "precision": "bf16",
+      "gradient_checkpointing": false
+    },
+    "training": {
+      "best_epoch": 2,
+      "stop_reason": "early_stopping",
+      "optimizer_steps": 2076,
+      "train_rows": 8301,
+      "augmented_rows": 16602,
+      "precision": "bf16",
+      "cuda_peak_allocated_bytes": 3905971712
+    },
+    "validation_predictions_path": "/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model/validation-predictions.csv",
+    "data": {
+      "train_rows": 8301,
+      "validation_rows": 940,
+      "train_sha256": "effdd8f72039ef62a1ec0356d4c4b93401af952772aa60fb7a65d24496f9c42c",
+      "validation_sha256": "e163077f24a265a909d512ceb81025a8b4c5223b197bd41d1bd321537cd244b8",
+      "validation_pairs_overlapping_train": 0,
+      "validation_rows_with_seen_text": 0,
+      "target_1_meaning": "first text has the higher target preference",
+      "test_data_used": false
+    },
+    "versions": {
+      "python": "3.11.5 (main, Aug 26 2023, 07:22:50) [Clang 16.0.3 ]",
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "4.51.3",
+        "tokenizers": "0.21.1",
+        "numpy": "1.26.4",
+        "safetensors": "0.5.3",
+        "sentencepiece": "0.2.0"
+      },
+      "cuda_available": true,
+      "torch_cuda": "12.4",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_memory_bytes": 25261047808
+    },
+    "partd_source_sha256": "dc542b99c0541a33416884cee22f2e9889fc62e3dc7a5d9b2ff2bc2ed29501cc",
+    "fixture_only": false,
+    "official_autonomous_result": false,
+    "test_data_used": false,
+    "llm_api_calls": 0,
+    "warnings": [],
+    "data_warnings": [],
+    "elapsed_seconds": 713.9096470859995,
+    "result_path": "/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/result.json"
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/repo/../.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/deberta-base-validation-execution/logs/execution.jsonl"
+}

@@ -2,7 +2,22 @@
 
 A course project for autonomous classification development: inspect task data, plan experiments with an LLM, train and validate candidates, improve from results or failures, and export a selected model, preprocessing, predictions and usage records through one entry point.
 
-**Latest verified main:** `0df5c575c3ebd0c7fe0fc813d485301133eb5e1a` (2026-11-30). **238 tests passed**, and both released tasks completed fresh autonomous runs. Scores below are recorded outcomes for identified runs, not guaranteed results for every execution.
+**Latest verified integration (2026-12-01):** Update_B, the DeBERTa pipeline from PR #4 and tabular tools from PR #5 are integrated with A's model-family coverage policy, configurable summaries and additional validation metrics. Both released tasks completed fresh autonomous runs; results are recorded outcomes, not guarantees for every execution. The previous main verification is retained below as historical evidence.
+
+## December integration and latest results
+
+| Task / run ID | Selected model | Validation accuracy | Final test accuracy | LLM calls / course-accounted cost (RMB) |
+|---|---|---:|---:|---:|
+| Coupon / `coverage_dec1_coupon` | LightGBM, single member | 75.4680% | **77.5719%** | 10 / 0.110491 |
+| Headlines / `coverage_dec1_headlines` | DeBERTa-base | 78.1915% | **75.3094%** | 10 / 0.069016 |
+
+A first explores available model families, then refines using validation feedback. It also supports `basic`/`enhanced` summaries and sends balanced accuracy, macro F1, macro precision and macro recall to D as additional metrics. The raw-tabular adapter supports up to four fixed-seed members; D's full 16-member reference and OOF search are not autonomously orchestrated by this integration.
+
+Both final models passed independent reload/prediction checks and archive hash/CRC verification. The latest source passed 106 A/related-D regression checks (including 18 exploration tests); earlier integration acceptance is documented separately. Coupon's XGBoost candidate failed twice and is marked failure-limited; Headlines recovered from initial JSON/parameter errors. These are engineering acceptance results (`official_result=false`), pending team review. GPU fees are separate from the **RMB 0.179507** LLM total.
+
+- [Latest experiment report and limitations](COVERAGE_RESULTS_20261201_ZH.md), [run evidence](review-evidence/coverage-live-20261201/README.md)
+- [Integration and interfaces](INTEGRATION_20261201_ZH.md), [A exploration design and tests](A_EXPLORATION_20261201_ZH.md)
+- [Earlier search diagnosis and standalone reference reproduction](FOLLOWUP_20261201_ZH.md)
 
 ## Team and responsibilities
 
@@ -30,13 +45,13 @@ flowchart LR
     Predict --> Test[Optional final test evaluation]
 ```
 
-- **Tabular:** LR/RF, linear/RBF SVM, ComplementNB, MLP, Gradient Boosting, CatBoost and HistGradientBoosting, subject to input and metric constraints.
-- **Text:** word, character or joint word/character TF-IDF; concatenation or ordered two-text difference; compatible classifiers selected by the Agent.
+- **Tabular:** LR/RF, linear/RBF SVM, ComplementNB, MLP, Gradient Boosting, CatBoost and HistGradientBoosting; optional raw-tabular LightGBM/XGBoost/ExtraTrees/CatBoost members and fixed probability fusion, subject to deployment and contract constraints.
+- **Text:** word, character or joint word/character TF-IDF; concatenation or ordered two-text difference; optional DeBERTa small/base for ordered binary text pairs with verified local weights and explicit deployment settings.
 - **Images:** optional frozen ResNet18/EfficientNet-B0 features with classification heads. Requires explicit local settings and verified weights.
 
 A discovers D's available capabilities and receives training warnings, failure stages, timings and cache feedback. It generates structured configurations, not arbitrary executable training code, and does not select solutions by dataset name.
 
-Default released-task settings: `max_steps=6`, `patience=3`, local estimator `seed=42`, zero automatic client retries and a cumulative **RMB 20 per-task** model-usage limit. Preprocessing fits training data only. Selection uses validation results; test labels are read only after the selected model and predictions are fixed. Automatic final test scoring currently implements accuracy; other supported primary metrics can guide validation search with `final_evaluation=false`.
+Default released-task settings: `max_steps=10`, `patience=5`, model-family coverage for up to six rounds, local estimator `seed=42`, zero automatic client retries and a cumulative **RMB 20 per-task** model-usage limit. Preprocessing fits training data only. Selection uses validation results; test labels are read only after the selected model and predictions are fixed. Automatic final test scoring currently implements accuracy; other supported primary metrics can guide validation search with `final_evaluation=false`. See [A configuration and deployment options](parta/README.md).
 
 ## Released tasks
 
@@ -47,7 +62,7 @@ Default released-task settings: `max_steps=6`, `patience=3`, local estimator `se
 
 Instructor data are not distributed here. Configure their local paths using [coupon.released.json](parta/configs/coupon.released.json) or [headlines.released.json](parta/configs/headlines.released.json).
 
-## Recorded autonomous results
+## Historical autonomous results (November)
 
 Both run groups below use the **same production source**, SHA-256 `5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e`. Implementation commit `642aa83` was merged into main as `0df5c57`. Models were selected by validation accuracy within each run; test scores did not select experiments or determine which run to display.
 
@@ -58,7 +73,7 @@ Both run groups below use the **same production source**, SHA-256 `5b1edd0750a53
 | 2026-11-30 / `main30` | Coupon | HGB | 76.3054% | 76.9807% | 4 / 0.024522 |
 | 2026-11-30 / `main30` | Headlines | Joint word/character difference + LR | 69.3617% | 66.9864% | 6 / 0.029112 |
 
-The latest runs produced **2,537 / 3,232 predictions**, respectively. Independent processes reloaded both saved models and produced byte-identical prediction CSVs. November 30 verification incurred **10 calls / RMB 0.053634**; historical ledger entries and uncertain reservations were preserved, with no new uncertain calls. These are course-accounted costs, not verified provider account deductions.
+The November 30 runs produced **2,537 / 3,232 predictions**, respectively. Independent processes reloaded both saved models and produced byte-identical prediction CSVs. November 30 verification incurred **10 calls / RMB 0.053634**; historical ledger entries and uncertain reservations were preserved, with no new uncertain calls. These are course-accounted costs, not verified provider account deductions.
 
 - [November 30 main verification, models, logs and test evidence](review-evidence/main-20261130/README.md)
 - [November 29 integration report](PARTD_INTEGRATION_20261129_ZH.md) and [archived evidence](review-evidence/partd-integration-20261129)

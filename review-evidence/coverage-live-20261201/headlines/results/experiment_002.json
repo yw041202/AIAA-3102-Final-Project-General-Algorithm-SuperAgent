@@ -1,0 +1,49 @@
+{
+  "execution": {
+    "execution_id": "exec_22c4e5872f4143db",
+    "task_id": "headlines",
+    "run_id": "coverage_dec1_headlines",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "runtime_error",
+    "exit_code": 2,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"train\", \"status\": \"error\", \"error\": {\"type\": \"ValueError\", \"message\": \"feature_scaling must be auto, none, standard or maxabs\"}, \"stage\": \"model_configuration\", \"task_id\": \"headlines\", \"run_id\": \"coverage_dec1_headlines\", \"experiment_id\": \"experiment_002\", \"elapsed_seconds\": 1.6865142079986981, \"result_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_002/result.json\"}\n",
+    "stderr": "",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/execution/experiment_002/stdout_stderr/partc_out_wkrejdl7.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/execution/experiment_002/stdout_stderr/partc_err_29pyn0pf.txt",
+    "elapsed_seconds": 3.1207621739995375,
+    "timeout_seconds": 1920,
+    "error_type": "non_zero_exit",
+    "error_details": "",
+    "timestamp": "2026-12-01T11:41:22.723193+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "train",
+    "status": "error",
+    "error": {
+      "type": "ValueError",
+      "message": "feature_scaling must be auto, none, standard or maxabs"
+    },
+    "stage": "model_configuration",
+    "task_id": "headlines",
+    "run_id": "coverage_dec1_headlines",
+    "experiment_id": "experiment_002",
+    "elapsed_seconds": 1.6865142079986981,
+    "result_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_002/result.json"
+  },
+  "status": "error",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 0,
+    "n_runtime_error": 1,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/execution/experiment_002/logs/execution.jsonl"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "bytes": 599849998,
+  "sha256": "1f585040588086564df42672bb7c1b64acde76de2e327a0b8374ce92536e0982",
+  "remote_checksum_matched": true,
+  "zip_crc_verified": true,
+  "model_manifest_verified": true
+}

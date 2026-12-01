@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "synthetic_tabular",
+  "run_id": "offline_001",
+  "experiment_id": "experiment_002",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\data.json",
+    "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data",
+    "partb_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb",
+    "preprocess_options": {}
+  },
+  "model": {
+    "name": "random_forest",
+    "params": {
+      "n_estimators": 10
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": [
+      "balanced_accuracy",
+      "f1_macro",
+      "precision_macro",
+      "recall_macro"
+    ]
+  },
+  "preprocessing": "partb",
+  "output_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\artifacts"
+}

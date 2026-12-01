@@ -1,0 +1,30 @@
+{
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "regression": {
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused_policy_tests": 18,
+  "focused_tests_are_included_in_regression": true,
+  "paid_llm_calls": 0,
+  "teacher_data_training": false,
+  "synthetic_c_execution": {
+    "status": "success",
+    "successful_families": [
+      "bagged_trees",
+      "encoded_non_tree",
+      "lightgbm"
+    ],
+    "patience": 1,
+    "validation_scores": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "test_predictions": 12
+  },
+  "initial_default_temp_paths": "Windows path-length failures; all affected tests included in successful short-path regression",
+  "github_pushed": false
+}

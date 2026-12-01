@@ -1,0 +1,35 @@
+{
+  "task_id": "headlines",
+  "run_id": "integration_dec1_gpu",
+  "data_config": "/home/user/aiaa3102-dec1/repo/partb/configs/headlines.json",
+  "data_root": "/home/user/aiaa3102-dec1/data/headlines",
+  "output_root": "/home/user/aiaa3102-dec1/repo/runs/released",
+  "budget_rmb": "20",
+  "llm_model": "DeepSeek-V4.1-Flash",
+  "max_steps": 3,
+  "patience": 3,
+  "seed": 42,
+  "execution_timeout": 420,
+  "max_tokens": 2048,
+  "final_evaluation": true,
+  "summary_mode": "enhanced",
+  "additional_metrics": [
+    "balanced_accuracy",
+    "f1_macro",
+    "precision_macro",
+    "recall_macro"
+  ],
+  "task_description": "Compare two ordered headlines and predict which received a higher click-through rate in the observed A/B test.",
+  "label_semantics": {
+    "0": "Headline B has higher observed CTR",
+    "1": "Headline A has higher observed CTR"
+  },
+  "deberta": {
+    "require_cuda": true,
+    "threads": 4,
+    "max_wall_minutes": 5,
+    "fixture_only": false,
+    "weights_root": "/home/user/aiaa3102-dec1/weights",
+    "pairwise_preference": true
+  }
+}

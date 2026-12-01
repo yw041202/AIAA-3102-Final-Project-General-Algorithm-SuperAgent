@@ -1,0 +1,74 @@
+{
+  "modality": "tabular",
+  "metric": "accuracy",
+  "split_policy": "official",
+  "splits": {
+    "train": {
+      "rows": 40,
+      "columns": [
+        "color",
+        "size"
+      ],
+      "label_counts": {
+        "0": 20,
+        "1": 20
+      },
+      "missing_counts": {
+        "color": 0,
+        "size": 0
+      },
+      "unique_counts": {
+        "color": 2,
+        "size": 3
+      },
+      "duplicate_input_rows": 34,
+      "column_profiles": {
+        "color": {
+          "dtype": "str",
+          "nonmissing_count": 40,
+          "numeric_convertible_ratio": 0.0,
+          "invalid_numeric_count": 40,
+          "invalid_numeric_examples": [
+            "blue",
+            "red"
+          ],
+          "numeric_candidate": false,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        },
+        "size": {
+          "dtype": "str",
+          "nonmissing_count": 40,
+          "numeric_convertible_ratio": 1.0,
+          "invalid_numeric_count": 0,
+          "invalid_numeric_examples": [],
+          "numeric_candidate": true,
+          "note": "Convertible values do not imply numeric semantics; identifiers may remain categorical."
+        }
+      }
+    },
+    "val": {
+      "rows": 16,
+      "columns": [
+        "color",
+        "size"
+      ],
+      "label_counts": {
+        "0": 8,
+        "1": 8
+      },
+      "missing_counts": {
+        "color": 0,
+        "size": 0
+      },
+      "unique_counts": {
+        "color": 2,
+        "size": 3
+      },
+      "duplicate_input_rows": 10
+    }
+  },
+  "train_val_shared_unique_inputs": 6,
+  "warnings": [
+    "Shared input rows detected; official splits were preserved."
+  ]
+}

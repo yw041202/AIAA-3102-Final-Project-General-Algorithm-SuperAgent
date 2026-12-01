@@ -9,6 +9,7 @@ import sys
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--vision', action='store_true', help='also check the optional CPU vision lock')
+    parser.add_argument('--models', action='store_true', help='also check the December classifier extension lock')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     expected_python = (root / '.python-version').read_text().strip()
@@ -18,6 +19,8 @@ def main():
     lines = (root / 'requirements.lock').read_text().splitlines()
     if args.vision:
         lines += (root / 'requirements-vision.lock').read_text().splitlines()
+    if args.models:
+        lines += (root / 'requirements-models.lock').read_text().splitlines()
     for line in lines:
         if not line or line.startswith(('#', '-')):
             continue
