@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "rows": 2030,
+  "labels_identical": true,
+  "probabilities_max_abs_difference": 0.0,
+  "correct": 1565,
+  "accuracy": 0.770935960591133,
+  "c_executor_status": "success",
+  "c_prediction_seconds": 3.422000000002299,
+  "test_data_used": false,
+  "model_sha256": "e9f231034b1099e41310d8f8db1af328e446142c94c26676601684afae556e20",
+  "source": {
+    "__init__.py": "bd84ec8d8b59a90180129b2277e88aa75a86b7add894088d23cc76688f0ef91b",
+    "__main__.py": "30fc3ebfe478dd9588fe5638c8690fd860fcc0d7031e4e9d2525100ae4110187",
+    "artifacts.py": "b2c853d01d3dcd69750b4be4c0b0ee0e219d4171496525e2eb7af704cd527b81",
+    "cv.py": "c4bf82b4751ec073b7b9a8654493e4eb62e6f18b4240b6af08f8294d535890d4",
+    "features.py": "a3e56d8a090b0678498be5d711fa96e68523e703eeb694bb2a9cb3d388becda7",
+    "models.py": "1a9ad76294a27c84eed5ed9a2c6bdbe2f2a7602c8084cde2e8c2cb1fcdb72970"
+  }
+}

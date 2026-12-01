@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "labels_identical": true,
+  "probabilities_max_abs_difference": 4.440892098500626e-16,
+  "c_training_seconds": 36.06300000000192,
+  "test_data_used": false,
+  "n_rows": 2030,
+  "old_test_applies_only_to_original_frozen_artifact": true
+}

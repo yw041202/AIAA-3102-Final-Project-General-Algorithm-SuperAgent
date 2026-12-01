@@ -1,0 +1,840 @@
+{
+  "status": "complete",
+  "leaders": [
+    {
+      "candidate": "d007_catboost",
+      "spec": {
+        "algorithm": "catboost",
+        "rules": {
+          "numeric_columns": [
+            "temperature",
+            "has_children",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ],
+          "ordinal_maps": {
+            "Bar": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "CoffeeHouse": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "CarryAway": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "RestaurantLessThan20": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "Restaurant20To50": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "age": {
+              "below21": 0,
+              "21": 1,
+              "26": 2,
+              "31": 3,
+              "36": 4,
+              "41": 5,
+              "46": 6,
+              "50plus": 7
+            },
+            "income": {
+              "Less than $12500": 0,
+              "$12500 - $24999": 1,
+              "$25000 - $37499": 2,
+              "$37500 - $49999": 3,
+              "$50000 - $62499": 4,
+              "$62500 - $74999": 5,
+              "$75000 - $87499": 6,
+              "$87500 - $99999": 7,
+              "$100000 or More": 8
+            },
+            "education": {
+              "Some High School": 0,
+              "High School Graduate": 1,
+              "Some college - no degree": 2,
+              "Associates degree": 3,
+              "Bachelors degree": 4,
+              "Graduate degree (Masters or Doctorate)": 5
+            },
+            "expiration": {
+              "2h": 2.0,
+              "1d": 24.0
+            },
+            "time": {
+              "7AM": 7.0,
+              "10AM": 10.0,
+              "2PM": 14.0,
+              "6PM": 18.0,
+              "10PM": 22.0
+            }
+          },
+          "drop_columns": [
+            "toCoupon_GEQ5min"
+          ],
+          "selected_values": [
+            {
+              "name": "relevant_visit_frequency",
+              "selector": "coupon",
+              "value_map": {
+                "never": 0.0,
+                "less1": 0.5,
+                "1~3": 2.0,
+                "4~8": 6.0,
+                "gt8": 10.0
+              },
+              "columns": {
+                "Bar": "Bar",
+                "Coffee House": "CoffeeHouse",
+                "Carry out & Take away": "CarryAway",
+                "Restaurant(<20)": "RestaurantLessThan20",
+                "Restaurant(20-50)": "Restaurant20To50"
+              }
+            }
+          ],
+          "aggregates": [
+            {
+              "name": "visit_frequency",
+              "columns": [
+                "Bar",
+                "CoffeeHouse",
+                "CarryAway",
+                "RestaurantLessThan20",
+                "Restaurant20To50"
+              ],
+              "value_map": {
+                "never": 0.0,
+                "less1": 0.5,
+                "1~3": 2.0,
+                "4~8": 6.0,
+                "gt8": 10.0
+              }
+            }
+          ],
+          "sums": [
+            {
+              "name": "distance_band",
+              "columns": [
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min"
+              ]
+            }
+          ],
+          "crosses": [
+            [
+              "coupon",
+              "time"
+            ],
+            [
+              "coupon",
+              "expiration"
+            ],
+            [
+              "coupon",
+              "age"
+            ],
+            [
+              "coupon",
+              "gender"
+            ],
+            [
+              "coupon",
+              "occupation"
+            ],
+            [
+              "age",
+              "income"
+            ],
+            [
+              "age",
+              "maritalStatus"
+            ],
+            [
+              "coupon",
+              "direction_same"
+            ]
+          ]
+        },
+        "params": {
+          "depth": 8,
+          "iterations": 1200,
+          "learning_rate": 0.04,
+          "l2_leaf_reg": 10,
+          "max_ctr_complexity": 2,
+          "random_strength": 1.0
+        }
+      },
+      "status": "success",
+      "training_oof": {
+        "accuracy": 0.7444868793889368,
+        "correct": 6043,
+        "total": 8117,
+        "log_loss": 0.5245262713799527
+      },
+      "seconds": 95.26599999999962,
+      "training_5fold": {
+        "accuracy": 0.7603794505359123,
+        "correct": 6172,
+        "total": 8117,
+        "log_loss": 0.5064363303433354
+      },
+      "seed_scores": [
+        {
+          "seed": 42,
+          "accuracy": 0.7620689655172413,
+          "correct": 1547,
+          "total": 2030,
+          "log_loss": 0.4982161454359703,
+          "seconds": 34.23400000000038
+        },
+        {
+          "seed": 17,
+          "accuracy": 0.7541871921182266,
+          "correct": 1531,
+          "total": 2030,
+          "log_loss": 0.4903332701752678,
+          "seconds": 34.03099999999904
+        },
+        {
+          "seed": 123,
+          "accuracy": 0.7625615763546798,
+          "correct": 1548,
+          "total": 2030,
+          "log_loss": 0.4939876405375087,
+          "seconds": 34.21900000000096
+        },
+        {
+          "seed": 2026,
+          "accuracy": 0.7635467980295566,
+          "correct": 1550,
+          "total": 2030,
+          "log_loss": 0.4969129635252353,
+          "seconds": 34.76599999999962
+        },
+        {
+          "seed": 61201,
+          "accuracy": 0.7630541871921183,
+          "correct": 1549,
+          "total": 2030,
+          "log_loss": 0.4901613995558677,
+          "seconds": 35.20300000000134
+        }
+      ],
+      "seed_mean": 0.7610837438423645,
+      "family_validation": {
+        "accuracy": 0.7655172413793103,
+        "correct": 1554,
+        "total": 2030,
+        "log_loss": 0.4883959957583854
+      }
+    },
+    {
+      "candidate": "d011_xgboost",
+      "spec": {
+        "algorithm": "xgboost",
+        "rules": {},
+        "params": {
+          "max_depth": 7,
+          "n_estimators": 650,
+          "learning_rate": 0.04,
+          "reg_lambda": 5.0,
+          "min_child_weight": 3
+        }
+      },
+      "status": "success",
+      "training_oof": {
+        "accuracy": 0.7444868793889368,
+        "correct": 6043,
+        "total": 8117,
+        "log_loss": 0.528506871549986
+      },
+      "seconds": 2.063000000001921,
+      "training_5fold": {
+        "accuracy": 0.74744363681163,
+        "correct": 6067,
+        "total": 8117,
+        "log_loss": 0.5202991365063432
+      },
+      "seed_scores": [
+        {
+          "seed": 42,
+          "accuracy": 0.7625615763546798,
+          "correct": 1548,
+          "total": 2030,
+          "log_loss": 0.49587665441525003,
+          "seconds": 0.8909999999996217
+        },
+        {
+          "seed": 17,
+          "accuracy": 0.7517241379310344,
+          "correct": 1526,
+          "total": 2030,
+          "log_loss": 0.4978389050621375,
+          "seconds": 0.8119999999980791
+        },
+        {
+          "seed": 123,
+          "accuracy": 0.7512315270935961,
+          "correct": 1525,
+          "total": 2030,
+          "log_loss": 0.5004907047640362,
+          "seconds": 0.8280000000013388
+        },
+        {
+          "seed": 2026,
+          "accuracy": 0.7546798029556651,
+          "correct": 1532,
+          "total": 2030,
+          "log_loss": 0.5011192526546513,
+          "seconds": 0.8440000000009604
+        },
+        {
+          "seed": 61201,
+          "accuracy": 0.7517241379310344,
+          "correct": 1526,
+          "total": 2030,
+          "log_loss": 0.4984003221115187,
+          "seconds": 0.8589999999967404
+        }
+      ],
+      "seed_mean": 0.754384236453202,
+      "family_validation": {
+        "accuracy": 0.7561576354679803,
+        "correct": 1535,
+        "total": 2030,
+        "log_loss": 0.4972015577749332
+      }
+    },
+    {
+      "candidate": "d017_extra_trees",
+      "spec": {
+        "algorithm": "extra_trees",
+        "rules": {
+          "numeric_columns": [
+            "temperature",
+            "has_children",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ],
+          "ordinal_maps": {
+            "Bar": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "CoffeeHouse": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "CarryAway": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "RestaurantLessThan20": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "Restaurant20To50": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "age": {
+              "below21": 0,
+              "21": 1,
+              "26": 2,
+              "31": 3,
+              "36": 4,
+              "41": 5,
+              "46": 6,
+              "50plus": 7
+            },
+            "income": {
+              "Less than $12500": 0,
+              "$12500 - $24999": 1,
+              "$25000 - $37499": 2,
+              "$37500 - $49999": 3,
+              "$50000 - $62499": 4,
+              "$62500 - $74999": 5,
+              "$75000 - $87499": 6,
+              "$87500 - $99999": 7,
+              "$100000 or More": 8
+            },
+            "education": {
+              "Some High School": 0,
+              "High School Graduate": 1,
+              "Some college - no degree": 2,
+              "Associates degree": 3,
+              "Bachelors degree": 4,
+              "Graduate degree (Masters or Doctorate)": 5
+            },
+            "expiration": {
+              "2h": 2.0,
+              "1d": 24.0
+            },
+            "time": {
+              "7AM": 7.0,
+              "10AM": 10.0,
+              "2PM": 14.0,
+              "6PM": 18.0,
+              "10PM": 22.0
+            }
+          },
+          "drop_columns": [
+            "toCoupon_GEQ5min"
+          ],
+          "selected_values": [
+            {
+              "name": "relevant_visit_frequency",
+              "selector": "coupon",
+              "value_map": {
+                "never": 0.0,
+                "less1": 0.5,
+                "1~3": 2.0,
+                "4~8": 6.0,
+                "gt8": 10.0
+              },
+              "columns": {
+                "Bar": "Bar",
+                "Coffee House": "CoffeeHouse",
+                "Carry out & Take away": "CarryAway",
+                "Restaurant(<20)": "RestaurantLessThan20",
+                "Restaurant(20-50)": "Restaurant20To50"
+              }
+            }
+          ],
+          "aggregates": [
+            {
+              "name": "visit_frequency",
+              "columns": [
+                "Bar",
+                "CoffeeHouse",
+                "CarryAway",
+                "RestaurantLessThan20",
+                "Restaurant20To50"
+              ],
+              "value_map": {
+                "never": 0.0,
+                "less1": 0.5,
+                "1~3": 2.0,
+                "4~8": 6.0,
+                "gt8": 10.0
+              }
+            }
+          ],
+          "sums": [
+            {
+              "name": "distance_band",
+              "columns": [
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min"
+              ]
+            }
+          ]
+        },
+        "params": {
+          "n_estimators": 600,
+          "min_samples_leaf": 2,
+          "max_features": 0.8
+        }
+      },
+      "status": "success",
+      "training_oof": {
+        "accuracy": 0.7298262905014168,
+        "correct": 5924,
+        "total": 8117,
+        "log_loss": 0.5637943973765303
+      },
+      "seconds": 107.92199999999866,
+      "training_5fold": {
+        "accuracy": 0.7336454355057287,
+        "correct": 5955,
+        "total": 8117,
+        "log_loss": 0.5565010711183769
+      },
+      "seed_scores": [
+        {
+          "seed": 42,
+          "accuracy": 0.7517241379310344,
+          "correct": 1526,
+          "total": 2030,
+          "log_loss": 0.5285457199114229,
+          "seconds": 64.59299999999712
+        },
+        {
+          "seed": 17,
+          "accuracy": 0.7502463054187192,
+          "correct": 1523,
+          "total": 2030,
+          "log_loss": 0.52759276015116,
+          "seconds": 64.21900000000096
+        },
+        {
+          "seed": 123,
+          "accuracy": 0.7517241379310344,
+          "correct": 1526,
+          "total": 2030,
+          "log_loss": 0.5399807725593806,
+          "seconds": 64.31300000000192
+        },
+        {
+          "seed": 2026,
+          "accuracy": 0.7532019704433498,
+          "correct": 1529,
+          "total": 2030,
+          "log_loss": 0.5262868986092509,
+          "seconds": 63.38999999999942
+        },
+        {
+          "seed": 61201,
+          "accuracy": 0.7497536945812808,
+          "correct": 1522,
+          "total": 2030,
+          "log_loss": 0.5278935390403531,
+          "seconds": 63.79699999999866
+        }
+      ],
+      "seed_mean": 0.7513300492610838,
+      "family_validation": {
+        "accuracy": 0.7492610837438424,
+        "correct": 1521,
+        "total": 2030,
+        "log_loss": 0.5265722273061244
+      }
+    },
+    {
+      "candidate": "d020_lightgbm",
+      "spec": {
+        "algorithm": "lightgbm",
+        "rules": {
+          "numeric_columns": [
+            "temperature",
+            "has_children",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ],
+          "ordinal_maps": {
+            "Bar": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "CoffeeHouse": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "CarryAway": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "RestaurantLessThan20": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "Restaurant20To50": {
+              "never": 0.0,
+              "less1": 0.5,
+              "1~3": 2.0,
+              "4~8": 6.0,
+              "gt8": 10.0
+            },
+            "age": {
+              "below21": 0,
+              "21": 1,
+              "26": 2,
+              "31": 3,
+              "36": 4,
+              "41": 5,
+              "46": 6,
+              "50plus": 7
+            },
+            "income": {
+              "Less than $12500": 0,
+              "$12500 - $24999": 1,
+              "$25000 - $37499": 2,
+              "$37500 - $49999": 3,
+              "$50000 - $62499": 4,
+              "$62500 - $74999": 5,
+              "$75000 - $87499": 6,
+              "$87500 - $99999": 7,
+              "$100000 or More": 8
+            },
+            "education": {
+              "Some High School": 0,
+              "High School Graduate": 1,
+              "Some college - no degree": 2,
+              "Associates degree": 3,
+              "Bachelors degree": 4,
+              "Graduate degree (Masters or Doctorate)": 5
+            },
+            "expiration": {
+              "2h": 2.0,
+              "1d": 24.0
+            },
+            "time": {
+              "7AM": 7.0,
+              "10AM": 10.0,
+              "2PM": 14.0,
+              "6PM": 18.0,
+              "10PM": 22.0
+            }
+          },
+          "drop_columns": [
+            "toCoupon_GEQ5min"
+          ],
+          "selected_values": [
+            {
+              "name": "relevant_visit_frequency",
+              "selector": "coupon",
+              "value_map": {
+                "never": 0.0,
+                "less1": 0.5,
+                "1~3": 2.0,
+                "4~8": 6.0,
+                "gt8": 10.0
+              },
+              "columns": {
+                "Bar": "Bar",
+                "Coffee House": "CoffeeHouse",
+                "Carry out & Take away": "CarryAway",
+                "Restaurant(<20)": "RestaurantLessThan20",
+                "Restaurant(20-50)": "Restaurant20To50"
+              }
+            }
+          ],
+          "aggregates": [
+            {
+              "name": "visit_frequency",
+              "columns": [
+                "Bar",
+                "CoffeeHouse",
+                "CarryAway",
+                "RestaurantLessThan20",
+                "Restaurant20To50"
+              ],
+              "value_map": {
+                "never": 0.0,
+                "less1": 0.5,
+                "1~3": 2.0,
+                "4~8": 6.0,
+                "gt8": 10.0
+              }
+            }
+          ],
+          "sums": [
+            {
+              "name": "distance_band",
+              "columns": [
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min"
+              ]
+            }
+          ]
+        },
+        "params": {
+          "scale_pos_weight": 0.85
+        },
+        "encoding": "native"
+      },
+      "status": "success",
+      "training_oof": {
+        "accuracy": 0.7433780953554269,
+        "correct": 6034,
+        "total": 8117,
+        "log_loss": 0.5442819632965956
+      },
+      "seconds": 3.1569999999992433,
+      "training_5fold": {
+        "accuracy": 0.7533571516570161,
+        "correct": 6115,
+        "total": 8117,
+        "log_loss": 0.5236026019699458
+      },
+      "seed_scores": [
+        {
+          "seed": 42,
+          "accuracy": 0.7679802955665025,
+          "correct": 1559,
+          "total": 2030,
+          "log_loss": 0.49053981877710867,
+          "seconds": 1.4209999999984575
+        },
+        {
+          "seed": 17,
+          "accuracy": 0.7684729064039408,
+          "correct": 1560,
+          "total": 2030,
+          "log_loss": 0.4904762181562311,
+          "seconds": 1.4220000000022992
+        },
+        {
+          "seed": 123,
+          "accuracy": 0.7576354679802956,
+          "correct": 1538,
+          "total": 2030,
+          "log_loss": 0.4886792040202184,
+          "seconds": 1.4690000000009604
+        },
+        {
+          "seed": 2026,
+          "accuracy": 0.7635467980295566,
+          "correct": 1550,
+          "total": 2030,
+          "log_loss": 0.4871993039639504,
+          "seconds": 1.3589999999967404
+        },
+        {
+          "seed": 61201,
+          "accuracy": 0.7610837438423645,
+          "correct": 1545,
+          "total": 2030,
+          "log_loss": 0.4879145174621069,
+          "seconds": 1.5470000000022992
+        }
+      ],
+      "seed_mean": 0.763743842364532,
+      "family_validation": {
+        "accuracy": 0.7655172413793103,
+        "correct": 1554,
+        "total": 2030,
+        "log_loss": 0.48538021136016407
+      }
+    }
+  ],
+  "selected": {
+    "name": "xgboost_lightgbm_logistic_oof_fit_threshold",
+    "algorithms": [
+      "xgboost",
+      "lightgbm"
+    ],
+    "method": "logistic",
+    "strength": 0.1,
+    "threshold": 0.48,
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "validation": {
+      "accuracy": 0.770935960591133,
+      "correct": 1565,
+      "total": 2030,
+      "log_loss": 0.4864362564367767
+    },
+    "weights_applicable": false,
+    "logistic_coefficients": [
+      [
+        0.3059592213982049,
+        0.4974591789514385
+      ]
+    ],
+    "logistic_intercept": [
+      0.0693735137840277
+    ],
+    "note": "For logistic stacking, the weights array is unused; coefficients operate on clipped logit base probabilities."
+  },
+  "seed_validation": [
+    {
+      "seed": 42,
+      "accuracy": 0.770935960591133,
+      "correct": 1565,
+      "total": 2030,
+      "log_loss": 0.48750431725749155
+    },
+    {
+      "seed": 17,
+      "accuracy": 0.770935960591133,
+      "correct": 1565,
+      "total": 2030,
+      "log_loss": 0.48740701314512724
+    },
+    {
+      "seed": 123,
+      "accuracy": 0.7620689655172413,
+      "correct": 1547,
+      "total": 2030,
+      "log_loss": 0.4879179975668761
+    },
+    {
+      "seed": 2026,
+      "accuracy": 0.7704433497536946,
+      "correct": 1564,
+      "total": 2030,
+      "log_loss": 0.4872243070650784
+    },
+    {
+      "seed": 61201,
+      "accuracy": 0.7600985221674876,
+      "correct": 1543,
+      "total": 2030,
+      "log_loss": 0.48679644091791563
+    }
+  ],
+  "seed_mean": 0.766896551724138,
+  "stability_scope": "All selected base algorithm families vary together; learned meta weights/model and threshold remain fixed. These are not five independent meta-training campaigns.",
+  "validation_baseline": 0.7719211822660098,
+  "improved_over_previous_validation": false,
+  "test_data_used": false,
+  "official_autonomous_result": false,
+  "validation_tuned": true,
+  "meta_training_score_is_not_unbiased_cv": true,
+  "full_train_fits": 20,
+  "screen_cv_fits": 60,
+  "leader_cv_fits": 20,
+  "source": {
+    "features.py": "a3e56d8a090b0678498be5d711fa96e68523e703eeb694bb2a9cb3d388becda7",
+    "models.py": "1a9ad76294a27c84eed5ed9a2c6bdbe2f2a7602c8084cde2e8c2cb1fcdb72970",
+    "__init__.py": "bd84ec8d8b59a90180129b2277e88aa75a86b7add894088d23cc76688f0ef91b"
+  },
+  "model_sha256": "a18404fdef2f927b45ce4809987e207675bc74e22582907f9e648070e9005a66",
+  "wall_seconds": 1959.0780000000013
+}

@@ -1,0 +1,57 @@
+{
+  "status": "success",
+  "completed_at": "2026-12-01T05:31:27.064375+00:00",
+  "candidate": "fixed_four_family_lightgbm_committee",
+  "validation": {
+    "new_weight": 1.0,
+    "threshold": 0.5,
+    "accuracy": 0.7719211822660098,
+    "correct": 1567,
+    "total": 2030,
+    "log_loss": 0.48067891860659157
+  },
+  "test_accuracy": 0.7863618446984627,
+  "correct": 1995,
+  "total": 2537,
+  "test_log_loss": 0.4694144304583163,
+  "confusion_matrix": [
+    [
+      791,
+      304
+    ],
+    [
+      238,
+      1204
+    ]
+  ],
+  "threshold": 0.5,
+  "model_sha256": "bc282ac1107a18369b6f833db611e8e40e0aa9d73651e94eb074ec77ccb12233",
+  "evaluation_plan_sha256": "05649643ecc0ea499c4dfc3fff70efbc8cdd439cd8cb5b7fab96f1e95d173dbf",
+  "test_input_sha256": "f75d06aef6f78e0a0dd864ed6fda00a4a9b578ecfccf11751d773c1d5fccca75",
+  "test_target_sha256": "eff1b2c4cd393c339941da34c9980b5a0af9aa6983f2d3f9c2b8502a757b3492",
+  "predictions_sha256": "e678efc677ba5861201fa4b3f48ae2ac425dd5d860f8a394fe71dd040edf9c00",
+  "target_accuracy": 0.78,
+  "target_reached": true,
+  "fit_calls": 0,
+  "parameter_changes": false,
+  "test_driven_selection_performed": false,
+  "prediction_before_target_loading": true,
+  "c_executor_status": "success",
+  "c_executor_elapsed_seconds": 7.96900000000096,
+  "historical_test_reference": {
+    "candidate": "coupon_ensemble",
+    "task": "coupon",
+    "validation_accuracy": 0.7640394088669951,
+    "test_accuracy": 0.7792668506109578,
+    "correct": 1977,
+    "total": 2537,
+    "primary_chosen_by_validation": true
+  },
+  "difference_from_historical_correct": 18,
+  "difference_from_historical_percentage_points": 0.7094994087504913,
+  "official_autonomous_result": false,
+  "paid_llm_calls": 0,
+  "gpu_used": false,
+  "remote_publication": false,
+  "limitation": "Fixed-model local evaluation through C; not an autonomous Agent run or a first-ever use of this test benchmark."
+}
