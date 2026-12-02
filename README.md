@@ -121,7 +121,20 @@ Store the API key locally as `AIAA3102_API_KEY`; never put it in task JSON or Gi
 
 Runs save configurations, capabilities, data audit, decisions, requests/results, execution and LLM logs, selected model/preprocessing, predictions and summary. The ledger is at `output_root/budget/ledger.json`. **Do not delete or relocate it to reset spending.** Run tasks serially against this ledger. Unknown usage/provider failures retain conservative reservations and stop further calls.
 
-To reproduce predictions, extract the recorded run's `final_model.zip`, keep its files together, and use the same environment:
+### Download the verified model bundles
+
+The [2026-12-02 model-artifact prerelease](https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/releases/tag/model-artifacts-20261202) provides both saved models as Release assets, outside Git history:
+
+| Task / run | Model ZIP | Size | Matching source commit |
+|---|---|---:|---|
+| Coupon / `oof_dec1_coupon` | [Download Coupon model](https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/releases/download/model-artifacts-20261202/coupon-oof_dec1_coupon-model.zip) | 871,874 bytes (~0.87 MB) | `6fbf325` |
+| Headlines / `coverage_dec1_headlines` | [Download Headlines model](https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/releases/download/model-artifacts-20261202/headlines-coverage_dec1_headlines-model.zip) | 599,977,764 bytes (~600 MB) | `ea8d5b5` |
+
+Download [SHA256SUMS.txt](https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/releases/download/model-artifacts-20261202/SHA256SUMS.txt) and [model-manifest.json](https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/releases/download/model-artifacts-20261202/model-manifest.json) for file hashes, source fingerprints and run results. Verify each ZIP with PowerShell `Get-FileHash <model.zip> -Algorithm SHA256` before extraction. GitHub's automatically generated source archives do not contain these model bundles.
+
+These are the original independently verified artifacts from **different source versions**, not a new joint run of both tasks. Use the corresponding code and locked environment to reproduce the recorded predictions; Headlines was verified with its Linux/CUDA DeBERTa deployment. Teacher data must be supplied separately. The Release is for team acceptance (`official_result=false`), and does not replace final submission-version verification.
+
+To reproduce predictions, extract the appropriate model ZIP, keep its files together, and use the matching environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m partd predict --artifact <extracted-model-directory> --data-root <dataset-directory> --output <new-predictions.csv>
