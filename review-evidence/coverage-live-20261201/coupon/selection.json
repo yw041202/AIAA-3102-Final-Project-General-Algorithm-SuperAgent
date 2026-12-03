@@ -1,0 +1,68 @@
+{
+  "experiment_id": "experiment_008",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Refinement phase: LightGBM native (0.7537) leads; the lower-LR variant regressed. Refine LightGBM in a different direction from the failed variant by keeping the successful learning-rate/tree scale but adding categorical-friendly structure: slightly larger num_leaves and lower min_child_samples to fit the 25-category occupation/incomes better, moderate regularization, plus a frequency-encoding-style feature set via rules is unavailable, so stay with native. This is a distinct configuration from experiments 004 and 007.",
+    "model": {
+      "name": "tabular_ensemble",
+      "params": {
+        "threshold": 0.5,
+        "members": [
+          {
+            "candidate": {
+              "algorithm": "lightgbm",
+              "encoding": "native",
+              "params": {
+                "n_estimators": 700,
+                "learning_rate": 0.03,
+                "num_leaves": 127,
+                "min_child_samples": 10,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.0,
+                "n_jobs": 4
+              },
+              "rules": {
+                "numeric_columns": [
+                  "temperature",
+                  "has_children",
+                  "toCoupon_GEQ5min",
+                  "toCoupon_GEQ15min",
+                  "toCoupon_GEQ25min",
+                  "direction_same",
+                  "direction_opp"
+                ]
+              }
+            },
+            "seed": 42,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "preprocess_options": {}
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7546798029556651
+  },
+  "training_feedback": {
+    "elapsed_seconds": 7.686999999999898,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7546798029556651
+    },
+    "metrics": {
+      "accuracy": 0.7546798029556651,
+      "balanced_accuracy": 0.7442160679945871,
+      "f1_macro": 0.7466224344938764,
+      "precision_macro": 0.751789910412689,
+      "recall_macro": 0.7442160679945871
+    },
+    "execution_status": "success"
+  },
+  "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\coverage_dec1_coupon\\experiment_008"
+}

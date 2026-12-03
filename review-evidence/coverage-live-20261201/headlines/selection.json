@@ -1,0 +1,61 @@
+{
+  "experiment_id": "experiment_006",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Coverage is complete; DeBERTa base leads at 0.767 vs sparse_text 0.677. Refinement should strengthen the best family. Base stopped early at epoch 2; use a lower learning rate, more patience and longer max_length to improve fine-tuning within the 30-minute limit.",
+    "model": {
+      "name": "deberta_pair",
+      "params": {
+        "size": "base",
+        "epochs": 4,
+        "batch_size": 8,
+        "eval_batch_size": 16,
+        "gradient_accumulation": 2,
+        "learning_rate": 1.5e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "max_length": 96,
+        "patience": 2,
+        "swap_augmentation": true,
+        "symmetric_prediction": true,
+        "precision": "fp16",
+        "gradient_checkpointing": false
+      }
+    },
+    "preprocess_options": {}
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7819148936170213
+  },
+  "training_feedback": {
+    "training": {
+      "best_epoch": 2,
+      "stop_reason": "early_stopping",
+      "optimizer_steps": 4148,
+      "train_rows": 8301,
+      "augmented_rows": 16602,
+      "precision": "fp16",
+      "cuda_peak_allocated_bytes": 3908504064
+    },
+    "elapsed_seconds": 771.6927077150012,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7819148936170213
+    },
+    "metrics": {
+      "accuracy": 0.7819148936170213,
+      "balanced_accuracy": 0.7818701053995172,
+      "f1_macro": 0.781825757241245,
+      "precision_macro": 0.7817973518810339,
+      "recall_macro": 0.7818701053995172
+    },
+    "warnings": [],
+    "data_warnings": [],
+    "execution_status": "success"
+  },
+  "artifact": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_006/model"
+}

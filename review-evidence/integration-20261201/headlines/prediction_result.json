@@ -1,0 +1,64 @@
+{
+  "execution": {
+    "execution_id": "exec_278f1171d9c749e3",
+    "task_id": "headlines",
+    "run_id": "integration_dec1_gpu",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"predict\", \"status\": \"success\", \"n_predictions\": 3232, \"output_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/predictions.csv\", \"metadata_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/predictions.csv.metadata.json\", \"source_experiment_id\": \"experiment_003\", \"classes\": [0, 1], \"probability_columns\": {}, \"input_sha256\": \"f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6\", \"input_source\": \"partb\", \"input_hash_kind\": \"features_and_ids\", \"split\": \"test\", \"preprocessor_sha256\": \"886c402345fc5f5d72b4d234fd5a6f8cd7171f935178e4970d3ff6390d5f4d4f\", \"partb_source_sha256\": \"33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8\", \"model_sha256\": \"c459b9045bb1e51823f1c102c705303ba6103d017d70683c6b0107bd9db30faf\", \"versions\": {\"python\": \"3.11.5\", \"numpy\": \"1.26.4\", \"scikit-learn\": \"1.4.2\", \"joblib\": \"1.4.2\", \"pandas\": \"3.0.6\", \"scipy\": \"1.17.1\", \"Pillow\": \"12.3.0\"}}\n",
+    "stderr": "",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/prediction_execution/stdout_stderr/partc_out_7_9tkwls.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/prediction_execution/stdout_stderr/partc_err_rdjcnhad.txt",
+    "elapsed_seconds": 4.424238156999991,
+    "timeout_seconds": 420,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T09:13:08.266982+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "n_predictions": 3232,
+    "output_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/predictions.csv",
+    "metadata_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/predictions.csv.metadata.json",
+    "source_experiment_id": "experiment_003",
+    "classes": [
+      0,
+      1
+    ],
+    "probability_columns": {},
+    "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+    "input_source": "partb",
+    "input_hash_kind": "features_and_ids",
+    "split": "test",
+    "preprocessor_sha256": "886c402345fc5f5d72b4d234fd5a6f8cd7171f935178e4970d3ff6390d5f4d4f",
+    "partb_source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8",
+    "model_sha256": "c459b9045bb1e51823f1c102c705303ba6103d017d70683c6b0107bd9db30faf",
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/prediction_execution/logs/execution.jsonl"
+}

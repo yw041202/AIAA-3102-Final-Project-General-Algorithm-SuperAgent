@@ -1,0 +1,1186 @@
+{
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Starting coverage with a bagged_trees family member on this all-categorical tabular task; onehot encoding with missing-value handling, moderate forest size for speed within timeout.",
+        "model": {
+          "name": "random_forest",
+          "params": {
+            "n_estimators": 300,
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt",
+            "class_weight": null,
+            "n_jobs": 4
+          }
+        },
+        "preprocess_options": {
+          "encoding": "onehot",
+          "numeric_columns": []
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7472906403940887
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 13.0,
+          "validation_seconds": 0.09400000000096043,
+          "classifier": "RandomForestClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 18.21900000000096,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7472906403940887
+        },
+        "metrics": {
+          "accuracy": 0.7472906403940887,
+          "balanced_accuracy": 0.7309794006156866,
+          "f1_macro": 0.734533983366791,
+          "precision_macro": 0.7493067930543706,
+          "recall_macro": 0.7309794006156866
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "bagged_trees"
+      ]
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Baseline bagged trees succeeded (0.7473). Coverage phase requires an untested family; starting encoded_non_tree with a regularized logistic regression on onehot-encoded categoricals is a fast, well-calibrated linear baseline to compare against the tree family.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 2000,
+            "solver": "lbfgs",
+            "class_weight": null,
+            "feature_scaling": "standard"
+          }
+        },
+        "preprocess_options": {
+          "encoding": "onehot",
+          "numeric_columns": []
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6630541871921182
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.03200000000288128,
+          "validation_seconds": 0.0,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            20
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 1.7179999999971187,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6630541871921182
+        },
+        "metrics": {
+          "accuracy": 0.6630541871921182,
+          "balanced_accuracy": 0.6475392322119609,
+          "f1_macro": 0.6487249544626594,
+          "precision_macro": 0.6558847137912005,
+          "recall_macro": 0.6475392322119609
+        },
+        "warnings": [
+          "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+        ],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "encoded_non_tree"
+      ]
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase requires an untested required family; CatBoost with native categorical handling is well suited to this all-categorical tabular task and should outperform onehot baselines. No numeric columns present, so numeric_columns is empty.",
+        "model": {
+          "name": "catboost",
+          "params": {
+            "iterations": 500,
+            "depth": 6,
+            "learning_rate": 0.05,
+            "l2_leaf_reg": 3.0,
+            "thread_count": 4,
+            "boosting_type": "Plain",
+            "max_ctr_complexity": 2,
+            "random_strength": 1.0
+          }
+        },
+        "preprocess_options": {
+          "encoding": "native",
+          "numeric_columns": []
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7310344827586207
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 24.375,
+          "validation_seconds": 0.031000000002677552,
+          "classifier": "FlatCatBoostClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 25.90599999999904,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7310344827586207
+        },
+        "metrics": {
+          "accuracy": 0.7310344827586207,
+          "balanced_accuracy": 0.7176438118753117,
+          "f1_macro": 0.7202823674774688,
+          "precision_macro": 0.7284362462933891,
+          "recall_macro": 0.7176438118753117
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "native_or_classic_boosting"
+      ]
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase requires the untested lightgbm family. LightGBM with native categorical handling suits this all-categorical task, uses categorical feature binning, and should be strong relative to the CatBoost baseline while staying fast within the timeout. No numeric columns present, so numeric_columns is empty.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ],
+            "threshold": 0.5
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7546798029556651
+      },
+      "training_feedback": {
+        "training": {
+          "test_data_used": false,
+          "selection_owner": "A",
+          "mode": "fixed",
+          "threshold": 0.5,
+          "classifier_fit_calls": 1,
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "elapsed_seconds": 1.514999999999418
+        },
+        "elapsed_seconds": 1.639999999999418,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7546798029556651
+        },
+        "metrics": {
+          "accuracy": 0.7546798029556651,
+          "balanced_accuracy": 0.7438035659172384,
+          "f1_macro": 0.7463439749731274,
+          "precision_macro": 0.7520618050612405,
+          "recall_macro": 0.7438035659172384
+        },
+        "cache": {
+          "hit": false
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete and the ensemble stage requires a multiseed plan. LightGBM native was the strongest single model (0.7547) vs CatBoost native (0.731) and RF (0.7473). Build a compact multiseed group of the best LightGBM candidate across allowed seeds with fixed equal fusion, plus a light diversity member from CatBoost to hedge, using rules to add frequency encoding of high-cardinality categoricals (occupation) which helps tree splits.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [],
+                    "frequency_columns": [
+                      "occupation",
+                      "income"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 0.6666666666666666
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [],
+                    "frequency_columns": [
+                      "occupation",
+                      "income"
+                    ]
+                  }
+                },
+                "seed": 17,
+                "weight": 0.6666666666666666
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [],
+                    "frequency_columns": [
+                      "occupation",
+                      "income"
+                    ]
+                  }
+                },
+                "seed": 123,
+                "weight": 0.6666666666666666
+              },
+              {
+                "candidate": {
+                  "algorithm": "catboost",
+                  "encoding": "catboost",
+                  "params": {
+                    "iterations": 500,
+                    "depth": 6,
+                    "learning_rate": 0.05,
+                    "l2_leaf_reg": 3.0,
+                    "thread_count": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 42,
+                "weight": 0.5
+              },
+              {
+                "candidate": {
+                  "algorithm": "catboost",
+                  "encoding": "catboost",
+                  "params": {
+                    "iterations": 500,
+                    "depth": 6,
+                    "learning_rate": 0.05,
+                    "l2_leaf_reg": 3.0,
+                    "thread_count": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 2026,
+                "weight": 0.5
+              }
+            ],
+            "threshold": 0.5
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7522167487684729
+      },
+      "training_feedback": {
+        "training": {
+          "test_data_used": false,
+          "selection_owner": "A",
+          "mode": "fixed",
+          "threshold": 0.5,
+          "classifier_fit_calls": 5,
+          "cache_hits": 0,
+          "cache_misses": 5,
+          "elapsed_seconds": 149.31299999999828
+        },
+        "elapsed_seconds": 150.7029999999977,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7522167487684729
+        },
+        "metrics": {
+          "accuracy": 0.7522167487684729,
+          "balanced_accuracy": 0.7401246804840025,
+          "f1_macro": 0.7429716752565967,
+          "precision_macro": 0.750325613147862,
+          "recall_macro": 0.7401246804840025
+        },
+        "cache": {
+          "hit": false
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm",
+        "native_or_classic_boosting"
+      ]
+    },
+    {
+      "experiment_id": "experiment_006",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage complete and required stage is oof_fusion, which needs >=2 distinct candidate specifications with simplex/logistic fusion on five common folds. Use the strongest validated LightGBM native configuration (0.7547) with frequency encoding plus a CatBoost native candidate and an ExtraTrees onehot candidate for diversity; simplex stacking learns OOF weights instead of fixed weights.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [],
+                    "frequency_columns": [
+                      "occupation",
+                      "income"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [],
+                    "frequency_columns": [
+                      "occupation",
+                      "income"
+                    ]
+                  }
+                },
+                "seed": 17,
+                "weight": 1
+              },
+              {
+                "candidate": {
+                  "algorithm": "catboost",
+                  "encoding": "catboost",
+                  "params": {
+                    "iterations": 500,
+                    "depth": 6,
+                    "learning_rate": 0.05,
+                    "l2_leaf_reg": 3.0,
+                    "thread_count": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 2026,
+                "weight": 1
+              },
+              {
+                "candidate": {
+                  "algorithm": "extra_trees",
+                  "encoding": "onehot",
+                  "params": {
+                    "n_estimators": 400,
+                    "max_depth": null,
+                    "min_samples_leaf": 2,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 123,
+                "weight": 1
+              }
+            ],
+            "threshold": 0.5,
+            "fusion": {
+              "method": "simplex",
+              "folds": 5,
+              "strength": 0.1
+            }
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7541871921182266
+      },
+      "training_feedback": {
+        "training": {
+          "test_data_used": false,
+          "selection_owner": "A",
+          "mode": "oof",
+          "threshold": 0.5,
+          "fusion": {
+            "method": "simplex",
+            "folds": 5,
+            "strength": 0.1
+          },
+          "oof_alignment_sha256": "b623656f8457d98ee98faabf87b6bfa623c4f3e1f9b71da848be29fbeb5c0ee7",
+          "oof_member_accuracy": [
+            0.7485524208451398,
+            0.7499076013305408,
+            0.739558950351115,
+            0.7108537637058027
+          ],
+          "oof_probability_correlation": [
+            [
+              0.9999999999999998,
+              0.9850054165332632,
+              0.9010603876592604,
+              0.7653129587105435
+            ],
+            [
+              0.9850054165332633,
+              1.0,
+              0.900701664186716,
+              0.7669190339592218
+            ],
+            [
+              0.9010603876592604,
+              0.9007016641867159,
+              1.0,
+              0.7527723199719578
+            ],
+            [
+              0.7653129587105436,
+              0.7669190339592219,
+              0.7527723199719578,
+              1.0
+            ]
+          ],
+          "meta_training_fit": {
+            "accuracy": 0.7550819268202538,
+            "log_loss": 0.5070464584208336,
+            "unbiased_cv_estimate": false
+          },
+          "learned_weights": [
+            0.2642481818157022,
+            0.26445441631083794,
+            0.27585288096535604,
+            0.19544452090810388
+          ],
+          "meta_fit_calls": 1,
+          "classifier_fit_calls": 21,
+          "cache_hits": 3,
+          "cache_misses": 5,
+          "elapsed_seconds": 369.07800000000134
+        },
+        "elapsed_seconds": 370.57800000000134,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7541871921182266
+        },
+        "metrics": {
+          "accuracy": 0.7541871921182266,
+          "balanced_accuracy": 0.7417202820445858,
+          "f1_macro": 0.7447164441500911,
+          "precision_macro": 0.7527678616684648,
+          "recall_macro": 0.7417202820445858
+        },
+        "cache": {
+          "hit": true
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "bagged_trees",
+        "lightgbm",
+        "native_or_classic_boosting"
+      ]
+    },
+    {
+      "experiment_id": "experiment_007",
+      "status": "error",
+      "error": "{\"code\": \"invalid_tabular_plan\", \"path\": \"model.params\", \"message\": \"unknown feature rule\"}",
+      "validation_error": {
+        "code": "invalid_tabular_plan",
+        "path": "model.params",
+        "message": "unknown feature rule"
+      }
+    },
+    {
+      "experiment_id": "experiment_008",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage complete; refinement phase. Prior best single candidate is LightGBM native (~0.7547). The simplex OOF fusion (5 members, ~0.7542) barely moved the metric, and the plain multiseed LightGBM group (0.7522) was also similar. Errors showed an 'unknown feature rule' — the frequency_columns rule inside a member candidate in the fused run did not help and risks schema issues. Next, try a compact multiseed group of the strongest, simplest LightGBM config with equal fixed fusion and slightly stronger regularization/colsample variation to reduce variance, using only allowed seeds; this is a new configuration distinct from prior runs.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 700,
+                    "learning_rate": 0.03,
+                    "num_leaves": 31,
+                    "min_child_samples": 30,
+                    "subsample": 0.8,
+                    "colsample_bytree": 0.8,
+                    "reg_lambda": 2.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 42,
+                "weight": 1.0
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 700,
+                    "learning_rate": 0.03,
+                    "num_leaves": 31,
+                    "min_child_samples": 30,
+                    "subsample": 0.8,
+                    "colsample_bytree": 0.8,
+                    "reg_lambda": 2.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 17,
+                "weight": 1.0
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 700,
+                    "learning_rate": 0.03,
+                    "num_leaves": 31,
+                    "min_child_samples": 30,
+                    "subsample": 0.8,
+                    "colsample_bytree": 0.8,
+                    "reg_lambda": 2.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 123,
+                "weight": 1.0
+              }
+            ],
+            "threshold": 0.5
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7502463054187192
+      },
+      "training_feedback": {
+        "training": {
+          "test_data_used": false,
+          "selection_owner": "A",
+          "mode": "fixed",
+          "threshold": 0.5,
+          "classifier_fit_calls": 3,
+          "cache_hits": 0,
+          "cache_misses": 3,
+          "elapsed_seconds": 3.4530000000013388
+        },
+        "elapsed_seconds": 3.797000000002299,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7502463054187192
+        },
+        "metrics": {
+          "accuracy": 0.7502463054187192,
+          "balanced_accuracy": 0.7392165823856667,
+          "f1_macro": 0.7417120669634825,
+          "precision_macro": 0.7474356022817383,
+          "recall_macro": 0.7392165823856667
+        },
+        "cache": {
+          "hit": false
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_009",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage complete, refinement phase. Best result came from the single-seed LightGBM native candidate (0.7547); multiseed and OOF fusion variants underperformed (0.750-0.754). Prior members used frequency/target-style rules that either failed or added no value. Next, combine distinct candidate specifications (LightGBM native + extra_trees onehot) with OOF fusion to exploit the decorrelated extra_trees member, keeping simple rules only (numeric_columns), and use the strongest LightGBM settings.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.05,
+                    "num_leaves": 31,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 17,
+                "weight": 1
+              },
+              {
+                "candidate": {
+                  "algorithm": "extra_trees",
+                  "encoding": "onehot",
+                  "params": {
+                    "n_estimators": 400,
+                    "max_depth": null,
+                    "min_samples_leaf": 2,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 123,
+                "weight": 1
+              }
+            ],
+            "threshold": 0.5,
+            "fusion": {
+              "method": "simplex",
+              "folds": 5,
+              "strength": 0.1
+            }
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7522167487684729
+      },
+      "training_feedback": {
+        "training": {
+          "test_data_used": false,
+          "selection_owner": "A",
+          "mode": "oof",
+          "threshold": 0.5,
+          "fusion": {
+            "method": "simplex",
+            "folds": 5,
+            "strength": 0.1
+          },
+          "oof_alignment_sha256": "b623656f8457d98ee98faabf87b6bfa623c4f3e1f9b71da848be29fbeb5c0ee7",
+          "oof_member_accuracy": [
+            0.7485524208451398,
+            0.7480596279413576,
+            0.7108537637058027
+          ],
+          "oof_probability_correlation": [
+            [
+              1.0,
+              0.9850484930432009,
+              0.7656676129924663
+            ],
+            [
+              0.9850484930432009,
+              1.0,
+              0.7648426601329026
+            ],
+            [
+              0.7656676129924663,
+              0.7648426601329025,
+              1.0
+            ]
+          ],
+          "meta_training_fit": {
+            "accuracy": 0.7521251693975607,
+            "log_loss": 0.5143140609446231,
+            "unbiased_cv_estimate": false
+          },
+          "learned_weights": [
+            0.366834612200607,
+            0.36035421783030186,
+            0.2728111699690912
+          ],
+          "meta_fit_calls": 1,
+          "classifier_fit_calls": 11,
+          "cache_hits": 3,
+          "cache_misses": 3,
+          "elapsed_seconds": 12.389999999999418
+        },
+        "elapsed_seconds": 13.967999999997119,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7522167487684729
+        },
+        "metrics": {
+          "accuracy": 0.7522167487684729,
+          "balanced_accuracy": 0.7406746832538006,
+          "f1_macro": 0.7433654764247553,
+          "precision_macro": 0.7499011381692946,
+          "recall_macro": 0.7406746832538006
+        },
+        "cache": {
+          "hit": true
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "bagged_trees",
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_010",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Refinement phase, coverage complete. Best single result remains the plain single-seed LightGBM native (0.7547); multiseed and simplex OOF fusion variants all landed slightly below (0.750-0.754), and OOF correlations showed the two LightGBM seeds are ~0.985 correlated, so bagging them adds little. CatBoost native was weaker (~0.731-0.739). The one untested variation with plausible upside is the untested hist_gradient_boosting priority model with native categorical handling — it is a different inductive bias than LightGBM/native CatBoost and cheap to fit here; also tree-ensemble fusion has been tried without gains. Try HGB native with explicit numeric-column treatment for the few binary/ordinal convertible columns to give it cleaner features, distinct from everything run so far.",
+        "model": {
+          "name": "hist_gradient_boosting",
+          "params": {
+            "max_iter": 400,
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 31,
+            "max_depth": null,
+            "min_samples_leaf": 30,
+            "l2_regularization": 1.0,
+            "early_stopping": true,
+            "n_iter_no_change": 20,
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "encoding": "native",
+          "numeric_columns": [
+            "temperature",
+            "has_children",
+            "toCoupon_GEQ5min",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ]
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7536945812807881
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 1.1090000000003783,
+          "validation_seconds": 0.046999999998661224,
+          "classifier": "HistGradientBoostingClassifier",
+          "has_probabilities": true,
+          "iterations": 277,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.937000000001717,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7536945812807881
+        },
+        "metrics": {
+          "accuracy": 0.7536945812807881,
+          "balanced_accuracy": 0.7415620078662266,
+          "f1_macro": 0.7444550522872657,
+          "precision_macro": 0.7519520932382462,
+          "recall_macro": 0.7415620078662266
+        },
+        "warnings": [
+          "{'category': 'UserWarning', 'message': 'Could not find the number of physical cores for the following reason:\\n[WinError 2] 系统找不到指定的文件。\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.'}"
+        ],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "native_or_classic_boosting"
+      ]
+    },
+    {
+      "experiment_id": "experiment_011",
+      "status": "error",
+      "error": "{\"code\": \"invalid_fields\", \"path\": \"$\", \"message\": \"Correct the field names and object structure; do not repeat the invalid object.\", \"unknown_fields\": [\"note\"], \"missing_fields\": [], \"allowed_fields\": [\"action\", \"model\", \"preprocess_options\", \"reason\"], \"hints\": []}",
+      "validation_error": {
+        "code": "invalid_fields",
+        "path": "$",
+        "message": "Correct the field names and object structure; do not repeat the invalid object.",
+        "unknown_fields": [
+          "note"
+        ],
+        "missing_fields": [],
+        "allowed_fields": [
+          "action",
+          "model",
+          "preprocess_options",
+          "reason"
+        ],
+        "hints": []
+      }
+    }
+  ],
+  "best": {
+    "experiment_id": "experiment_004",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Coverage phase requires the untested lightgbm family. LightGBM with native categorical handling suits this all-categorical task, uses categorical feature binning, and should be strong relative to the CatBoost baseline while staying fast within the timeout. No numeric columns present, so numeric_columns is empty.",
+      "model": {
+        "name": "tabular_ensemble",
+        "params": {
+          "members": [
+            {
+              "candidate": {
+                "algorithm": "lightgbm",
+                "encoding": "native",
+                "params": {
+                  "n_estimators": 600,
+                  "learning_rate": 0.05,
+                  "num_leaves": 31,
+                  "min_child_samples": 20,
+                  "subsample": 0.9,
+                  "colsample_bytree": 0.9,
+                  "reg_lambda": 1.0,
+                  "n_jobs": 4
+                },
+                "rules": {
+                  "numeric_columns": []
+                }
+              },
+              "seed": 42,
+              "weight": 1
+            }
+          ],
+          "threshold": 0.5
+        }
+      },
+      "preprocess_options": {}
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7546798029556651
+    },
+    "training_feedback": {
+      "training": {
+        "test_data_used": false,
+        "selection_owner": "A",
+        "mode": "fixed",
+        "threshold": 0.5,
+        "classifier_fit_calls": 1,
+        "cache_hits": 0,
+        "cache_misses": 1,
+        "elapsed_seconds": 1.514999999999418
+      },
+      "elapsed_seconds": 1.639999999999418,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7546798029556651
+      },
+      "metrics": {
+        "accuracy": 0.7546798029556651,
+        "balanced_accuracy": 0.7438035659172384,
+        "f1_macro": 0.7463439749731274,
+        "precision_macro": 0.7520618050612405,
+        "recall_macro": 0.7438035659172384
+      },
+      "cache": {
+        "hit": false
+      },
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_004"
+  },
+  "stale": 5,
+  "exploration": {
+    "mode": "family_coverage",
+    "phase": "refinement",
+    "coverage_round_limit": 6,
+    "coverage_rounds_remaining": 0,
+    "required_next_families": [],
+    "successful_families": [
+      "bagged_trees",
+      "encoded_non_tree",
+      "lightgbm",
+      "native_or_classic_boosting"
+    ],
+    "pending_families": [],
+    "failure_limited_families": [],
+    "coverage_complete": true,
+    "families": {
+      "encoded_non_tree": {
+        "candidates": [
+          {
+            "model": "logistic_regression",
+            "variant": null
+          },
+          {
+            "model": "linear_svm",
+            "variant": null
+          },
+          {
+            "model": "rbf_svm",
+            "variant": null
+          },
+          {
+            "model": "complement_nb",
+            "variant": null
+          },
+          {
+            "model": "mlp",
+            "variant": null
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "bagged_trees": {
+        "candidates": [
+          {
+            "model": "random_forest",
+            "variant": null
+          },
+          {
+            "model": "tabular_ensemble",
+            "variant": "extra_trees"
+          }
+        ],
+        "attempts": 3,
+        "failures": 0
+      },
+      "native_or_classic_boosting": {
+        "candidates": [
+          {
+            "model": "gradient_boosting",
+            "variant": null
+          },
+          {
+            "model": "catboost",
+            "variant": null
+          },
+          {
+            "model": "hist_gradient_boosting",
+            "variant": null
+          },
+          {
+            "model": "tabular_ensemble",
+            "variant": "catboost"
+          }
+        ],
+        "attempts": 4,
+        "failures": 0
+      },
+      "lightgbm": {
+        "candidates": [
+          {
+            "model": "tabular_ensemble",
+            "variant": "lightgbm"
+          }
+        ],
+        "attempts": 5,
+        "failures": 0
+      }
+    },
+    "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+  },
+  "ensemble_exploration": {
+    "enabled": true,
+    "required_stage": null,
+    "successful": [
+      "multiseed",
+      "oof_fusion"
+    ],
+    "attempts": {
+      "multiseed": 2,
+      "oof_fusion": 2
+    },
+    "training_budget": {
+      "classifier_fit_calls": 41,
+      "completed": 41,
+      "limit": 800
+    },
+    "skip_reasons": {},
+    "failure_limited": [],
+    "instruction": "When required_stage is set, propose a raw tabular experiment satisfying it; no stop. multiseed: fixed fusion, >=2 allowed seeds for at least one identical candidate. oof_fusion: >=2 distinct candidate specifications, fusion method simplex/logistic with five common folds. Choose members from validation feedback, OOF diversity and resource budget; no predetermined winner."
+  }
+}

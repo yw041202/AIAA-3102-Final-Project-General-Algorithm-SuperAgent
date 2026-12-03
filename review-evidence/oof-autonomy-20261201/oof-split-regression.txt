@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\��ѧѧϰ\AIAA3102_Python_Programming_with_AI\project\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\runs\oof_split_regression.py", line 12, in <module>
+    assert result.returncode==0, f'{name} test process failed: {result.returncode}'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: tabular test process failed: 3221226505

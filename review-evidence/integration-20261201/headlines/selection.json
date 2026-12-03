@@ -1,0 +1,59 @@
+{
+  "experiment_id": "experiment_003",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "Logistic regression with word-difference TF-IDF (0.6766) beat linear SVM (0.6649). With one remaining step, try a richer word_char difference representation with logistic regression, which can capture stylistic/subword cues beyond word unigram+bigrams while keeping the strongest baseline model and pairwise signed encoding.",
+    "model": {
+      "name": "logistic_regression",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "solver": "liblinear",
+        "class_weight": null
+      }
+    },
+    "preprocess_options": {
+      "analyzer": "word_char",
+      "char_weight": 1.0,
+      "max_features": 50000,
+      "min_df": 2,
+      "lowercase": true,
+      "combine": "difference"
+    }
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.6978723404255319
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 0.3721239730000434,
+      "validation_seconds": 0.008557871999983035,
+      "classifier": "LogisticRegression",
+      "has_probabilities": true,
+      "iterations": [
+        4
+      ],
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 9.175772590000179,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6978723404255319
+    },
+    "metrics": {
+      "accuracy": 0.6978723404255319,
+      "balanced_accuracy": 0.6975074622133446,
+      "f1_macro": 0.6975642913787243,
+      "precision_macro": 0.6977223983059686,
+      "recall_macro": 0.6975074622133446
+    },
+    "warnings": [],
+    "data_warnings": [],
+    "execution_status": "success"
+  },
+  "artifact": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu/experiment_003"
+}

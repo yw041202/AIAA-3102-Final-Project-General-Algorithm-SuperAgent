@@ -1,0 +1,61 @@
+{
+  "experiment_id": "experiment_006",
+  "status": "success",
+  "decision": {
+    "action": "experiment",
+    "reason": "HistGB native at lr=0.04, 31 leaves, min_samples_leaf=40, l2=3.0 remains best (0.7586); nearby lr=0.035/l2=5.0 with leaf=60 regressed, so capacity/regularization must stay moderate. Trying a distinct config closer to the optimum: lr=0.045, 31 leaves, min_samples_leaf=30, l2=2.0, modestly more capacity but not deeper, to test whether slightly lower regularization lifts accuracy further.",
+    "model": {
+      "name": "hist_gradient_boosting",
+      "params": {
+        "max_iter": 550,
+        "learning_rate": 0.045,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 30,
+        "l2_regularization": 2.0,
+        "early_stopping": true,
+        "n_iter_no_change": 25,
+        "class_weight": null
+      }
+    },
+    "preprocess_options": {
+      "encoding": "native",
+      "numeric_columns": []
+    }
+  },
+  "metric": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7610837438423645
+  },
+  "training_feedback": {
+    "training": {
+      "fit_seconds": 5.73399999999674,
+      "validation_seconds": 0.15699999999196734,
+      "classifier": "HistGradientBoostingClassifier",
+      "has_probabilities": true,
+      "iterations": 295,
+      "convergence_warning": false
+    },
+    "elapsed_seconds": 13.328999999997905,
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7610837438423645
+    },
+    "metrics": {
+      "accuracy": 0.7610837438423645,
+      "balanced_accuracy": 0.7486111440848983,
+      "f1_macro": 0.7517806220220544,
+      "precision_macro": 0.7602460989801276,
+      "recall_macro": 0.7486111440848983
+    },
+    "warnings": [
+      "{'category': 'UserWarning', 'message': 'Could not find the number of physical cores for the following reason:\\n[WinError 2] 系统找不到指定的文件。\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.'}"
+    ],
+    "data_warnings": [
+      "Shared input rows detected; official splits were preserved."
+    ],
+    "execution_status": "success"
+  },
+  "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\integration_dec1_cpu\\experiment_006"
+}

@@ -165,6 +165,10 @@ class DataModule:
                 "input_fingerprint": hashlib.sha256(hashes[split.name].to_numpy().tobytes()).hexdigest(),
             }
         overlap = len(set(hashes["train"]) & set(hashes["val"]))
+        if self.modality == "tabular":
+            from .numeric import column_profile
+            summaries["train"]["column_profiles"] = {
+                c: column_profile(train.x[c]) for c in self.features}
         return {"modality": self.modality, "metric": self.config["metric"],
                 "split_policy": "official" if "val" in self.config["splits"] else self.config["validation_split"],
                 "splits": summaries, "train_val_shared_unique_inputs": overlap,

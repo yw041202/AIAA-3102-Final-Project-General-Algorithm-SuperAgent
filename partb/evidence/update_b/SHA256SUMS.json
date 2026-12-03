@@ -1,0 +1,10 @@
+{
+  "b-style-tests.xml": "b00419e8c809f6a300a617af0e96b0cba2eb01312f8563e0ae2b235103e80c29",
+  "coupon-feedback-check.json": "c259a33e40097dad130afd10e2570d1d4d435c9dab9c44c5b548f6e5832e7390",
+  "experiment_ledger_entries.json": "a17098bcb0993f43f936ba29991e8ad1ebea8b935fab213c490d3a991e4953aa",
+  "missing-integration-tests.xml": "c72afe8c215201e5417bac57c3cc244dc0c4ace9c33970928f5252733bf69b7b",
+  "round1_comparison.json": "0012f64a8146ff4ae289dbc9d6d8ceaa2fbdb21db72641865b1300fdf98ed0e7",
+  "round2_comparison.json": "7c3e5414203b90d5abe929e91f98c74a0e874a3e92b87de22c4f01588c05fc3e",
+  "runs.json": "e6ca0f7af1831eef4a4464ea7c193ec31e673707bbde852efd6073c07a76cf04",
+  "style-integration-tests.xml": "b7d1cd6c9aacd5972c7d78cc2926e22d2dd4d5b2419eb658472b9954e5260972"
+}

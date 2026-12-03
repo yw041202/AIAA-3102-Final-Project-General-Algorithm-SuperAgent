@@ -17,6 +17,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
 from .data import DataSplit, is_missing
+from .numeric import validate_numeric_columns
+from .text_style import FEATURE_NAMES, style_matrix
 
 
 class Preprocessor:
@@ -27,7 +29,7 @@ class Preprocessor:
         self.config = deepcopy(dict(config or {}))
         allowed_options = {
             "tabular": {"encoding", "numeric_columns"},
-            "text": {"combine", "analyzer", "ngram_range", "min_df", "max_features", "lowercase"},
+            "text": {"combine", "analyzer", "ngram_range", "min_df", "max_features", "lowercase", "style_features"},
             "image": {"size", "mean", "std", "flatten"},
         }
         unknown = set(self.config) - allowed_options[modality]
@@ -49,6 +51,7 @@ class Preprocessor:
         }
         if self.modality == "tabular":
             self.numeric = self.config.get("numeric_columns", [])
+            validate_numeric_columns(train.x, self.numeric)
             if not isinstance(self.numeric, list) or len(set(self.numeric)) != len(self.numeric):
                 raise ValueError("numeric_columns must be a list of unique column names")
             if not set(self.numeric).issubset(self.columns):
@@ -75,6 +78,9 @@ class Preprocessor:
             self.transformer = ColumnTransformer(steps, sparse_threshold=1.0)
             self.transformer.fit(self._tabular_frame(train.x))
         elif self.modality == "text":
+            self.style_enabled = self.config.get("style_features", False)
+            if type(self.style_enabled) is not bool:
+                raise ValueError("style_features must be a boolean")
             self.combine = self.config.get("combine", "concat")
             if self.combine not in {"concat", "difference"}:
                 raise ValueError("combine must be concat or difference")
@@ -90,6 +96,8 @@ class Preprocessor:
             frame = self._text_frame(train.x)
             corpus = [text for column in self.columns for text in frame[column]]
             self.transformer.fit(corpus)
+            if self.style_enabled:
+                self._fit_style(frame)
         else:
             if len(self.columns) != 1:
                 raise ValueError("Images require one path column")
@@ -110,6 +118,7 @@ class Preprocessor:
             raise ValueError("Input feature columns/order differ from fitted preprocessing")
 
     def _tabular_frame(self, frame):
+        validate_numeric_columns(frame, self.numeric, stage="transform" if self.fitted else "fit")
         result = frame.copy()
         for column in self.categorical:
             result[column] = result[column].map(lambda value: np.nan if is_missing(value) else str(value))
@@ -133,8 +142,14 @@ class Preprocessor:
             text = self._text_frame(frame)
             matrices = [self.transformer.transform(text[c]) for c in self.columns]
             if self.combine == "difference":
-                return (matrices[0] - matrices[1]).tocsr()
-            return sparse.hstack(matrices, format="csr")
+                result = (matrices[0] - matrices[1]).tocsr()
+            else:
+                result = sparse.hstack(matrices, format="csr")
+            # getattr keeps older TF-IDF-only saved artifacts loadable.
+            if getattr(self, "style_enabled", False):
+                styles = sparse.csr_matrix(self._style_frame(text) / self.style_scale)
+                result = sparse.hstack([result, styles], format="csr", dtype=np.float32)
+            return result
         images = []
         for path in frame[self.columns[0]]:
             try:
@@ -153,6 +168,21 @@ class Preprocessor:
         if self.config.get("flatten", False):
             result = result.reshape(len(result), -1)
         return result
+
+    def _fit_style(self, frame):
+        styles = self._style_frame(frame)
+        self.style_scale = np.abs(styles).max(axis=0)
+        self.style_scale[self.style_scale == 0] = 1
+        names = ([f"difference:{n}" for n in FEATURE_NAMES] if self.combine == "difference"
+                 else [f"{c}:{n}" for c in self.columns for n in FEATURE_NAMES])
+        self.fit_record["style_features"] = {"names": names, "scaling": "train_maxabs_no_centering",
+            "scale": self.style_scale.tolist(), "source_split": "train"}
+
+    def _style_frame(self, frame):
+        matrices = [style_matrix(frame[c]) for c in self.columns]
+        if self.combine == "difference":
+            return matrices[0] - matrices[1]
+        return np.hstack(matrices)
 
     def iter_batches(self, split, batch_size=32):
         if batch_size <= 0:

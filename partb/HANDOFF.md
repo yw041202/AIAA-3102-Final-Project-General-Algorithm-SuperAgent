@@ -1,5 +1,7 @@
 # Part B 交接说明
 
+本次更新原因、两轮真实模型对比和后续建议见 [Update_B 交接](UPDATE_B_HANDOFF_ZH.md)。
+
 ## 公共接口
 
 ```python
@@ -64,3 +66,56 @@ B 是可导入的数据包。C 可以启动 D 的训练脚本，由该脚本调�
 加载及预处理 API 保留 Python 异常，由 D/A 的调用边界捕获并转换为实验失败记录。常见为 FileNotFoundError/OSError（文件）、ValueError（配置/形状/标签/图片解码）、PermissionError（测试标签入口）、RuntimeError（未 fit）。失败信息应包含阶段和实验 ID，禁止静默删除错误样本导致标签错位。
 
 必须等待团队确认的项目是 A 实际请求字段、D 图像训练输入及完整模型产物约定、C 运行环境和 Windows 超时修复。当前 B 接口可独立使用，尚未与他们的实际实现完成验收。
+# Numeric-column diagnostics (2026-11-30)
+
+## Optional text style features (B only)
+
+Set `style_features: true` in B text preprocessing options to append 8 numerical
+features per text column after existing TF-IDF. Default is false and preserves
+existing outputs. Example: `Preprocessor("text", {"combine": "difference",
+"style_features": True})`. Supports B's existing word or char TF-IDF analyzers.
+
+Feature order: character count (including whitespace), whitespace-delimited word
+count, average whitespace-token length (including punctuation), question marks
+(`?` and `？`), exclamation marks (`!` and `！`), Unicode decimal-digit count,
+digit count / character count, uppercase count / cased-letter count. Empty
+denominators return zero. Whitespace tokenization is a simple language-dependent
+heuristic, not Chinese word segmentation. Features use original case and text.
+
+For concat, append each column's 8 features in input-column order. For difference,
+append the first column minus the second (8 features total). Train-only maximum
+absolute scaling is applied after combination, without centering or clipping;
+zero training scales become 1. Vocabulary, feature names and scaling state are
+saved with the processor. Output remains float32 CSR; TF-IDF is not densified.
+Difference output may be negative and requires a compatible downstream model.
+
+Integration: A accepts strict boolean style_features and describes it in its
+LLM decision contract. D supports word, char and word_char. The joint adapter
+normalizes its original lexical block as before, then appends style exactly once;
+char_weight does not scale style. Default remains false. Both paths reuse B's
+training-only style scaling and serialization. No swap augmentation is included.
+D now fingerprints all top-level B Python files, including the new modules.
+Old D artifacts should be loaded with their original source version; do not bypass
+provenance checks. No paid autonomous run or accuracy improvement is claimed.
+
+`DataModule.audit()['splits']['train']['column_profiles']` now reports storage dtype,
+nonmissing count, finite numeric conversion ratio, and up to three bounded invalid
+examples. Only training data contributes to these profiles; numeric convertibility
+does not imply numeric semantics (e.g. identifiers).
+
+`partb.numeric.validate_numeric_columns(frame, columns)` validates all overrides
+together. `NumericColumnsError` remains a `ValueError`; its `feedback` attribute and
+JSON string contain `code`, `stage`, all invalid fields, and a corrective suggestion.
+Existing D exception serialization therefore preserves the structured payload in
+its message, and A's existing feedback forwards that message without an A change.
+No silent coercion or automatic schema changes are performed. Transform-time errors
+omit value examples and never refit the processor.
+
+D's `AdvancedPreprocessor` also calls this shared validator because native CatBoost
+and HGB bypass B's ordinary tabular transformer. Include that small adapter change
+when integrating; changing only the ordinary B processor will not cover native mode.
+
+The Coupon reproduction detects time, age and expiration together; correcting the
+explicit override makes preprocessing succeed. This does not prove an LLM will obey
+the feedback or guarantee final model accuracy. A fresh autonomous run is needed
+after integration; preserve previous ledgers and results.

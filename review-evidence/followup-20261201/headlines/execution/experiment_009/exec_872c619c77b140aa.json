@@ -1,0 +1,102 @@
+{
+  "execution": {
+    "execution_id": "exec_872c619c77b140aa",
+    "task_id": "headlines",
+    "run_id": "integration_dec1_gpu_full",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"train\", \"status\": \"success\", \"task_id\": \"headlines\", \"run_id\": \"integration_dec1_gpu_full\", \"experiment_id\": \"experiment_009\", \"metrics\": {\"accuracy\": 0.6968085106382979, \"balanced_accuracy\": 0.6965177847530788, \"f1_macro\": 0.6965581608185114, \"precision_macro\": 0.6966380232410581, \"recall_macro\": 0.6965177847530788}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.6968085106382979}, \"artifact\": {\"directory\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009\", \"model_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/model.joblib\", \"manifest_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/artifact.json\", \"model_sha256\": \"9861994a02dbff886435f8de9ee4f6072e5bab3240d9a111144f0c02ea6a611b\", \"preprocessor_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/preprocessor.joblib\", \"task_config_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/task_config.json\"}, \"data\": {\"source\": \"partb\", \"config_sha256\": \"792ff19a9e0de736b4c97f687611fae6bed49c85de0837b35f851ff21cd611b1\", \"n_train\": 8301, \"n_validation\": 940, \"train_sha256\": \"1bf78d5b74ab3a8d5fdd928329099cdca4d73a4e5e8111675aee416f8c30e7dc\", \"validation_sha256\": \"224560ae69e1de79ff7d0ebf55bc228faad3fa4a302ad40826c0b4fc13fa780f\", \"train_labels_sha256\": \"4783e5b7bbf0de7b0e51c1e51d4b497f96fbe5abb85a862fa985b608645a72eb\", \"validation_labels_sha256\": \"1e4f6cae456debf5f3828b95d32eee3c17c0feb00a5f2c54fa0d3cf8f5a26737\", \"feature_shape\": [8301, 87095], \"sparse\": true, \"split_policy\": \"official\"}, \"versions\": {\"python\": \"3.11.5\", \"numpy\": \"1.26.4\", \"scikit-learn\": \"1.4.2\", \"joblib\": \"1.4.2\", \"pandas\": \"3.0.6\", \"scipy\": \"1.17.1\", \"Pillow\": \"12.3.0\"}, \"input_source\": \"partb\", \"training\": {\"fit_seconds\": 0.8752692919997571, \"validation_seconds\": 0.01867695199962327, \"classifier\": \"CalibratedClassifierCV\", \"has_probabilities\": true, \"iterations\": null, \"convergence_warning\": false}, \"partd_source_sha256\": \"dc542b99c0541a33416884cee22f2e9889fc62e3dc7a5d9b2ff2bc2ed29501cc\", \"warnings\": [], \"data_warnings\": [], \"validation_predictions_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/validation_predictions.csv\", \"elapsed_seconds\": 12.8004379540007, \"result_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/result.json\"}\n",
+    "stderr": "",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/execution/experiment_009/stdout_stderr/partc_out_k04by3gy.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/execution/experiment_009/stdout_stderr/partc_err_gj8numo3.txt",
+    "elapsed_seconds": 14.34257671100022,
+    "timeout_seconds": 1920,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T09:55:56.190680+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "train",
+    "status": "success",
+    "task_id": "headlines",
+    "run_id": "integration_dec1_gpu_full",
+    "experiment_id": "experiment_009",
+    "metrics": {
+      "accuracy": 0.6968085106382979,
+      "balanced_accuracy": 0.6965177847530788,
+      "f1_macro": 0.6965581608185114,
+      "precision_macro": 0.6966380232410581,
+      "recall_macro": 0.6965177847530788
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6968085106382979
+    },
+    "artifact": {
+      "directory": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009",
+      "model_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/model.joblib",
+      "manifest_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/artifact.json",
+      "model_sha256": "9861994a02dbff886435f8de9ee4f6072e5bab3240d9a111144f0c02ea6a611b",
+      "preprocessor_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/preprocessor.joblib",
+      "task_config_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/task_config.json"
+    },
+    "data": {
+      "source": "partb",
+      "config_sha256": "792ff19a9e0de736b4c97f687611fae6bed49c85de0837b35f851ff21cd611b1",
+      "n_train": 8301,
+      "n_validation": 940,
+      "train_sha256": "1bf78d5b74ab3a8d5fdd928329099cdca4d73a4e5e8111675aee416f8c30e7dc",
+      "validation_sha256": "224560ae69e1de79ff7d0ebf55bc228faad3fa4a302ad40826c0b4fc13fa780f",
+      "train_labels_sha256": "4783e5b7bbf0de7b0e51c1e51d4b497f96fbe5abb85a862fa985b608645a72eb",
+      "validation_labels_sha256": "1e4f6cae456debf5f3828b95d32eee3c17c0feb00a5f2c54fa0d3cf8f5a26737",
+      "feature_shape": [
+        8301,
+        87095
+      ],
+      "sparse": true,
+      "split_policy": "official"
+    },
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    },
+    "input_source": "partb",
+    "training": {
+      "fit_seconds": 0.8752692919997571,
+      "validation_seconds": 0.01867695199962327,
+      "classifier": "CalibratedClassifierCV",
+      "has_probabilities": true,
+      "iterations": null,
+      "convergence_warning": false
+    },
+    "partd_source_sha256": "dc542b99c0541a33416884cee22f2e9889fc62e3dc7a5d9b2ff2bc2ed29501cc",
+    "warnings": [],
+    "data_warnings": [],
+    "validation_predictions_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/validation_predictions.csv",
+    "elapsed_seconds": 12.8004379540007,
+    "result_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009/result.json"
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/execution/experiment_009/logs/execution.jsonl"
+}

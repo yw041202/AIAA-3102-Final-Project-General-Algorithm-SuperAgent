@@ -1,0 +1,890 @@
+{
+  "status": "success",
+  "task_id": "coupon",
+  "run_id": "coverage_dec1_coupon",
+  "offline": false,
+  "official_result": false,
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "run_directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon",
+  "stop_reason": "max_steps",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase requires untested families; start with a fast baseline from the encoded_non_tree family using one-hot encoded categorical features (all columns categorical) with logistic regression.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "lbfgs",
+            "class_weight": null,
+            "feature_scaling": "standard"
+          }
+        },
+        "preprocess_options": {
+          "encoding": "onehot",
+          "numeric_columns": []
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6630541871921182
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.03199999999992542,
+          "validation_seconds": 0.015000000000100044,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            20
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.219000000000051,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6630541871921182
+        },
+        "metrics": {
+          "accuracy": 0.6630541871921182,
+          "balanced_accuracy": 0.6475392322119609,
+          "f1_macro": 0.6487249544626594,
+          "precision_macro": 0.6558847137912005,
+          "recall_macro": 0.6475392322119609
+        },
+        "warnings": [
+          "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+        ],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "encoded_non_tree"
+      ]
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase: logistic regression baseline is set; next required untested family is bagged_trees. Random forest handles mixed categorical tabular data well, so one-hot encode all categorical columns with generous depth and enough trees within resources.",
+        "model": {
+          "name": "random_forest",
+          "params": {
+            "n_estimators": 300,
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt",
+            "class_weight": null,
+            "n_jobs": 4
+          }
+        },
+        "preprocess_options": {
+          "encoding": "onehot",
+          "numeric_columns": []
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7472906403940887
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 6.405999999999949,
+          "validation_seconds": 0.21900000000005093,
+          "classifier": "RandomForestClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 10.062999999999874,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7472906403940887
+        },
+        "metrics": {
+          "accuracy": 0.7472906403940887,
+          "balanced_accuracy": 0.7309794006156866,
+          "f1_macro": 0.734533983366791,
+          "precision_macro": 0.7493067930543706,
+          "recall_macro": 0.7309794006156866
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "bagged_trees"
+      ]
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase still needs lightgbm/native-boosting/xgboost families. CatBoost is a strong native-tabular boosting candidate here: it can use native categorical handling (encoding=native), respects explicit numeric_columns, and handles mixed categorical data with missing values well. temperature/toCoupon_GEQ*/direction are numeric convertible but low-cardinality; treat continuous-ish temperature and the binary/time indicators as numeric, keep the rest categorical.",
+        "model": {
+          "name": "catboost",
+          "params": {
+            "iterations": 500,
+            "depth": 6,
+            "learning_rate": 0.05,
+            "l2_leaf_reg": 3.0,
+            "thread_count": 4,
+            "boosting_type": "Plain",
+            "random_strength": 1.0
+          }
+        },
+        "preprocess_options": {
+          "encoding": "native",
+          "numeric_columns": [
+            "temperature",
+            "has_children",
+            "toCoupon_GEQ5min",
+            "toCoupon_GEQ15min",
+            "toCoupon_GEQ25min",
+            "direction_same",
+            "direction_opp"
+          ]
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7458128078817734
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 45.92100000000005,
+          "validation_seconds": 0.125,
+          "classifier": "FlatCatBoostClassifier",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 48.593999999999824,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7458128078817734
+        },
+        "metrics": {
+          "accuracy": 0.7458128078817734,
+          "balanced_accuracy": 0.7333920926220492,
+          "f1_macro": 0.7361747913789091,
+          "precision_macro": 0.7436801814456159,
+          "recall_macro": 0.7333920926220492
+        },
+        "warnings": [],
+        "data_warnings": [
+          "Shared input rows detected; official splits were preserved."
+        ],
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "native_or_classic_boosting"
+      ]
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase: logistic regression, random forest, and CatBoost are covered; the required untested families are lightgbm and xgboost. Run LightGBM with native categorical handling next (strong for mixed categorical data, fast within resources), treating binary/ordered indicator columns as numeric and the rest categorical.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.03,
+                    "num_leaves": 63,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [
+                      "temperature",
+                      "has_children",
+                      "toCoupon_GEQ5min",
+                      "toCoupon_GEQ15min",
+                      "toCoupon_GEQ25min",
+                      "direction_same",
+                      "direction_opp"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ],
+            "threshold": 0.5
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7536945812807881
+      },
+      "training_feedback": {
+        "elapsed_seconds": 5.656999999999925,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7536945812807881
+        },
+        "metrics": {
+          "accuracy": 0.7536945812807881,
+          "balanced_accuracy": 0.7423870120209239,
+          "f1_macro": 0.745040471999164,
+          "precision_macro": 0.7513128205128206,
+          "recall_macro": 0.7423870120209239
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "error",
+      "error": "{\"execution_id\": \"exec_0f1c33dc1136495f\", \"task_id\": \"coupon\", \"run_id\": \"coverage_dec1_coupon\", \"script_ref\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\partd\\\\src\\\\partd\\\\runner.py\", \"status\": \"runtime_error\", \"exit_code\": 3221226505, \"stdout\": \"\", \"stderr\": \"\", \"stdout_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\coupon\\\\coverage_dec1_coupon\\\\execution\\\\experiment_005\\\\stdout_stderr\\\\partc_out_zkyww93v.txt\", \"stderr_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\coupon\\\\coverage_dec1_coupon\\\\execution\\\\experiment_005\\\\stdout_stderr\\\\partc_err_fiduhpcq.txt\", \"elapsed_seconds\": 8.4849999999999, \"timeout_seconds\": 600, \"error_type\": \"non_zero_exit\", \"error_details\": \"\", \"timestamp\": \"2026-12-01T11:42:05.059575+00:00\", \"extra\": {}}",
+      "training_feedback": {
+        "execution_status": "error",
+        "stage": "execution",
+        "execution": {
+          "status": "runtime_error",
+          "exit_code": 3221226505,
+          "elapsed_seconds": 8.4849999999999,
+          "error_type": "non_zero_exit"
+        }
+      },
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage phase requires the untested xgboost family; LightGBM native handling leads so far, so run XGBoost with one-hot encoding on all categorical columns (no explicit numeric columns) to satisfy the coverage rule and compare against LightGBM.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "xgboost",
+                  "encoding": "onehot",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.03,
+                    "max_depth": 6,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ],
+            "threshold": 0.5
+          }
+        },
+        "preprocess_options": {}
+      },
+      "exploration_families": [
+        "xgboost"
+      ]
+    },
+    {
+      "experiment_id": "experiment_006",
+      "status": "error",
+      "error": "{\"execution_id\": \"exec_0325e67c47034f1d\", \"task_id\": \"coupon\", \"run_id\": \"coverage_dec1_coupon\", \"script_ref\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\partd\\\\src\\\\partd\\\\runner.py\", \"status\": \"runtime_error\", \"exit_code\": 3221226505, \"stdout\": \"\", \"stderr\": \"\", \"stdout_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\coupon\\\\coverage_dec1_coupon\\\\execution\\\\experiment_006\\\\stdout_stderr\\\\partc_out_mgdz8j5h.txt\", \"stderr_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\coupon\\\\coverage_dec1_coupon\\\\execution\\\\experiment_006\\\\stdout_stderr\\\\partc_err__qyd5k9k.txt\", \"elapsed_seconds\": 10.469000000000051, \"timeout_seconds\": 600, \"error_type\": \"non_zero_exit\", \"error_details\": \"\", \"timestamp\": \"2026-12-01T11:42:19.302600+00:00\", \"extra\": {}}",
+      "training_feedback": {
+        "execution_status": "error",
+        "stage": "execution",
+        "execution": {
+          "status": "runtime_error",
+          "exit_code": 3221226505,
+          "elapsed_seconds": 10.469000000000051,
+          "error_type": "non_zero_exit"
+        }
+      },
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage still requires xgboost; the previous xgboost run crashed at execution (non-zero exit) rather than a modeling error, likely from too many one-hot columns plus deep trees. Retry xgboost onehot with a simpler, faster configuration (shallower depth, fewer estimators, higher learning rate) and fewer resource-heavy settings to satisfy coverage.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "xgboost",
+                  "encoding": "onehot",
+                  "params": {
+                    "n_estimators": 300,
+                    "learning_rate": 0.08,
+                    "max_depth": 4,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4,
+                    "tree_method": "hist"
+                  },
+                  "rules": {
+                    "numeric_columns": []
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ],
+            "threshold": 0.5
+          }
+        },
+        "preprocess_options": {}
+      },
+      "exploration_families": [
+        "xgboost"
+      ]
+    },
+    {
+      "experiment_id": "experiment_007",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Coverage is complete except xgboost, which crashed twice at execution (non-zero exit) independent of parameter complexity; refinement phase now targets the leading family. LightGBM native (0.7537) is best so far, ahead of random forest. Refine LightGBM with a lower learning rate, more trees, and stronger regularization to improve generalization, treating binary indicators as numeric and the rest categorical.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "threshold": 0.5,
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 1200,
+                    "learning_rate": 0.02,
+                    "num_leaves": 31,
+                    "min_child_samples": 30,
+                    "subsample": 0.8,
+                    "colsample_bytree": 0.8,
+                    "reg_lambda": 2.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [
+                      "temperature",
+                      "has_children",
+                      "toCoupon_GEQ5min",
+                      "toCoupon_GEQ15min",
+                      "toCoupon_GEQ25min",
+                      "direction_same",
+                      "direction_opp"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7487684729064039
+      },
+      "training_feedback": {
+        "elapsed_seconds": 6.2029999999999745,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7487684729064039
+        },
+        "metrics": {
+          "accuracy": 0.7487684729064039,
+          "balanced_accuracy": 0.7366792494638462,
+          "f1_macro": 0.7394451765269625,
+          "precision_macro": 0.7466089466089466,
+          "recall_macro": 0.7366792494638462
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_008",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Refinement phase: LightGBM native (0.7537) leads; the lower-LR variant regressed. Refine LightGBM in a different direction from the failed variant by keeping the successful learning-rate/tree scale but adding categorical-friendly structure: slightly larger num_leaves and lower min_child_samples to fit the 25-category occupation/incomes better, moderate regularization, plus a frequency-encoding-style feature set via rules is unavailable, so stay with native. This is a distinct configuration from experiments 004 and 007.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "threshold": 0.5,
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 700,
+                    "learning_rate": 0.03,
+                    "num_leaves": 127,
+                    "min_child_samples": 10,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [
+                      "temperature",
+                      "has_children",
+                      "toCoupon_GEQ5min",
+                      "toCoupon_GEQ15min",
+                      "toCoupon_GEQ25min",
+                      "direction_same",
+                      "direction_opp"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7546798029556651
+      },
+      "training_feedback": {
+        "elapsed_seconds": 7.686999999999898,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7546798029556651
+        },
+        "metrics": {
+          "accuracy": 0.7546798029556651,
+          "balanced_accuracy": 0.7442160679945871,
+          "f1_macro": 0.7466224344938764,
+          "precision_macro": 0.751789910412689,
+          "recall_macro": 0.7442160679945871
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_009",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Refinement phase, LightGBM 127-leaf variant leads at 0.7547. A moderate blend of the two best LightGBM regimes (between exp 004 and exp 008) with mixed native feature handling should be competitive; alternatively an ensemble of two LightGBM members may stabilize. Given only 2 steps left, use a tabular_ensemble with two diverse LightGBM members (different complexity) plus retained numeric rules to potentially exceed 0.7547 without a new xgboost failure risk.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "threshold": 0.5,
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 700,
+                    "learning_rate": 0.03,
+                    "num_leaves": 127,
+                    "min_child_samples": 10,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [
+                      "temperature",
+                      "has_children",
+                      "toCoupon_GEQ5min",
+                      "toCoupon_GEQ15min",
+                      "toCoupon_GEQ25min",
+                      "direction_same",
+                      "direction_opp"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              },
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 600,
+                    "learning_rate": 0.03,
+                    "num_leaves": 63,
+                    "min_child_samples": 20,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [
+                      "temperature",
+                      "has_children",
+                      "toCoupon_GEQ5min",
+                      "toCoupon_GEQ15min",
+                      "toCoupon_GEQ25min",
+                      "direction_same",
+                      "direction_opp"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7541871921182266
+      },
+      "training_feedback": {
+        "elapsed_seconds": 11.79600000000005,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7541871921182266
+        },
+        "metrics": {
+          "accuracy": 0.7541871921182266,
+          "balanced_accuracy": 0.7433702903539802,
+          "f1_macro": 0.7458814899662862,
+          "precision_macro": 0.7514963081694592,
+          "recall_macro": 0.7433702903539802
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    },
+    {
+      "experiment_id": "experiment_010",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Refinement phase with one step left; LightGBM with 127 leaves (0.7547) leads. The two-member blend did not exceed it, and xgboost failed twice at execution. A CatBoost member in a small diverse ensemble is risky at 48s+ and unlikely to beat 0.7547 on this step; instead refine the leading LightGBM with more capacity (more estimators, 255 leaves) while keeping the same numeric rules and regularization, a distinct configuration from experiments 004/007/008/009.",
+        "model": {
+          "name": "tabular_ensemble",
+          "params": {
+            "threshold": 0.5,
+            "members": [
+              {
+                "candidate": {
+                  "algorithm": "lightgbm",
+                  "encoding": "native",
+                  "params": {
+                    "n_estimators": 900,
+                    "learning_rate": 0.03,
+                    "num_leaves": 255,
+                    "min_child_samples": 10,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "reg_lambda": 1.0,
+                    "n_jobs": 4
+                  },
+                  "rules": {
+                    "numeric_columns": [
+                      "temperature",
+                      "has_children",
+                      "toCoupon_GEQ5min",
+                      "toCoupon_GEQ15min",
+                      "toCoupon_GEQ25min",
+                      "direction_same",
+                      "direction_opp"
+                    ]
+                  }
+                },
+                "seed": 42,
+                "weight": 1
+              }
+            ]
+          }
+        },
+        "preprocess_options": {}
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7458128078817734
+      },
+      "training_feedback": {
+        "elapsed_seconds": 11.452999999999975,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7458128078817734
+        },
+        "metrics": {
+          "accuracy": 0.7458128078817734,
+          "balanced_accuracy": 0.7355921037012416,
+          "f1_macro": 0.7377473734178166,
+          "precision_macro": 0.7422462406015038,
+          "recall_macro": 0.7355921037012416
+        },
+        "execution_status": "success"
+      },
+      "exploration_families": [
+        "lightgbm"
+      ]
+    }
+  ],
+  "budget": {
+    "task_id": "coupon",
+    "budget_rmb": "20",
+    "spent_rmb": "0.7482145",
+    "held_reserved_rmb": "0.014576",
+    "available_rmb": "19.2372095",
+    "calls": 60,
+    "settled": 59,
+    "uncertain": 1,
+    "errors": 1,
+    "over_budget": false
+  },
+  "selected": {
+    "experiment_id": "experiment_008",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Refinement phase: LightGBM native (0.7537) leads; the lower-LR variant regressed. Refine LightGBM in a different direction from the failed variant by keeping the successful learning-rate/tree scale but adding categorical-friendly structure: slightly larger num_leaves and lower min_child_samples to fit the 25-category occupation/incomes better, moderate regularization, plus a frequency-encoding-style feature set via rules is unavailable, so stay with native. This is a distinct configuration from experiments 004 and 007.",
+      "model": {
+        "name": "tabular_ensemble",
+        "params": {
+          "threshold": 0.5,
+          "members": [
+            {
+              "candidate": {
+                "algorithm": "lightgbm",
+                "encoding": "native",
+                "params": {
+                  "n_estimators": 700,
+                  "learning_rate": 0.03,
+                  "num_leaves": 127,
+                  "min_child_samples": 10,
+                  "subsample": 0.9,
+                  "colsample_bytree": 0.9,
+                  "reg_lambda": 1.0,
+                  "n_jobs": 4
+                },
+                "rules": {
+                  "numeric_columns": [
+                    "temperature",
+                    "has_children",
+                    "toCoupon_GEQ5min",
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min",
+                    "direction_same",
+                    "direction_opp"
+                  ]
+                }
+              },
+              "seed": 42,
+              "weight": 1
+            }
+          ]
+        }
+      },
+      "preprocess_options": {}
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7546798029556651
+    },
+    "training_feedback": {
+      "elapsed_seconds": 7.686999999999898,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.7546798029556651
+      },
+      "metrics": {
+        "accuracy": 0.7546798029556651,
+        "balanced_accuracy": 0.7442160679945871,
+        "f1_macro": 0.7466224344938764,
+        "precision_macro": 0.751789910412689,
+        "recall_macro": 0.7442160679945871
+      },
+      "execution_status": "success"
+    },
+    "artifact": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\coverage_dec1_coupon\\experiment_008"
+  },
+  "final_model": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\final_model",
+  "prediction": {
+    "event": "partd.result",
+    "status": "success",
+    "command": "predict",
+    "rows": 2537,
+    "fit_calls": 0,
+    "labels_read": false,
+    "threshold": 0.5,
+    "output_sha256": "74d31241cf6a2368df2fd0b75a7cb2bb21ed0555c82794c8da91fdf0ac1ceb22",
+    "elapsed_seconds": 1.5310000000001764,
+    "schema_version": 1,
+    "n_predictions": 2537,
+    "source_experiment_id": "experiment_008",
+    "output_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\coverage_dec1_coupon\\predictions.csv"
+  },
+  "final_evaluation": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.7757193535672053,
+    "n_samples": 2537,
+    "selected_experiment_id": "experiment_008",
+    "used_for_selection": false
+  },
+  "exploration": {
+    "mode": "family_coverage",
+    "phase": "refinement",
+    "coverage_round_limit": 6,
+    "coverage_rounds_remaining": 0,
+    "required_next_families": [],
+    "successful_families": [
+      "bagged_trees",
+      "encoded_non_tree",
+      "lightgbm",
+      "native_or_classic_boosting"
+    ],
+    "pending_families": [],
+    "failure_limited_families": [
+      "xgboost"
+    ],
+    "coverage_complete": false,
+    "families": {
+      "encoded_non_tree": {
+        "candidates": [
+          {
+            "model": "logistic_regression",
+            "variant": null
+          },
+          {
+            "model": "linear_svm",
+            "variant": null
+          },
+          {
+            "model": "rbf_svm",
+            "variant": null
+          },
+          {
+            "model": "complement_nb",
+            "variant": null
+          },
+          {
+            "model": "mlp",
+            "variant": null
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "bagged_trees": {
+        "candidates": [
+          {
+            "model": "random_forest",
+            "variant": null
+          },
+          {
+            "model": "tabular_ensemble",
+            "variant": "extra_trees"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "native_or_classic_boosting": {
+        "candidates": [
+          {
+            "model": "gradient_boosting",
+            "variant": null
+          },
+          {
+            "model": "catboost",
+            "variant": null
+          },
+          {
+            "model": "hist_gradient_boosting",
+            "variant": null
+          },
+          {
+            "model": "tabular_ensemble",
+            "variant": "catboost"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "lightgbm": {
+        "candidates": [
+          {
+            "model": "tabular_ensemble",
+            "variant": "lightgbm"
+          }
+        ],
+        "attempts": 5,
+        "failures": 0
+      },
+      "xgboost": {
+        "candidates": [
+          {
+            "model": "tabular_ensemble",
+            "variant": "xgboost"
+          }
+        ],
+        "attempts": 2,
+        "failures": 2
+      }
+    },
+    "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+  }
+}

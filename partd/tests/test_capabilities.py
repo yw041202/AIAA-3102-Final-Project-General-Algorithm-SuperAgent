@@ -11,7 +11,7 @@ from partd.candidates import MODEL_NAMES, build_candidate_pipeline
 
 def test_registry_covers_all_candidates_and_filters_without_shared_mutation():
     original = capabilities()
-    assert {m["name"] for m in original["models"]} == set(MODEL_NAMES) | {"frozen_vision"}
+    assert {m["name"] for m in original["models"]} == set(MODEL_NAMES) | {"frozen_vision", "deberta_pair", "tabular_ensemble"}
     assert {m["name"] for m in capabilities("image")["models"]} == {"frozen_vision"}
     assert not {"catboost", "hist_gradient_boosting"} & {m["name"] for m in capabilities("text")["models"]}
     original["models"].clear()

@@ -1,0 +1,31 @@
+{
+  "event": "partd.result",
+  "schema_version": 1,
+  "command": "predict",
+  "status": "success",
+  "n_predictions": 3232,
+  "output_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/predictions.csv",
+  "metadata_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/predictions.csv.metadata.json",
+  "source_experiment_id": "experiment_009",
+  "classes": [
+    0,
+    1
+  ],
+  "probability_columns": {},
+  "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+  "input_source": "partb",
+  "input_hash_kind": "features_and_ids",
+  "split": "test",
+  "preprocessor_sha256": "7d50b4034c51367175ec39e80759fa4cb8a3e5aa443a12450e584f3a679bf918",
+  "partb_source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8",
+  "model_sha256": "9861994a02dbff886435f8de9ee4f6072e5bab3240d9a111144f0c02ea6a611b",
+  "versions": {
+    "python": "3.11.5",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "joblib": "1.4.2",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "Pillow": "12.3.0"
+  }
+}

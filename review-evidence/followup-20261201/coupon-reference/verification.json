@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "validation_accuracy": 0.7719211822660098,
+  "n_validation": 2030,
+  "independent_labels_identical": true,
+  "probabilities_max_abs_difference": 0.0,
+  "test_data_used": false,
+  "autonomous_agent_result": false,
+  "model": "D fixed 16-member LightGBM reference",
+  "paid_llm_calls": 0
+}

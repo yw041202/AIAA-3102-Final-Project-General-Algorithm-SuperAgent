@@ -1,0 +1,3481 @@
+[
+  {
+    "round": "round1",
+    "config": {
+      "task_id": "local_acceptance_coupon",
+      "run_id": "compare_20261130T094049Z_flash",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4.1-Flash",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "failed",
+      "task_id": "local_acceptance_coupon",
+      "run_id": "compare_20261130T094049Z_flash",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+      "stop_reason": "patience",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"Unable to parse string \\\"10PM\\\" at position 0\"}",
+          "training_feedback": {
+            "elapsed_seconds": 0.48499999986961484,
+            "stage": "data_preparation",
+            "error": "{'type': 'ValueError', 'message': 'Unable to parse string \"10PM\" at position 0'}",
+            "execution_status": "error"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"Unable to parse string \\\"50plus\\\" at position 13\"}",
+          "training_feedback": {
+            "elapsed_seconds": 0.5,
+            "stage": "data_preparation",
+            "error": "{'type': 'ValueError', 'message': 'Unable to parse string \"50plus\" at position 13'}",
+            "execution_status": "error"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"Unable to parse string \\\"10PM\\\" at position 0\"}",
+          "training_feedback": {
+            "elapsed_seconds": 0.4529999999795109,
+            "stage": "data_preparation",
+            "error": "{'type': 'ValueError', 'message': 'Unable to parse string \"10PM\" at position 0'}",
+            "execution_status": "error"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_coupon",
+        "budget_rmb": "20",
+        "spent_rmb": "0.031333",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.968667",
+        "calls": 9,
+        "settled": 9,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.034929",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.965071",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "error": "No successful candidate; no predictions produced"
+    },
+    "calls": [
+      {
+        "call_id": "call_54beea0d945a4819",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 5001,
+          "completion_tokens": 156,
+          "total_tokens": 5157,
+          "extra": {
+            "cached_tokens": 3328,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005625",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:46:40.239308+00:00"
+      },
+      {
+        "call_id": "call_c599d79c03954272",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 5118,
+          "completion_tokens": 194,
+          "total_tokens": 5312,
+          "extra": {
+            "cached_tokens": 3456,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005894",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:46:45.500495+00:00"
+      },
+      {
+        "call_id": "call_1529171bb4464601",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 5229,
+          "completion_tokens": 219,
+          "total_tokens": 5448,
+          "extra": {
+            "cached_tokens": 3456,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.006105",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:46:50.400307+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round1",
+    "config": {
+      "task_id": "local_acceptance_coupon",
+      "run_id": "compare_20261130T094049Z_pro",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4-Pro",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_coupon",
+      "run_id": "compare_20261130T094049Z_pro",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+      "stop_reason": "planner_stop",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"feature_scaling must be auto, none, standard or maxabs\"}",
+          "training_feedback": {
+            "elapsed_seconds": 0.7180000001098961,
+            "stage": "model_configuration",
+            "error": "{'type': 'ValueError', 'message': 'feature_scaling must be auto, none, standard or maxabs'}",
+            "execution_status": "error"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "The previous logistic regression config erred with invalid feature_scaling. Starting baseline with valid feature scaling for tabular categorical data.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "feature_scaling": "standard"
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6630541871921182
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.01600000006146729,
+              "validation_seconds": 0.014999999897554517,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                20
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 0.875,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6630541871921182
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Baseline logistic regression achieved 0.663 accuracy. Try a random forest baseline which often handles tabular categorical data well without scaling.",
+            "model": {
+              "name": "random_forest",
+              "params": {
+                "n_estimators": 100,
+                "max_depth": null,
+                "min_samples_leaf": 1,
+                "max_features": "sqrt",
+                "class_weight": null,
+                "n_jobs": -1
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7551724137931034
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.6099999998696148,
+              "validation_seconds": 0.06199999991804361,
+              "classifier": "RandomForestClassifier",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 2.515000000130385,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7551724137931034
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Random forest achieved 0.755 accuracy, substantially better than baseline logistic regression. Try gradient boosting which often handles categorical tabular data efficiently and may further improve performance.",
+            "model": {
+              "name": "gradient_boosting",
+              "params": {
+                "n_estimators": 100,
+                "max_depth": 3,
+                "learning_rate": 0.1,
+                "min_samples_leaf": 1,
+                "subsample": 1.0
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7142857142857143
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.077999999979511,
+              "validation_seconds": 0.030999999959021807,
+              "classifier": "GradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 2.047000000020489,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7142857142857143
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"Unable to parse string \\\"1d\\\" at position 0\"}",
+          "training_feedback": {
+            "elapsed_seconds": 0.6089999999385327,
+            "stage": "data_preparation",
+            "error": "{'type': 'ValueError', 'message': 'Unable to parse string \"1d\" at position 0'}",
+            "execution_status": "error"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_coupon",
+        "budget_rmb": "20",
+        "spent_rmb": "0.1928875",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.8071125",
+        "calls": 15,
+        "settled": 15,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.1964835",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.8035165",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_003",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "Baseline logistic regression achieved 0.663 accuracy. Try a random forest baseline which often handles tabular categorical data well without scaling.",
+          "model": {
+            "name": "random_forest",
+            "params": {
+              "n_estimators": 100,
+              "max_depth": null,
+              "min_samples_leaf": 1,
+              "max_features": "sqrt",
+              "class_weight": null,
+              "n_jobs": -1
+            }
+          },
+          "preprocess_options": {
+            "encoding": "onehot"
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7551724137931034
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 0.6099999998696148,
+            "validation_seconds": 0.06199999991804361,
+            "classifier": "RandomForestClassifier",
+            "has_probabilities": true,
+            "iterations": null,
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 2.515000000130385,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7551724137931034
+          },
+          "warnings": [],
+          "data_warnings": [
+            "Shared input rows detected; official splits were preserved."
+          ],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 2537,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_003",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "00087144709da48364606509340535352bdfda4800437f0a5f6b5c1b1d9e75a5",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "d882ab2762f62c11a8660f1221cd0d051d77ab420a4890307f940cd211748e45",
+        "partb_source_sha256": "0dad32bb325c4d26aedf44d61643acf37724ac75f1fdb3833f0f55280548d160",
+        "model_sha256": "b88be1eae533b02c1818060c8ed4922a8f162feeb14bf6b3a1d9e4defdc41c2c",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_3dfa2ebf8e884f35",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 5000,
+          "completion_tokens": 167,
+          "total_tokens": 5167,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0247545",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:46:59.475082+00:00"
+      },
+      {
+        "call_id": "call_0f1983dec3894867",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 5121,
+          "completion_tokens": 89,
+          "total_tokens": 5210,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0242460",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:47:04.785283+00:00"
+      },
+      {
+        "call_id": "call_d80f48a5e15b4c6c",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 5456,
+          "completion_tokens": 134,
+          "total_tokens": 5590,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0263610",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:47:10.548484+00:00"
+      },
+      {
+        "call_id": "call_a088e858cbd04f37",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 5761,
+          "completion_tokens": 117,
+          "total_tokens": 5878,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0275040",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:47:18.039791+00:00"
+      },
+      {
+        "call_id": "call_fa85c35f3c3b492a",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 6073,
+          "completion_tokens": 201,
+          "total_tokens": 6274,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0300420",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:47:26.094073+00:00"
+      },
+      {
+        "call_id": "call_ac628f98f4374ae9",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 6189,
+          "completion_tokens": 59,
+          "total_tokens": 6248,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0286470",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:47:30.718929+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round1",
+    "config": {
+      "task_id": "local_acceptance_headlines",
+      "run_id": "compare_20261130T094049Z_flash",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4.1-Flash",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_headlines",
+      "run_id": "compare_20261130T094049Z_flash",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+      "stop_reason": "patience",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"feature_scaling must be auto, none, standard or maxabs\"}",
+          "training_feedback": {
+            "elapsed_seconds": 14.75,
+            "stage": "model_configuration",
+            "error": "{'type': 'ValueError', 'message': 'feature_scaling must be auto, none, standard or maxabs'}",
+            "execution_status": "error"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Previous run failed on an invalid feature_scaling value. Repairing with a valid value ('auto') and a word+char TF-IDF baseline on the two ordered headline columns via concat, which suits this paired-headline matching task.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "liblinear",
+                "class_weight": null,
+                "feature_scaling": "auto"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "concat",
+              "char_weight": 0.5
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.676595744680851
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.047000000020489,
+              "validation_seconds": 0.01600000006146729,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                4
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 20.875,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.676595744680851
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Baseline logistic regression on word_char concat achieved 0.677 accuracy quickly and converged. Trying linear_svm (priority model) with difference encoding, which directly models the asymmetry between headline_A and headline_B for paired-headline matching and is often stronger than concat for this task.",
+            "model": {
+              "name": "linear_svm",
+              "params": {
+                "C": 1.0,
+                "max_iter": 2000,
+                "tol": 0.0001,
+                "class_weight": null,
+                "calibrate": false,
+                "feature_scaling": "auto"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference",
+              "char_weight": 0.5
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6840425531914893
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.297000000020489,
+              "validation_seconds": 0.01500000013038516,
+              "classifier": "LinearSVC",
+              "has_probabilities": false,
+              "iterations": 39,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 19.016000000061467,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6840425531914893
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Linear SVM with difference encoding improved accuracy (0.684) over concat (0.677) and converged quickly. Next, tune the SVM regularization strength upward to reduce underfitting on this paired-headline task, keeping the successful difference word_char setup.",
+            "model": {
+              "name": "linear_svm",
+              "params": {
+                "C": 4.0,
+                "max_iter": 4000,
+                "tol": 0.0001,
+                "class_weight": null,
+                "calibrate": false,
+                "feature_scaling": "auto"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference",
+              "char_weight": 0.3
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6574468085106383
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 3.375,
+              "validation_seconds": 0.015999999828636646,
+              "classifier": "LinearSVC",
+              "has_probabilities": false,
+              "iterations": 132,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 22.234000000171363,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6574468085106383
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Best result so far is linear_svm C=1 with difference word_char (0.684), while higher C=4 and lower char_weight hurt (0.657). Trying a moderate C between them with the successful char_weight 0.5 to confirm the regularization optimum, then likely stop.",
+            "model": {
+              "name": "linear_svm",
+              "params": {
+                "C": 2.0,
+                "max_iter": 3000,
+                "tol": 0.0001,
+                "class_weight": null,
+                "calibrate": false,
+                "feature_scaling": "auto"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference",
+              "char_weight": 0.5
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6776595744680851
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.9690000000409782,
+              "validation_seconds": 0.01500000013038516,
+              "classifier": "LinearSVC",
+              "has_probabilities": false,
+              "iterations": 69,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 21.0,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6776595744680851
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_006",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Best so far is linear_svm C=1 with difference word_char (0.684); C=2 and C=4 both dropped, so the regularization optimum sits at or below C=1. With one remaining step, test complement_nb as a fast, diverse backup that still satisfies nonnegative-input constraints by using concat encoding (concat yields nonnegative TF-IDF), checking whether a different model family beats the current best.",
+            "model": {
+              "name": "complement_nb",
+              "params": {
+                "alpha": 0.3,
+                "fit_prior": true,
+                "norm": false,
+                "feature_scaling": "none"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "concat",
+              "char_weight": 0.5
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6361702127659574
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.125,
+              "validation_seconds": 0.03100000019185245,
+              "classifier": "ComplementNB",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 19.406999999890104,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6361702127659574
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_headlines",
+        "budget_rmb": "20",
+        "spent_rmb": "0.032435",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.967565",
+        "calls": 9,
+        "settled": 9,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.2253815",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.7746185",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_003",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "Baseline logistic regression on word_char concat achieved 0.677 accuracy quickly and converged. Trying linear_svm (priority model) with difference encoding, which directly models the asymmetry between headline_A and headline_B for paired-headline matching and is often stronger than concat for this task.",
+          "model": {
+            "name": "linear_svm",
+            "params": {
+              "C": 1.0,
+              "max_iter": 2000,
+              "tol": 0.0001,
+              "class_weight": null,
+              "calibrate": false,
+              "feature_scaling": "auto"
+            }
+          },
+          "preprocess_options": {
+            "analyzer": "word_char",
+            "max_features": 50000,
+            "min_df": 2,
+            "lowercase": true,
+            "combine": "difference",
+            "char_weight": 0.5
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6840425531914893
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 1.297000000020489,
+            "validation_seconds": 0.01500000013038516,
+            "classifier": "LinearSVC",
+            "has_probabilities": false,
+            "iterations": 39,
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 19.016000000061467,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6840425531914893
+          },
+          "warnings": [],
+          "data_warnings": [],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 3232,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_003",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "38f9c3976b9d16605380f216f82541b4d6255981bc055cf9bddf2762f77925f6",
+        "partb_source_sha256": "0dad32bb325c4d26aedf44d61643acf37724ac75f1fdb3833f0f55280548d160",
+        "model_sha256": "52b6635a87d9ecc12ab28973fa40459c0d0adb1003618fad7ed28e54828f4074",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_a62a403890c64df5",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 3518,
+          "completion_tokens": 133,
+          "total_tokens": 3651,
+          "extra": {
+            "cached_tokens": 2176,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.004050",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:47:37.753216+00:00"
+      },
+      {
+        "call_id": "call_f1a9083adb2b41b1",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 3630,
+          "completion_tokens": 138,
+          "total_tokens": 3768,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.004182",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:47:59.397885+00:00"
+      },
+      {
+        "call_id": "call_7354fc2f46854d5d",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 3971,
+          "completion_tokens": 155,
+          "total_tokens": 4126,
+          "extra": {
+            "cached_tokens": 2176,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.004591",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:48:24.717003+00:00"
+      },
+      {
+        "call_id": "call_6f3cf0e00cea40e9",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4336,
+          "completion_tokens": 172,
+          "total_tokens": 4508,
+          "extra": {
+            "cached_tokens": 2176,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005024",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:48:48.032977+00:00"
+      },
+      {
+        "call_id": "call_ea0dda13fab84e74",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4690,
+          "completion_tokens": 156,
+          "total_tokens": 4846,
+          "extra": {
+            "cached_tokens": 3072,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005314",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:49:15.007806+00:00"
+      },
+      {
+        "call_id": "call_30e71c49ade94434",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 5053,
+          "completion_tokens": 171,
+          "total_tokens": 5224,
+          "extra": {
+            "cached_tokens": 3328,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005737",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T09:49:40.912458+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round1",
+    "config": {
+      "task_id": "local_acceptance_headlines",
+      "run_id": "compare_20261130T094049Z_pro",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4-Pro",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_headlines",
+      "run_id": "compare_20261130T094049Z_pro",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "5b1edd0750a53d505487877e38729e270c8014f05052d8eb9bffd7e5f098997e",
+      "stop_reason": "max_steps",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "error",
+          "error": "{\"code\": \"invalid_json\", \"path\": \"$\", \"message\": \"Return strict JSON only: double quotes, null/true/false instead of None/True/False; no comments or markdown.\", \"line\": 1, \"column\": 1, \"parser_message\": \"Expecting value\"}",
+          "validation_error": {
+            "code": "invalid_json",
+            "path": "$",
+            "message": "Return strict JSON only: double quotes, null/true/false instead of None/True/False; no comments or markdown.",
+            "line": 1,
+            "column": 1,
+            "parser_message": "Expecting value"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Initial baseline with logistic regression on concatenated word TF-IDF features for the two headline columns. This is a standard, inexpensive text classifier suitable for binary text pair classification.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "lbfgs"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word",
+              "ngram_range": [
+                1,
+                2
+              ],
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "concat"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6585106382978724
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.06200000015087426,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                8
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 3.0630000000819564,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6585106382978724
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "The baseline logistic regression achieved 0.6585 accuracy. Linear SVM often performs well on sparse TF-IDF text features and provides a strong alternative. Using the same preprocessing allows a direct comparison.",
+            "model": {
+              "name": "linear_svm",
+              "params": {
+                "C": 1.0,
+                "max_iter": 2000,
+                "tol": 0.0001,
+                "calibrate": true
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word",
+              "ngram_range": [
+                1,
+                2
+              ],
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "concat"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6457446808510638
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.125,
+              "validation_seconds": 0.0,
+              "classifier": "CalibratedClassifierCV",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 1.875,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6457446808510638
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Word TF-IDF with logistic regression performed best so far (0.6585), while linear SVM trailed. Trying character-level TF-IDF may capture subword signals in headlines that word features miss, and logistic regression remains a strong baseline.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "lbfgs"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "char",
+              "ngram_range": [
+                3,
+                5
+              ],
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "concat"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6670212765957447
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.1559999999590218,
+              "validation_seconds": 0.01500000013038516,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                7
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 15.453000000212342,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6670212765957447
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "error",
+          "error": "{\"execution_id\": \"exec_f66f53e2db654bd0\", \"task_id\": \"local_acceptance_headlines\", \"run_id\": \"compare_20261130T094049Z_pro\", \"script_ref\": \"C:\\\\Users\\\\83946\\\\Documents\\\\ChatGPT\\\\Anqi Zhao\\\\aiaa-b-review-642aa83\\\\partd\\\\src\\\\partd\\\\runner.py\", \"status\": \"timeout\", \"exit_code\": 1, \"stdout\": \"\", \"stderr\": \"\", \"stdout_path\": \"C:\\\\Users\\\\83946\\\\Documents\\\\ChatGPT\\\\Anqi Zhao\\\\model_comparison\\\\results\\\\local_acceptance_headlines\\\\compare_20261130T094049Z_pro\\\\execution\\\\experiment_005\\\\stdout_stderr\\\\partc_out_1uzv53ko.txt\", \"stderr_path\": \"C:\\\\Users\\\\83946\\\\Documents\\\\ChatGPT\\\\Anqi Zhao\\\\model_comparison\\\\results\\\\local_acceptance_headlines\\\\compare_20261130T094049Z_pro\\\\execution\\\\experiment_005\\\\stdout_stderr\\\\partc_err_45vwu5vy.txt\", \"elapsed_seconds\": 600.4529999999795, \"timeout_seconds\": 600, \"error_type\": \"timeout\", \"error_details\": null, \"timestamp\": \"2026-11-30T10:00:52.410329+00:00\", \"extra\": {}}",
+          "training_feedback": {
+            "execution_status": "error",
+            "stage": "execution",
+            "execution": {
+              "status": "timeout",
+              "exit_code": 1,
+              "elapsed_seconds": 600.4529999999795,
+              "error_type": "timeout"
+            }
+          }
+        },
+        {
+          "experiment_id": "experiment_006",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Character TF-IDF improved accuracy to 0.6670. Combining word and character features via word_char analyzer may capture both lexical and subword patterns, while staying within budget.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "lbfgs"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "concat"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.676595744680851
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.4839999999385327,
+              "validation_seconds": 0.01600000006146729,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                7
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 21.781999999890104,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.676595744680851
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_headlines",
+        "budget_rmb": "20",
+        "spent_rmb": "0.1605005",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.8394995",
+        "calls": 15,
+        "settled": 15,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.3534470",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.6465530",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_006",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "Character TF-IDF improved accuracy to 0.6670. Combining word and character features via word_char analyzer may capture both lexical and subword patterns, while staying within budget.",
+          "model": {
+            "name": "logistic_regression",
+            "params": {
+              "C": 1.0,
+              "max_iter": 1000,
+              "solver": "lbfgs"
+            }
+          },
+          "preprocess_options": {
+            "analyzer": "word_char",
+            "max_features": 50000,
+            "min_df": 2,
+            "lowercase": true,
+            "combine": "concat"
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 1.4839999999385327,
+            "validation_seconds": 0.01600000006146729,
+            "classifier": "LogisticRegression",
+            "has_probabilities": true,
+            "iterations": [
+              7
+            ],
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 21.781999999890104,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.676595744680851
+          },
+          "warnings": [
+            "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+          ],
+          "data_warnings": [],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 3232,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_006",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "5a44d9304528d662a2c25d46283bdf6955bf2e67ac01e578187ce2bff1bca715",
+        "partb_source_sha256": "0dad32bb325c4d26aedf44d61643acf37724ac75f1fdb3833f0f55280548d160",
+        "model_sha256": "1e7ec164f7142b1187d3dcdb544c39ec23bdd5aa31912fb0c368d14369e70669",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_3f030b77278749de",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 3517,
+          "completion_tokens": 181,
+          "total_tokens": 3698,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0182700",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:50:11.027871+00:00"
+      },
+      {
+        "call_id": "call_af61fbd8cdc64549",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 3676,
+          "completion_tokens": 115,
+          "total_tokens": 3791,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0180945",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:50:14.053924+00:00"
+      },
+      {
+        "call_id": "call_6fcbdcd53d604999",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4052,
+          "completion_tokens": 175,
+          "total_tokens": 4227,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0205965",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:50:22.765821+00:00"
+      },
+      {
+        "call_id": "call_30572f412c784acb",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4370,
+          "completion_tokens": 177,
+          "total_tokens": 4547,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0220545",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:50:30.827268+00:00"
+      },
+      {
+        "call_id": "call_08794f221b9a4acd",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4764,
+          "completion_tokens": 167,
+          "total_tokens": 4931,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0236925",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T09:50:51.936880+00:00"
+      },
+      {
+        "call_id": "call_ce30db5d64f14bd4",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 5173,
+          "completion_tokens": 154,
+          "total_tokens": 5327,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0253575",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T10:00:56.136899+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round2",
+    "config": {
+      "task_id": "local_acceptance_coupon",
+      "run_id": "numericfix_20261130T125933Z",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4.1-Flash",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_coupon",
+      "run_id": "numericfix_20261130T125933Z",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "a8e60e87c9707dd3efaa5706dd1fd88ccab6c9e5da3b5a0a3fb35379d3986648",
+      "stop_reason": "max_steps",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Initial baseline for tabular data: a regularized linear model with standard scaling and one-hot encoding of all categorical columns (all columns here are low-cardinality categorical/ordinal, with a few missing values). Logistic regression is the designated baseline and gives a reference accuracy before trying tree ensembles.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "class_weight": null,
+                "feature_scaling": "standard"
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6630541871921182
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.01600000006146729,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                20
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 0.8279999999795109,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6630541871921182
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Baseline logistic regression got 0.663 accuracy. The data is almost entirely low-cardinality categorical with nonlinear interactions (coupon x expiration x direction), favoriting tree ensembles. CatBoost handles native categoricals and interactions well, so try it with encoding=native and tempered defaults before comparing to HGB.",
+            "model": {
+              "name": "catboost",
+              "params": {
+                "iterations": 500,
+                "depth": 6,
+                "learning_rate": 0.05,
+                "l2_leaf_reg": 3.0,
+                "boosting_type": "Plain",
+                "thread_count": -1,
+                "random_strength": 1.0
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7443349753694581
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 75.85899999993853,
+              "validation_seconds": 0.1720000000204891,
+              "classifier": "FlatCatBoostClassifier",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 78.31300000008196,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7443349753694581
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "CatBoost native-categoricals reached 0.744 vs 0.663 logistic baseline, confirming nonlinear interaction value. Try hist_gradient_boosting with native encoding as a faster, complementary boosting alternative; if it is competitive, deeper CatBoost tuning follows.",
+            "model": {
+              "name": "hist_gradient_boosting",
+              "params": {
+                "max_iter": 400,
+                "learning_rate": 0.05,
+                "max_leaf_nodes": 31,
+                "max_depth": null,
+                "min_samples_leaf": 20,
+                "l2_regularization": 1.0,
+                "early_stopping": false
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7556650246305419
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 2.765000000130385,
+              "validation_seconds": 0.15699999989010394,
+              "classifier": "HistGradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": 400,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 3.859999999869615,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7556650246305419
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "HistGradientBoosting native categoricals leads at 0.7557 and trains in ~3s, so refine it: lower learning rate with more iterations and moderate leaf size typically improves accuracy before comparing with CatBoost tuning.",
+            "model": {
+              "name": "hist_gradient_boosting",
+              "params": {
+                "max_iter": 800,
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "max_depth": null,
+                "min_samples_leaf": 40,
+                "l2_regularization": 1.0,
+                "early_stopping": false
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7561576354679803
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 6.4060000001918525,
+              "validation_seconds": 0.23499999986961484,
+              "classifier": "HistGradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": 800,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 7.922000000020489,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7561576354679803
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "HistGradientBoosting native categoricals leads at 0.7562, converging with marginal gains between experiments 003 and 004. The remaining lever with highest upside is a larger-leaf-capacity HGB with slightly more iterations and a touch less learning-rate decay, which lets the model capture more coupon x direction interactions while early_stopping=false keeps it deterministic. This is a distinct configuration from prior HGB runs (max_leaf_nodes and min_samples_leaf differ) and stays within the native-categorical constraint.",
+            "model": {
+              "name": "hist_gradient_boosting",
+              "params": {
+                "max_iter": 600,
+                "learning_rate": 0.04,
+                "max_leaf_nodes": 63,
+                "max_depth": null,
+                "min_samples_leaf": 30,
+                "l2_regularization": 3.0,
+                "early_stopping": false
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7527093596059113
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 17.109999999869615,
+              "validation_seconds": 0.2339999999385327,
+              "classifier": "HistGradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": 600,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 18.561999999918044,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7527093596059113
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_006",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "HGB native categoricals leads at 0.7562 (exp 004); the higher-capacity variant (exp 005) overfit. One remaining step: a regularized HGB variant between the two best configs (lower learning rate, fewer large leaves, stronger L2, more min_samples_leaf) to squeeze out accuracy, which is the highest-upside distinct configuration left within native-categorical constraints.",
+            "model": {
+              "name": "hist_gradient_boosting",
+              "params": {
+                "max_iter": 1000,
+                "learning_rate": 0.02,
+                "max_leaf_nodes": 15,
+                "max_depth": null,
+                "min_samples_leaf": 60,
+                "l2_regularization": 3.0,
+                "early_stopping": false
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7541871921182266
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 2.047000000020489,
+              "validation_seconds": 0.2970000000204891,
+              "classifier": "HistGradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": 1000,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 3.344000000040978,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7541871921182266
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_coupon",
+        "budget_rmb": "20",
+        "spent_rmb": "0.2431255",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.7568745",
+        "calls": 21,
+        "settled": 21,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.4036850",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.5963150",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_004",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "HistGradientBoosting native categoricals leads at 0.7557 and trains in ~3s, so refine it: lower learning rate with more iterations and moderate leaf size typically improves accuracy before comparing with CatBoost tuning.",
+          "model": {
+            "name": "hist_gradient_boosting",
+            "params": {
+              "max_iter": 800,
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "max_depth": null,
+              "min_samples_leaf": 40,
+              "l2_regularization": 1.0,
+              "early_stopping": false
+            }
+          },
+          "preprocess_options": {
+            "encoding": "native",
+            "numeric_columns": []
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7561576354679803
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 6.4060000001918525,
+            "validation_seconds": 0.23499999986961484,
+            "classifier": "HistGradientBoostingClassifier",
+            "has_probabilities": true,
+            "iterations": 800,
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 7.922000000020489,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7561576354679803
+          },
+          "warnings": [],
+          "data_warnings": [
+            "Shared input rows detected; official splits were preserved."
+          ],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 2537,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_004",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "00087144709da48364606509340535352bdfda4800437f0a5f6b5c1b1d9e75a5",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "2d436f160e8ba0aff10806a3f05bc88d060f555deb52a6b8ab03b2f0d5d76831",
+        "partb_source_sha256": "3bdfce3d13ceff548a027320ca82c25d5fb8f6b1ce9f01fecc550db98cb1a761",
+        "model_sha256": "00c65e34259db387e7a76b98389aff60077d120e49bd52a97286b82dbbd4da4f",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_91bba766931d43c9",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 6856,
+          "completion_tokens": 120,
+          "total_tokens": 6976,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.007336",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:01:56.080821+00:00"
+      },
+      {
+        "call_id": "call_865ffafbf3294874",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 7239,
+          "completion_tokens": 144,
+          "total_tokens": 7383,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.007815",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:02:05.142368+00:00"
+      },
+      {
+        "call_id": "call_c9e0ee5f08f14151",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 7599,
+          "completion_tokens": 138,
+          "total_tokens": 7737,
+          "extra": {
+            "cached_tokens": 1920,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.008151",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:03:27.665683+00:00"
+      },
+      {
+        "call_id": "call_bc8a9b9157234e8e",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 7955,
+          "completion_tokens": 131,
+          "total_tokens": 8086,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.008479",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:03:39.283928+00:00"
+      },
+      {
+        "call_id": "call_2cd8cdde5f8b4f43",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 8305,
+          "completion_tokens": 189,
+          "total_tokens": 8494,
+          "extra": {
+            "cached_tokens": 1920,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.009061",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:03:52.281186+00:00"
+      },
+      {
+        "call_id": "call_8431d53fc69d4c79",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 8712,
+          "completion_tokens": 171,
+          "total_tokens": 8883,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.009396",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:04:20.337969+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round2",
+    "config": {
+      "task_id": "local_acceptance_coupon",
+      "run_id": "final_20261130T131457Z_pro",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4-Pro",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_coupon",
+      "run_id": "final_20261130T131457Z_pro",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "a8e60e87c9707dd3efaa5706dd1fd88ccab6c9e5da3b5a0a3fb35379d3986648",
+      "stop_reason": "planner_stop",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Establish a baseline with logistic regression using one-hot encoding for all categorical features. The data is mostly categorical with some missing values in frequency-style columns; one-hot handles these categories natively without assuming ordinal semantics.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "lbfgs"
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6640394088669951
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.03100000019185245,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                39
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 0.8440000000409782,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6640394088669951
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Baseline logistic regression with one-hot achieved 0.664 accuracy. Random forest can capture non-linear interactions among many categorical features and handle binary indicators; using one-hot again follows tabular preprocessing constraints.",
+            "model": {
+              "name": "random_forest",
+              "params": {
+                "n_estimators": 200,
+                "max_depth": null,
+                "min_samples_leaf": 1,
+                "max_features": "sqrt",
+                "class_weight": null,
+                "n_jobs": 1
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7541871921182266
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 40.70300000021234,
+              "validation_seconds": 0.42199999978765845,
+              "classifier": "RandomForestClassifier",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 44.640000000130385,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7541871921182266
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Random forest achieved 0.754 versus logistic regression baseline 0.664, showing strong non-linear structure. Gradient boosting with one-hot encoding is a suitable priority alternative that often improves further on categorical-heavy tabular data within the remaining budget.",
+            "model": {
+              "name": "gradient_boosting",
+              "params": {
+                "n_estimators": 400,
+                "max_depth": 5,
+                "learning_rate": 0.08,
+                "min_samples_leaf": 5,
+                "subsample": 0.9
+              }
+            },
+            "preprocess_options": {
+              "encoding": "onehot",
+              "numeric_columns": []
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7472906403940887
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 29.530999999959022,
+              "validation_seconds": 0.2190000000409782,
+              "classifier": "GradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 30.780999999959022,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7472906403940887
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Random forest remains the best at 0.754. Native categorical handling with CatBoost may capture interactions better than one-hot gradient boosting (0.747); using native encoding follows CatBoost constraints and is affordable within remaining budget.",
+            "model": {
+              "name": "catboost",
+              "params": {
+                "iterations": 500,
+                "depth": 6,
+                "learning_rate": 0.08,
+                "l2_leaf_reg": 3.0,
+                "thread_count": 1,
+                "boosting_type": "Plain",
+                "random_strength": 1.0,
+                "max_ctr_complexity": 2
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ5min",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ]
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7359605911330049
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 111.375,
+              "validation_seconds": 0.14099999982863665,
+              "classifier": "FlatCatBoostClassifier",
+              "has_probabilities": true,
+              "iterations": null,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 112.51600000006147,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7359605911330049
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Random forest at 0.754 is the best so far. Hist gradient boosting with native categorical handling may improve on gradient boosting's 0.747 and is a priority model with raw native tabular support; remaining budget allows one affordable exploration.",
+            "model": {
+              "name": "hist_gradient_boosting",
+              "params": {
+                "max_iter": 400,
+                "learning_rate": 0.08,
+                "max_depth": 6,
+                "min_samples_leaf": 5,
+                "l2_regularization": 1.0,
+                "early_stopping": false
+              }
+            },
+            "preprocess_options": {
+              "encoding": "native",
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ5min",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ]
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7546798029556651
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.0160000000614673,
+              "validation_seconds": 0.030999999959021807,
+              "classifier": "HistGradientBoostingClassifier",
+              "has_probabilities": true,
+              "iterations": 400,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 2.078999999910593,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.7546798029556651
+            },
+            "warnings": [],
+            "data_warnings": [
+              "Shared input rows detected; official splits were preserved."
+            ],
+            "execution_status": "success"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_coupon",
+        "budget_rmb": "20",
+        "spent_rmb": "0.4641475",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.5358525",
+        "calls": 27,
+        "settled": 27,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.6247070",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.3752930",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_005",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "Random forest at 0.754 is the best so far. Hist gradient boosting with native categorical handling may improve on gradient boosting's 0.747 and is a priority model with raw native tabular support; remaining budget allows one affordable exploration.",
+          "model": {
+            "name": "hist_gradient_boosting",
+            "params": {
+              "max_iter": 400,
+              "learning_rate": 0.08,
+              "max_depth": 6,
+              "min_samples_leaf": 5,
+              "l2_regularization": 1.0,
+              "early_stopping": false
+            }
+          },
+          "preprocess_options": {
+            "encoding": "native",
+            "numeric_columns": [
+              "temperature",
+              "has_children",
+              "toCoupon_GEQ5min",
+              "toCoupon_GEQ15min",
+              "toCoupon_GEQ25min",
+              "direction_same",
+              "direction_opp"
+            ]
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.7546798029556651
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 1.0160000000614673,
+            "validation_seconds": 0.030999999959021807,
+            "classifier": "HistGradientBoostingClassifier",
+            "has_probabilities": true,
+            "iterations": 400,
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 2.078999999910593,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.7546798029556651
+          },
+          "warnings": [],
+          "data_warnings": [
+            "Shared input rows detected; official splits were preserved."
+          ],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 2537,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_005",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "00087144709da48364606509340535352bdfda4800437f0a5f6b5c1b1d9e75a5",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "64b461f52b6f4f3876a19bfdd79bbb21341c7c4619bcc4eb5edf72b1314b7d06",
+        "partb_source_sha256": "3bdfce3d13ceff548a027320ca82c25d5fb8f6b1ce9f01fecc550db98cb1a761",
+        "model_sha256": "4cc355a2e9528cfa446c97f89719b5fedc7b56c6e8b45e600f04ea5efbf0d85f",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_38a7ce0c71014907",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 6855,
+          "completion_tokens": 113,
+          "total_tokens": 6968,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0323730",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:15:42.761566+00:00"
+      },
+      {
+        "call_id": "call_6ac696b44d5846a7",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 7215,
+          "completion_tokens": 154,
+          "total_tokens": 7369,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0345465",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:15:48.218397+00:00"
+      },
+      {
+        "call_id": "call_dc7cd94ae7fe4acb",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 7536,
+          "completion_tokens": 161,
+          "total_tokens": 7697,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0360855",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:16:37.763436+00:00"
+      },
+      {
+        "call_id": "call_c92d5f458e2e464c",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 7871,
+          "completion_tokens": 206,
+          "total_tokens": 8077,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0382005",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:17:14.225292+00:00"
+      },
+      {
+        "call_id": "call_bbf824a84934482c",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 8265,
+          "completion_tokens": 194,
+          "total_tokens": 8459,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0398115",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:19:12.624617+00:00"
+      },
+      {
+        "call_id": "call_ddfe2c86b04647db",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 8659,
+          "completion_tokens": 77,
+          "total_tokens": 8736,
+          "extra": {
+            "cached_tokens": 4096,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0400050",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:19:19.717187+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round2",
+    "config": {
+      "task_id": "local_acceptance_headlines",
+      "run_id": "final_20261130T131457Z_flash",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4.1-Flash",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_headlines",
+      "run_id": "final_20261130T131457Z_flash",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "a8e60e87c9707dd3efaa5706dd1fd88ccab6c9e5da3b5a0a3fb35379d3986648",
+      "stop_reason": "max_steps",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"feature_scaling must be auto, none, standard or maxabs\"}",
+          "training_feedback": {
+            "elapsed_seconds": 12.75,
+            "stage": "model_configuration",
+            "error": "{'type': 'ValueError', 'message': 'feature_scaling must be auto, none, standard or maxabs'}",
+            "execution_status": "error"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Previous attempt failed only due to an invalid feature_scaling value. Retry the baseline logistic regression with a valid scaling option, using differenced word TF-IDF features suited to two-headline pair classification.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "liblinear",
+                "feature_scaling": "none",
+                "class_weight": null
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word",
+              "ngram_range": [
+                1,
+                2
+              ],
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.676595744680851
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.04600000008940697,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                4
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 1.4530000002123415,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.676595744680851
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Baseline logistic regression with differenced word TF-IDF reached 0.677 accuracy. A priority linear SVM on the same differenced features is a strong, cheap alternative for pairwise headline classification and may improve margins; keep calibrated probabilities off since metric is accuracy but SVM still works uncalibrated.",
+            "model": {
+              "name": "linear_svm",
+              "params": {
+                "C": 1.0,
+                "max_iter": 2000,
+                "tol": 0.0001,
+                "class_weight": null,
+                "calibrate": false,
+                "feature_scaling": "none"
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word",
+              "ngram_range": [
+                1,
+                2
+              ],
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6553191489361702
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.0470000000204891,
+              "validation_seconds": 0.0,
+              "classifier": "LinearSVC",
+              "has_probabilities": false,
+              "iterations": 49,
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 1.4060000001918525,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6553191489361702
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Best result so far is logistic regression on differenced word TF-IDF (0.677), while linear SVM lagged (0.655). Char n-grams capture morphological/paraphrase cues missed by word features and often help symmetric pairs; try word_char features with a logistic regression baseline for a modest, low-cost improvement without duplicating the prior config.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "liblinear",
+                "feature_scaling": "none",
+                "class_weight": null
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference",
+              "char_weight": 1.0
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6978723404255319
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.7810000001918525,
+              "validation_seconds": 0.015999999828636646,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                4
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 18.530999999959022,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6978723404255319
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Word_char differenced TF-IDF with logistic regression is best at 0.698. Alternative feature weighting may further improve: try char-only difference (captures morphology/paraphrase) as a cheap distinct configuration, using logistic regression with valid feature_scaling.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000,
+                "solver": "liblinear",
+                "feature_scaling": "none",
+                "class_weight": null
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "char",
+              "ngram_range": [
+                3,
+                5
+              ],
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference"
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6861702127659575
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.7970000000204891,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                4
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 12.905999999959022,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6861702127659575
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_006",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Word_char differenced TF-IDF with logistic regression is best (0.698). With one remaining step, tune regularization C on that winning feature configuration; stronger C=4.0 often helps sparse TF-IDF difference features without duplicating the prior config.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 4.0,
+                "max_iter": 2000,
+                "solver": "liblinear",
+                "feature_scaling": "none",
+                "class_weight": null
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "max_features": 50000,
+              "min_df": 2,
+              "lowercase": true,
+              "combine": "difference",
+              "char_weight": 1.0
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6946808510638298
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.4689999998081475,
+              "validation_seconds": 0.01600000006146729,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                5
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 19.625,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6946808510638298
+            },
+            "warnings": [],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_headlines",
+        "budget_rmb": "20",
+        "spent_rmb": "0.1895435",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.8104565",
+        "calls": 21,
+        "settled": 21,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.6537500",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.3462500",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_004",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "Best result so far is logistic regression on differenced word TF-IDF (0.677), while linear SVM lagged (0.655). Char n-grams capture morphological/paraphrase cues missed by word features and often help symmetric pairs; try word_char features with a logistic regression baseline for a modest, low-cost improvement without duplicating the prior config.",
+          "model": {
+            "name": "logistic_regression",
+            "params": {
+              "C": 1.0,
+              "max_iter": 1000,
+              "solver": "liblinear",
+              "feature_scaling": "none",
+              "class_weight": null
+            }
+          },
+          "preprocess_options": {
+            "analyzer": "word_char",
+            "max_features": 50000,
+            "min_df": 2,
+            "lowercase": true,
+            "combine": "difference",
+            "char_weight": 1.0
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6978723404255319
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 0.7810000001918525,
+            "validation_seconds": 0.015999999828636646,
+            "classifier": "LogisticRegression",
+            "has_probabilities": true,
+            "iterations": [
+              4
+            ],
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 18.530999999959022,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6978723404255319
+          },
+          "warnings": [],
+          "data_warnings": [],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 3232,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_004",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "15092a2ceda4ebc9b26915e4c8cbe6ff1f9fb989237b249c54471813678d5738",
+        "partb_source_sha256": "3bdfce3d13ceff548a027320ca82c25d5fb8f6b1ce9f01fecc550db98cb1a761",
+        "model_sha256": "cee5892300f61c479c174f525d78d350fc60e8f75ab0bfabd67b95c5021ff8a3",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_44d4b56052e34f25",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 3559,
+          "completion_tokens": 137,
+          "total_tokens": 3696,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.004107",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:19:29.671442+00:00"
+      },
+      {
+        "call_id": "call_c6e736534bd6442c",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 3671,
+          "completion_tokens": 131,
+          "total_tokens": 3802,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.004195",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:19:49.752647+00:00"
+      },
+      {
+        "call_id": "call_c70e8e2b2e874f1f",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4007,
+          "completion_tokens": 157,
+          "total_tokens": 4164,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.004635",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:19:59.826370+00:00"
+      },
+      {
+        "call_id": "call_17f0e403c01b4ae0",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4372,
+          "completion_tokens": 164,
+          "total_tokens": 4536,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005028",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:20:09.913492+00:00"
+      },
+      {
+        "call_id": "call_5c02f99803224c7a",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 4746,
+          "completion_tokens": 144,
+          "total_tokens": 4890,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005322",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:20:38.565614+00:00"
+      },
+      {
+        "call_id": "call_afd21772e73c46a9",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4.1-Flash",
+        "usage": {
+          "prompt_tokens": 5096,
+          "completion_tokens": 165,
+          "total_tokens": 5261,
+          "extra": {
+            "cached_tokens": 1536,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.005756",
+        "pricing_version": "course_off_peak_20261021",
+        "timestamp": "2026-11-30T13:20:56.301581+00:00"
+      }
+    ]
+  },
+  {
+    "round": "round2",
+    "config": {
+      "task_id": "local_acceptance_headlines",
+      "run_id": "final_20261130T131457Z_pro",
+      "data_config": "[local path omitted]",
+      "data_root": "[local path omitted]",
+      "output_root": "[local path omitted]",
+      "budget_rmb": "20",
+      "llm_model": "DeepSeek-V4-Pro",
+      "max_steps": 6,
+      "patience": 3,
+      "seed": 42,
+      "execution_timeout": 600,
+      "max_tokens": 2048,
+      "final_evaluation": false
+    },
+    "summary": {
+      "status": "success",
+      "task_id": "local_acceptance_headlines",
+      "run_id": "final_20261130T131457Z_pro",
+      "offline": false,
+      "official_result": false,
+      "source_sha256": "a8e60e87c9707dd3efaa5706dd1fd88ccab6c9e5da3b5a0a3fb35379d3986648",
+      "stop_reason": "max_steps",
+      "history": [
+        {
+          "experiment_id": "experiment_001",
+          "status": "error",
+          "error": "{\"code\": \"invalid_json\", \"path\": \"$\", \"message\": \"Return strict JSON only: double quotes, null/true/false instead of None/True/False; no comments or markdown.\", \"line\": 1, \"column\": 1, \"parser_message\": \"Expecting value\"}",
+          "validation_error": {
+            "code": "invalid_json",
+            "path": "$",
+            "message": "Return strict JSON only: double quotes, null/true/false instead of None/True/False; no comments or markdown.",
+            "line": 1,
+            "column": 1,
+            "parser_message": "Expecting value"
+          }
+        },
+        {
+          "experiment_id": "experiment_002",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Initial baseline with logistic regression on concatenated word-level TF-IDF features from both headlines; simple and fast for text classification.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word",
+              "combine": "concat",
+              "max_features": 20000,
+              "min_df": 2,
+              "lowercase": true
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.6542553191489362
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.04600000008940697,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                8
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 1.25,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.6542553191489362
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_003",
+          "status": "error",
+          "error": "{\"type\": \"ValueError\", \"message\": \"feature_scaling must be auto, none, standard or maxabs\"}",
+          "training_feedback": {
+            "elapsed_seconds": 0.8900000001303852,
+            "stage": "model_configuration",
+            "error": "{'type': 'ValueError', 'message': 'feature_scaling must be auto, none, standard or maxabs'}",
+            "execution_status": "error"
+          }
+        },
+        {
+          "experiment_id": "experiment_004",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Improve over the concatenation baseline using word_char analyzer with fixed word [1,2]/char [3,5] n-grams and logistic regression; captures character-level headline patterns.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word_char",
+              "combine": "concat",
+              "max_features": 30000,
+              "min_df": 2,
+              "lowercase": true,
+              "char_weight": 0.5
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.675531914893617
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 1.2190000000409782,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                7
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 18.280999999959022,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.675531914893617
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_005",
+          "status": "success",
+          "decision": {
+            "action": "experiment",
+            "reason": "Word_char improved accuracy to 0.6755. Try difference encoding of the two headline columns with word analyzer to capture comparative signal between headline_A and headline_B.",
+            "model": {
+              "name": "logistic_regression",
+              "params": {
+                "C": 1.0,
+                "max_iter": 1000
+              }
+            },
+            "preprocess_options": {
+              "analyzer": "word",
+              "combine": "difference",
+              "max_features": 20000,
+              "min_df": 2,
+              "lowercase": true
+            }
+          },
+          "metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.674468085106383
+          },
+          "training_feedback": {
+            "training": {
+              "fit_seconds": 0.10900000017136335,
+              "validation_seconds": 0.0,
+              "classifier": "LogisticRegression",
+              "has_probabilities": true,
+              "iterations": [
+                27
+              ],
+              "convergence_warning": false
+            },
+            "elapsed_seconds": 1.2969999997876585,
+            "primary_metric": {
+              "name": "accuracy",
+              "direction": "maximize",
+              "value": 0.674468085106383
+            },
+            "warnings": [
+              "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+            ],
+            "data_warnings": [],
+            "execution_status": "success"
+          }
+        },
+        {
+          "experiment_id": "experiment_006",
+          "status": "error",
+          "error": "Duplicate experiment; choose a different configuration or stop"
+        }
+      ],
+      "budget": {
+        "task_id": "local_acceptance_headlines",
+        "budget_rmb": "20",
+        "spent_rmb": "0.312596",
+        "held_reserved_rmb": "0",
+        "available_rmb": "19.687404",
+        "calls": 27,
+        "settled": 27,
+        "uncertain": 0,
+        "errors": 0,
+        "over_budget": false,
+        "local_validation": {
+          "limit_rmb": "1",
+          "spent_rmb": "0.7768025",
+          "held_reserved_rmb": "0",
+          "available_rmb": "0.2231975",
+          "scope": "local_acceptance_including_connectivity",
+          "team_history_included": false
+        }
+      },
+      "selected": {
+        "experiment_id": "experiment_004",
+        "status": "success",
+        "decision": {
+          "action": "experiment",
+          "reason": "Improve over the concatenation baseline using word_char analyzer with fixed word [1,2]/char [3,5] n-grams and logistic regression; captures character-level headline patterns.",
+          "model": {
+            "name": "logistic_regression",
+            "params": {
+              "C": 1.0,
+              "max_iter": 1000
+            }
+          },
+          "preprocess_options": {
+            "analyzer": "word_char",
+            "combine": "concat",
+            "max_features": 30000,
+            "min_df": 2,
+            "lowercase": true,
+            "char_weight": 0.5
+          }
+        },
+        "metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.675531914893617
+        },
+        "training_feedback": {
+          "training": {
+            "fit_seconds": 1.2190000000409782,
+            "validation_seconds": 0.0,
+            "classifier": "LogisticRegression",
+            "has_probabilities": true,
+            "iterations": [
+              7
+            ],
+            "convergence_warning": false
+          },
+          "elapsed_seconds": 18.280999999959022,
+          "primary_metric": {
+            "name": "accuracy",
+            "direction": "maximize",
+            "value": 0.675531914893617
+          },
+          "warnings": [
+            "{'category': 'DeprecationWarning', 'message': 'scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.'}"
+          ],
+          "data_warnings": [],
+          "execution_status": "success"
+        }
+      },
+      "prediction": {
+        "event": "partd.result",
+        "schema_version": 1,
+        "command": "predict",
+        "status": "success",
+        "n_predictions": 3232,
+        "output_path": "[local path omitted]",
+        "metadata_path": "[local path omitted]",
+        "source_experiment_id": "experiment_004",
+        "classes": [
+          0,
+          1
+        ],
+        "probability_columns": {},
+        "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+        "input_source": "partb",
+        "input_hash_kind": "features_and_ids",
+        "split": "test",
+        "preprocessor_sha256": "2fa28914886ad520b82e68dd80773ddde34b368b471bcc66fcb258db6d010326",
+        "partb_source_sha256": "3bdfce3d13ceff548a027320ca82c25d5fb8f6b1ce9f01fecc550db98cb1a761",
+        "model_sha256": "4edd51b01590adbcbfbf5257d36c6971cdbdd294ebb49c32eeb928022544ec53",
+        "versions": {
+          "python": "3.11.5",
+          "numpy": "1.26.4",
+          "scikit-learn": "1.4.2",
+          "joblib": "1.4.2",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "Pillow": "12.3.0"
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "call_311e536d5f8241a3",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 3558,
+          "completion_tokens": 191,
+          "total_tokens": 3749,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0185895",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:21:26.132143+00:00"
+      },
+      {
+        "call_id": "call_a6e5809287df420c",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 3715,
+          "completion_tokens": 89,
+          "total_tokens": 3804,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0179190",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:21:28.434185+00:00"
+      },
+      {
+        "call_id": "call_d167e76c67b940d4",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4053,
+          "completion_tokens": 129,
+          "total_tokens": 4182,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0199800",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:21:33.854458+00:00"
+      },
+      {
+        "call_id": "call_8972f01571d84a25",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4169,
+          "completion_tokens": 156,
+          "total_tokens": 4325,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0208665",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:21:39.409248+00:00"
+      },
+      {
+        "call_id": "call_e121b1e792714202",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4534,
+          "completion_tokens": 116,
+          "total_tokens": 4650,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0219690",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:22:02.608516+00:00"
+      },
+      {
+        "call_id": "call_3c88bcd95cbe4da9",
+        "request_status": "success",
+        "requested_model_id": "DeepSeek-V4-Pro",
+        "usage": {
+          "prompt_tokens": 4883,
+          "completion_tokens": 130,
+          "total_tokens": 5013,
+          "extra": {
+            "cached_tokens": 0,
+            "reasoning_tokens": 0
+          }
+        },
+        "calculated_cost_rmb": "0.0237285",
+        "pricing_version": "comparison_off_peak_checked_20261130",
+        "timestamp": "2026-11-30T13:22:09.121457+00:00"
+      }
+    ]
+  }
+]

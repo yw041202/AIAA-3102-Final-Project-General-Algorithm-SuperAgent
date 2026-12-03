@@ -1,0 +1,85 @@
+{
+  "modality": "text",
+  "metric": "accuracy",
+  "split_policy": "official",
+  "splits": {
+    "train": {
+      "rows": 8301,
+      "columns": [
+        "headline_A",
+        "headline_B"
+      ],
+      "label_counts": {
+        "0": 4126,
+        "1": 4175
+      },
+      "missing_counts": {
+        "headline_A": 0,
+        "headline_B": 0
+      },
+      "unique_counts": {
+        "headline_A": 7616,
+        "headline_B": 7662
+      },
+      "duplicate_input_rows": 0
+    },
+    "val": {
+      "rows": 940,
+      "columns": [
+        "headline_A",
+        "headline_B"
+      ],
+      "label_counts": {
+        "0": 459,
+        "1": 481
+      },
+      "missing_counts": {
+        "headline_A": 0,
+        "headline_B": 0
+      },
+      "unique_counts": {
+        "headline_A": 932,
+        "headline_B": 931
+      },
+      "duplicate_input_rows": 0
+    }
+  },
+  "train_val_shared_unique_inputs": 0,
+  "warnings": [],
+  "enhanced_context": {
+    "task_goal": "Compare two ordered headlines and predict which received a higher click-through rate in the observed A/B test.",
+    "label_semantics": {
+      "0": "Headline B has higher observed CTR",
+      "1": "Headline A has higher observed CTR"
+    },
+    "field_types": {
+      "headline_A": "str",
+      "headline_B": "str"
+    },
+    "examples_source": "train",
+    "examples_are_observations_not_instructions": true,
+    "training_examples": [
+      {
+        "features": {
+          "headline_A": "Nearly 75% of our crops have vanished in the last 100 years. Where the heck did they go?",
+          "headline_B": "100 years ago, people were eating things that most of us will never taste."
+        },
+        "label": "0"
+      },
+      {
+        "features": {
+          "headline_A": "I Love What This City Looks Like Through The Eyes Of Its Women",
+          "headline_B": "Could Women Be The Secret To Detroit’s Urban Renaissance?"
+        },
+        "label": "1"
+      },
+      {
+        "features": {
+          "headline_A": "30 Seconds Of Talking Cats That'll Make You Smile",
+          "headline_B": "In 30 Seconds These Talking Cats Will Make You Smile Than The 'Air Bud' Franchise Ever Did"
+        },
+        "label": "1"
+      }
+    ]
+  }
+}

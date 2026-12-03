@@ -1,0 +1,714 @@
+{
+  "status": "success",
+  "task_id": "headlines",
+  "run_id": "integration_dec1_gpu_full",
+  "offline": false,
+  "official_result": false,
+  "source_sha256": "c3bbeb38aaef8adf5925ad7d548ca99eaf7a89567764bc50cc40b407b19e801a",
+  "run_directory": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full",
+  "stop_reason": "max_steps",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Start with a fast linear baseline for paired headlines, using difference of the two ordered text columns to capture which headline wins.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.07466235399988363,
+          "validation_seconds": 0.00833236099970236,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.9456444930001453,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "metrics": {
+          "accuracy": 0.676595744680851,
+          "balanced_accuracy": 0.6760697348932643,
+          "f1_macro": 0.6761207021616132,
+          "precision_macro": 0.6764725910793327,
+          "recall_macro": 0.6760697348932643
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Difference word TF-IDF logistic regression generalized at 0.6766; linear SVM is a priority model that often performs better on sparse text-difference features. Try calibrated linear SVM with similar preprocessing to compare cleanly.",
+        "model": {
+          "name": "linear_svm",
+          "params": {
+            "C": 1.0,
+            "max_iter": 5000,
+            "tol": 0.0001,
+            "class_weight": null,
+            "calibrate": true
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6648936170212766
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.19316922799953318,
+          "validation_seconds": 0.01081867599987163,
+          "classifier": "CalibratedClassifierCV",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 3.0416408229993976,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6648936170212766
+        },
+        "metrics": {
+          "accuracy": 0.6648936170212766,
+          "balanced_accuracy": 0.6644857527210468,
+          "f1_macro": 0.6645287597760806,
+          "precision_macro": 0.6646938775510205,
+          "recall_macro": 0.6644857527210468
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Difference word TF-IDF logistic regression (0.6766) beats calibrated linear SVM (0.6649). A symmetric concat of both ordered columns lets the model see lexical cues of each headline rather than only the signed difference, often improving paired-headline classification. Try logistic regression on concat word n-grams for a clean comparison.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "concat"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6585106382978724
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.09955094499946426,
+          "validation_seconds": 0.008245720000559231,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.9106586349998906,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6585106382978724
+        },
+        "metrics": {
+          "accuracy": 0.6585106382978724,
+          "balanced_accuracy": 0.6581989229048053,
+          "f1_macro": 0.658228665342955,
+          "precision_macro": 0.6582957161762839,
+          "recall_macro": 0.6581989229048053
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_004",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Difference word TF-IDF logistic regression is the best baseline (0.6766); concat and linear SVM underperformed. Repair the winning baseline by tuning regularization strength C downward, which often helps small sparse pairwise text-difference models generalize.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6829787234042554
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.03687801099931676,
+          "validation_seconds": 0.006001892999847769,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 1.8446048229998269,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6829787234042554
+        },
+        "metrics": {
+          "accuracy": 0.6829787234042554,
+          "balanced_accuracy": 0.6823067411302706,
+          "f1_macro": 0.6823445629346045,
+          "precision_macro": 0.6830030144721946,
+          "recall_macro": 0.6823067411302706
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_005",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "C=0.3 difference word TF-IDF is best (0.6830) and lowered C helped; push regularization further down to C=0.1 to test if the trend continues before trying alternate feature spaces.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.1,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6648936170212766
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.036763406000318355,
+          "validation_seconds": 0.008067394999670796,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            3
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.836755178000203,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6648936170212766
+        },
+        "metrics": {
+          "accuracy": 0.6648936170212766,
+          "balanced_accuracy": 0.6639376933494581,
+          "f1_macro": 0.6638249028430128,
+          "precision_macro": 0.6651668370327103,
+          "recall_macro": 0.6639376933494581
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_006",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "C=0.3 is best (0.6830); C=0.1 hurt. Probe between them at C=0.5 and also test adding char n-grams to capture stylistic cues in the signed difference representation, which is not an identical config to prior runs.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "char_weight": 0.5,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6936170212765957
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.4047333470007288,
+          "validation_seconds": 0.011594460999731382,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 12.066142747000413,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6936170212765957
+        },
+        "metrics": {
+          "accuracy": 0.6936170212765957,
+          "balanced_accuracy": 0.6929010458422223,
+          "f1_macro": 0.6929442508710801,
+          "precision_macro": 0.6937505402368398,
+          "recall_macro": 0.6929010458422223
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_007",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "word_char difference TF-IDF with C=0.3 is best (0.6936). Explore character weighting within word_char, since char n-grams drove the gain; a higher char_weight may capture more stylistic cues while keeping the winning regularization.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "char_weight": 0.8,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6851063829787234
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.4501450389998354,
+          "validation_seconds": 0.011033075000341341,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 9.91216743699988,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6851063829787234
+        },
+        "metrics": {
+          "accuracy": 0.6851063829787234,
+          "balanced_accuracy": 0.684585037526214,
+          "f1_macro": 0.6846438415784128,
+          "precision_macro": 0.6850073771422086,
+          "recall_macro": 0.684585037526214
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_008",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "word_char difference TF-IDF with C=0.3 and char_weight 0.5 remains best (0.6936); char_weight 0.8 hurt. Testing an even lower char_weight (0.3) probes the optimum direction, and strong pairwise text models (gradient_boosting) can capture nonlinear interactions in the signed difference features. Among remaining candidates, gradient_boosting on the winning word_char difference features offers the most distinct signal, but with only 3 steps left it is safer to refine the strongest proven configuration first: a moderate char_weight between 0.3-0.5 and a slightly larger feature budget with min_df=1 to capture more distinctive headline n-grams.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 0.3,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 80000,
+          "min_df": 1,
+          "lowercase": true,
+          "char_weight": 0.35,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.5378668299999845,
+          "validation_seconds": 0.011500964999868302,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 14.018314189999728,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "metrics": {
+          "accuracy": 0.676595744680851,
+          "balanced_accuracy": 0.6756711462593816,
+          "f1_macro": 0.675603022377216,
+          "precision_macro": 0.676921252263718,
+          "recall_macro": 0.6756711462593816
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_009",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Best remains word_char difference TF-IDF C=0.3 char_weight=0.5 (0.6936); char_weight 0.8, 0.35, and min_df=1 hurt. With 2 steps left, the most valuable move is a priority model (gradient_boosting) on the proven winning feature space to test nonlinear interactions; but tree ensembles on 50k sparse features can be costly. Instead, a compact linear_svm at the winning regularization (calibrated, C near 0.3) on the exact winning features is a cheap, untried, distinct configuration that directly compares the priority SVM against the LR winner under the same representation.",
+        "model": {
+          "name": "linear_svm",
+          "params": {
+            "C": 0.3,
+            "max_iter": 5000,
+            "tol": 0.0001,
+            "class_weight": null,
+            "calibrate": true
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "char_weight": 0.5,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6968085106382979
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.8752692919997571,
+          "validation_seconds": 0.01867695199962327,
+          "classifier": "CalibratedClassifierCV",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 12.8004379540007,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6968085106382979
+        },
+        "metrics": {
+          "accuracy": 0.6968085106382979,
+          "balanced_accuracy": 0.6965177847530788,
+          "f1_macro": 0.6965581608185114,
+          "precision_macro": 0.6966380232410581,
+          "recall_macro": 0.6965177847530788
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_010",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Best is calibrated linear SVM on word_char difference TF-IDF (C=0.3, char_weight=0.5) at 0.6968, edging the LR winner at 0.6936. With one step left, the highest-value distinct probe is a finer C search for that SVM since its optimum was never tuned; try C=0.15, a small step in the direction that helped LR (weaker regularization earlier was too strong at 1.0), on the exact winning feature space.",
+        "model": {
+          "name": "linear_svm",
+          "params": {
+            "C": 0.15,
+            "max_iter": 5000,
+            "tol": 0.0001,
+            "class_weight": null,
+            "calibrate": true
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "char_weight": 0.5,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6957446808510638
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.7362315489999673,
+          "validation_seconds": 0.01898717400035821,
+          "classifier": "CalibratedClassifierCV",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 12.640966924999702,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6957446808510638
+        },
+        "metrics": {
+          "accuracy": 0.6957446808510638,
+          "balanced_accuracy": 0.6953288129758718,
+          "f1_macro": 0.6953916716520729,
+          "precision_macro": 0.6956123360806318,
+          "recall_macro": 0.6953288129758718
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    }
+  ],
+  "budget": {
+    "task_id": "headlines",
+    "budget_rmb": "20",
+    "spent_rmb": "0.477108",
+    "held_reserved_rmb": "0.010817",
+    "available_rmb": "19.512075",
+    "calls": 63,
+    "settled": 62,
+    "uncertain": 1,
+    "errors": 1,
+    "over_budget": false
+  },
+  "selected": {
+    "experiment_id": "experiment_009",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Best remains word_char difference TF-IDF C=0.3 char_weight=0.5 (0.6936); char_weight 0.8, 0.35, and min_df=1 hurt. With 2 steps left, the most valuable move is a priority model (gradient_boosting) on the proven winning feature space to test nonlinear interactions; but tree ensembles on 50k sparse features can be costly. Instead, a compact linear_svm at the winning regularization (calibrated, C near 0.3) on the exact winning features is a cheap, untried, distinct configuration that directly compares the priority SVM against the LR winner under the same representation.",
+      "model": {
+        "name": "linear_svm",
+        "params": {
+          "C": 0.3,
+          "max_iter": 5000,
+          "tol": 0.0001,
+          "class_weight": null,
+          "calibrate": true
+        }
+      },
+      "preprocess_options": {
+        "analyzer": "word_char",
+        "max_features": 50000,
+        "min_df": 2,
+        "lowercase": true,
+        "char_weight": 0.5,
+        "combine": "difference"
+      }
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6968085106382979
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 0.8752692919997571,
+        "validation_seconds": 0.01867695199962327,
+        "classifier": "CalibratedClassifierCV",
+        "has_probabilities": true,
+        "iterations": null,
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 12.8004379540007,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6968085106382979
+      },
+      "metrics": {
+        "accuracy": 0.6968085106382979,
+        "balanced_accuracy": 0.6965177847530788,
+        "f1_macro": 0.6965581608185114,
+        "precision_macro": 0.6966380232410581,
+        "recall_macro": 0.6965177847530788
+      },
+      "warnings": [],
+      "data_warnings": [],
+      "execution_status": "success"
+    },
+    "artifact": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu_full/experiment_009"
+  },
+  "final_model": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/final_model",
+  "prediction": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "n_predictions": 3232,
+    "output_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/predictions.csv",
+    "metadata_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu_full/predictions.csv.metadata.json",
+    "source_experiment_id": "experiment_009",
+    "classes": [
+      0,
+      1
+    ],
+    "probability_columns": {},
+    "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+    "input_source": "partb",
+    "input_hash_kind": "features_and_ids",
+    "split": "test",
+    "preprocessor_sha256": "7d50b4034c51367175ec39e80759fa4cb8a3e5aa443a12450e584f3a679bf918",
+    "partb_source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8",
+    "model_sha256": "9861994a02dbff886435f8de9ee4f6072e5bab3240d9a111144f0c02ea6a611b",
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "final_evaluation": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.6763613861386139,
+    "n_samples": 3232,
+    "selected_experiment_id": "experiment_009",
+    "used_for_selection": false
+  }
+}

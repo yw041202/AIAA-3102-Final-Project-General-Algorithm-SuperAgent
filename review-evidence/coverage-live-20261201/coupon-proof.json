@@ -1,0 +1,171 @@
+{
+  "task": "coupon",
+  "status": "success",
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "validation": {
+    "name": "accuracy",
+    "direction": "maximize",
+    "value": 0.7546798029556651
+  },
+  "validation_metrics": {
+    "accuracy": 0.7546798029556651,
+    "balanced_accuracy": 0.7442160679945871,
+    "f1_macro": 0.7466224344938764,
+    "precision_macro": 0.751789910412689,
+    "recall_macro": 0.7442160679945871
+  },
+  "model": {
+    "name": "tabular_ensemble",
+    "params": {
+      "threshold": 0.5,
+      "members": [
+        {
+          "candidate": {
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_estimators": 700,
+              "learning_rate": 0.03,
+              "num_leaves": 127,
+              "min_child_samples": 10,
+              "subsample": 0.9,
+              "colsample_bytree": 0.9,
+              "reg_lambda": 1.0,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ5min",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ]
+            }
+          },
+          "seed": 42,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "test": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.7757193535672053,
+    "n_samples": 2537,
+    "selected_experiment_id": "experiment_008",
+    "used_for_selection": false
+  },
+  "coverage": {
+    "mode": "family_coverage",
+    "phase": "refinement",
+    "coverage_round_limit": 6,
+    "coverage_rounds_remaining": 0,
+    "required_next_families": [],
+    "successful_families": [
+      "bagged_trees",
+      "encoded_non_tree",
+      "lightgbm",
+      "native_or_classic_boosting"
+    ],
+    "pending_families": [],
+    "failure_limited_families": [
+      "xgboost"
+    ],
+    "coverage_complete": false,
+    "families": {
+      "encoded_non_tree": {
+        "candidates": [
+          {
+            "model": "logistic_regression",
+            "variant": null
+          },
+          {
+            "model": "linear_svm",
+            "variant": null
+          },
+          {
+            "model": "rbf_svm",
+            "variant": null
+          },
+          {
+            "model": "complement_nb",
+            "variant": null
+          },
+          {
+            "model": "mlp",
+            "variant": null
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "bagged_trees": {
+        "candidates": [
+          {
+            "model": "random_forest",
+            "variant": null
+          },
+          {
+            "model": "tabular_ensemble",
+            "variant": "extra_trees"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "native_or_classic_boosting": {
+        "candidates": [
+          {
+            "model": "gradient_boosting",
+            "variant": null
+          },
+          {
+            "model": "catboost",
+            "variant": null
+          },
+          {
+            "model": "hist_gradient_boosting",
+            "variant": null
+          },
+          {
+            "model": "tabular_ensemble",
+            "variant": "catboost"
+          }
+        ],
+        "attempts": 1,
+        "failures": 0
+      },
+      "lightgbm": {
+        "candidates": [
+          {
+            "model": "tabular_ensemble",
+            "variant": "lightgbm"
+          }
+        ],
+        "attempts": 5,
+        "failures": 0
+      },
+      "xgboost": {
+        "candidates": [
+          {
+            "model": "tabular_ensemble",
+            "variant": "xgboost"
+          }
+        ],
+        "attempts": 2,
+        "failures": 2
+      }
+    },
+    "rule": "During coverage choose at least one required_next_family; do not stop or refine a covered family alone. Choose model parameters yourself. After coverage refine using validation feedback; no fixed winner."
+  },
+  "calls": 10,
+  "cost_rmb": "0.110491",
+  "predictions_identical": true,
+  "predictions_sha256": "74d31241cf6a2368df2fd0b75a7cb2bb21ed0555c82794c8da91fdf0ac1ceb22",
+  "successful_experiments": 8,
+  "failed_experiments": 2
+}

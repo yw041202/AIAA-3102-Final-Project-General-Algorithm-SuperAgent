@@ -1,0 +1,20 @@
+{
+  "checked_prs": [
+    {
+      "number": 4,
+      "url": "https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/pull/4",
+      "title": "feat(partd): integrate optional DeBERTa text-pair pipeline",
+      "body": "## Change\n\nAdd the optional `deberta_pair` candidate for ordered binary text preference classification. It uses D's existing train/predict/result contracts, B's raw development/prediction APIs and C's executor. Small/base, swap augmentation, symmetric inference, validation checkpoint selection, portable tokenizer/checkpoints, offline provisioning and official weight checksums are included.\n\nMinimal A wiring exposes the candidate only with explicit deployment configuration, the two-column/accuracy contract, installed dependencies and provisioned weights. Paths come from deployment configuration. Existing task configurations retain their candidate flow. Reloaded GPU prediction now preserves validation precision and batch size; CPU prediction remains supported.\n\n## Validation\n\n- Windows CPU: 242 A/B/C/D regression tests passed, including existing classification and frozen vision integration. One pre-existing C Windows descendant-cleanup test was explicitly deselected and documented; C source is unchanged.\n- Linux RTX 4090: all 6 selected integration tests passed, including that C process-group cleanup test and the new candidate's real C subprocess / offline A selection-export-prediction flow.\n- Standalone demos passed on Windows and Linux after moving initial weights and train/validation files away. Wheel installation includes the official checksum catalog, and its engine fingerprint matches the tested source and Linux artifact.\n\nSee `partd/ACCEPTANCE_TEXT_PAIR.md`, `partd/TEXT_PAIR.md` and the unified `partd/ABC_HANDOFF.md` for evidence, deployment and role-specific handoff.\n\nThe prior 71.60% / 72.34% / 78.19% results are validation-only development evidence from the previous matching source snapshot, not scores from this integrated Agent. No teacher data, pretrained/fitted weights, credentials or virtual environments are included. No paid LLM calls were made for this acceptance. Formal results still require a complete autonomous run of the final integrated version.\n",
+      "head_sha": "976e66d747902757e71b34491fa20f016cd665af",
+      "comments": []
+    },
+    {
+      "number": 5,
+      "url": "https://github.com/yw041202/AIAA-3102-Final-Project-General-Algorithm-SuperAgent/pull/5",
+      "title": "feat(partd): add CPU tabular candidates and OOF ensemble tools",
+      "body": "现有表格工具缺少可组合的原始字段特征处理和 LightGBM/XGBoost/ExtraTrees 候选。本 PR 为 D 增加可选的 `python -m partd.tabular` 入口，支持四类 CPU 候选、训练内特征与交叉拟合统计、分组模型、多种子平均、OOF 概率融合/Stacking，以及包含预处理的保存和独立预测。A/B/C 和原 `partd train/predict` 默认流程保持原样。\n\n开发结果与选择：20 个配置经训练三折筛选、领先配置共同五折 OOF 与五种子完整训练。CatBoost、XGBoost、ExtraTrees、LightGBM 五种子融合验证分别为 76.55%、75.62%、74.93%、76.55%；新 Stacking 最好为 77.09%，与原强方案的小范围融合也未超过 77.19%。保留原参考方案，新模型作为可选探索，不自动替换默认方案。此前 78.64% 测试分数属于原固定产物，本轮未重新读取测试集，也不是正式自主 Agent 成绩。\n\n验证：13 项新工具检查及 54 项既有接口回归检查通过；真实 B/C 重新训练参考方案后，2030 条验证预测与原方案一致；新 Stacking 通过 C 新进程独立预测验收，2030 条 ID/标签一致。另覆盖训练不读 test、无训练文件预测、未知类别/缺失值、完整实验驱动复现和文件损坏拒绝。\n\n交付包括通用工具、依赖、可复现候选/参考方案配置、比较及稳定性记录、合成数据 B/C 示例。A/B/C 具体对接见 `partd/TABULAR.md`，实验结果见 `partd/evidence/tabular-20261201/README.md`。不包含原始数据、逐行标签/预测、模型二进制或凭证。队长仍需接入新入口、冻结环境后重新完成正式自主运行。\n",
+      "head_sha": "f7afbb62148850537b667c427d0a88c89f35ce2e",
+      "comments": []
+    }
+  ]
+}

@@ -1,8 +1,21 @@
 # D 模块统一对接说明
 
-本文件合并表格、文本和冻结图像的对接事项，按 A、B、C 分工。D 提供单候选训练、验证、完整保存加载、独立预测及能力发现；最终规划、停止和选型由 A 完成。本 PR 的源码改动限定在 D。
+本文件合并表格、文本、冻结图像及 DeBERTa 文本对的对接事项，按 A、B、C 分工。D 提供单候选训练、验证、完整保存加载、独立预测及能力发现；最终规划、停止和选型由 A 完成。普通分类和图像的 A 接入已在 main；本次另提供 DeBERTa 的可选配置与请求传递适配。
 
-接口详见 [分类候选](CANDIDATES.md)、[图像流水线](VISION.md)、[通用请求返回](HANDOFF.md)。开发成绩不等于正式完整自主 Agent 成绩，最终报告须由同一冻结版本自主运行产生。
+新增原始表格工具的独立接口、依赖、OOF 融合规则及 A/B/C 分工见 [TABULAR.md](TABULAR.md)。独立 `python -m partd.tabular` 入口保留；12月1日本地整合已添加统一 tabular_ensemble 适配器，A/C 可训练、选型、导出和预测。纯独立入口旧包仍使用原独立预测入口，不能混用。
+
+
+接口详见 [分类候选](CANDIDATES.md)、[图像流水线](VISION.md)、[DeBERTa 文本对](TEXT_PAIR.md)、[通用请求返回](HANDOFF.md)。开发成绩不等于正式完整自主 Agent 成绩，最终报告须由同一冻结版本自主运行产生。
+
+## 本次 DeBERTa 增量（2026-12-01）
+
+| 角色 | 已提供的适配与部署时需要确认的事项 |
+| --- | --- |
+| A | 增加可选启动配置 deberta，明确 pairwise_preference=true，路径由配置提供；能力发现仅在两列文本、accuracy、依赖/GPU/权重可用时开放，LLM 只选 small/base 和训练参数。preprocess_options 留空。统一 train 返回 primary_metric/artifact.directory，原有选择→导出→predict 流程继续使用。尚未执行付费 LLM 的正式自主运行。 |
+| B | 无需改 API；D 直接使用 load_development/load_prediction 的原文、ID、顺序与标签，不用 TF-IDF。标签 1 必须表示第一条胜出。完整 tokenizer 由 D 保存，预测不需标签。单文本/多分类不适用此候选。 |
+| C | 公共执行接口不变；增加隔离的 requirements-deberta.txt 和对应 PyTorch CPU/CUDA 构建，预先校验离线权重。训练优先 GPU，预测可 CPU。外层 timeout 至少比 max_wall_minutes 多 120 秒；保留原有累计 API 账本和执行日志。GPU 服务器由 A/C 部署，不会因 D 配置自动跨机 SSH。 |
+
+保存后的模型按源码版本校验；接入本次代码后重新训练生成正式产物，不改旧模型指纹。完整说明、来源、默认策略及生成数据验收命令见 TEXT_PAIR.md；本次不上传教师数据、模型权重或凭据。
 
 ## A 规划调度与最终交付
 

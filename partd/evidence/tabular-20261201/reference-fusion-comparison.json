@@ -1,0 +1,97 @@
+[
+  {
+    "name": "previous_fixed_reference",
+    "algorithms": [
+      "lightgbm"
+    ],
+    "kind": "reference",
+    "new_weight": 0.0,
+    "threshold": 0.5,
+    "validation": {
+      "accuracy": 0.7719211822660098,
+      "correct": 1567,
+      "total": 2030,
+      "log_loss": 0.48067891860659157
+    }
+  },
+  {
+    "name": "reference_0.75_catboost_0.25",
+    "algorithms": [
+      "lightgbm",
+      "catboost"
+    ],
+    "kind": "catboost",
+    "new_weight": 0.25,
+    "threshold": 0.5,
+    "validation": {
+      "accuracy": 0.7684729064039408,
+      "correct": 1560,
+      "total": 2030,
+      "log_loss": 0.4791654811132982
+    }
+  },
+  {
+    "name": "reference_0.5_catboost_0.5",
+    "algorithms": [
+      "lightgbm",
+      "catboost"
+    ],
+    "kind": "catboost",
+    "new_weight": 0.5,
+    "threshold": 0.5,
+    "validation": {
+      "accuracy": 0.7660098522167488,
+      "correct": 1555,
+      "total": 2030,
+      "log_loss": 0.4799592189723557
+    }
+  },
+  {
+    "name": "reference_0.75_new_campaign_0.25",
+    "algorithms": [
+      "lightgbm",
+      "xgboost"
+    ],
+    "kind": "new_campaign",
+    "new_weight": 0.25,
+    "threshold": 0.5,
+    "validation": {
+      "accuracy": 0.7699507389162562,
+      "correct": 1563,
+      "total": 2030,
+      "log_loss": 0.48109863565571276
+    }
+  },
+  {
+    "name": "reference_0.5_new_campaign_0.5",
+    "algorithms": [
+      "lightgbm",
+      "xgboost"
+    ],
+    "kind": "new_campaign",
+    "new_weight": 0.5,
+    "threshold": 0.5,
+    "validation": {
+      "accuracy": 0.7669950738916256,
+      "correct": 1557,
+      "total": 2030,
+      "log_loss": 0.4822489227715276
+    }
+  },
+  {
+    "name": "new_campaign_only",
+    "algorithms": [
+      "xgboost",
+      "lightgbm"
+    ],
+    "kind": "new_campaign",
+    "new_weight": 1.0,
+    "threshold": 0.48,
+    "validation": {
+      "accuracy": 0.770935960591133,
+      "correct": 1565,
+      "total": 2030,
+      "log_loss": 0.4864362564367767
+    }
+  }
+]

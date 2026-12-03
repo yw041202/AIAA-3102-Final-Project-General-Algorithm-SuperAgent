@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "headlines",
+  "run_id": "coverage_dec1_headlines",
+  "experiment_id": "experiment_007",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "/home/user/aiaa3102-dec1/repo/partb/configs/headlines.json",
+    "data_root": "/home/user/aiaa3102-dec1/data/headlines",
+    "partb_root": "/home/user/aiaa3102-dec1/repo/partb",
+    "preprocess_options": {}
+  },
+  "model": {
+    "name": "deberta_pair",
+    "params": {
+      "size": "base",
+      "epochs": 5,
+      "batch_size": 8,
+      "eval_batch_size": 16,
+      "gradient_accumulation": 2,
+      "learning_rate": 1e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_length": 128,
+      "patience": 2,
+      "swap_augmentation": true,
+      "symmetric_prediction": true,
+      "precision": "fp16",
+      "gradient_checkpointing": false
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": [
+      "balanced_accuracy",
+      "f1_macro",
+      "precision_macro",
+      "recall_macro"
+    ]
+  },
+  "preprocessing": "partb",
+  "output_dir": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts",
+  "deberta": {
+    "require_cuda": true,
+    "threads": 4,
+    "max_wall_minutes": 30,
+    "fixture_only": false,
+    "weights_root": "/home/user/aiaa3102-dec1/weights",
+    "pairwise_preference": true
+  }
+}

@@ -6,10 +6,46 @@
   "output_root": "../../runs/released",
   "budget_rmb": "20",
   "llm_model": "DeepSeek-V4.1-Flash",
-  "max_steps": 6,
-  "patience": 3,
+  "max_steps": 14,
+  "patience": 5,
   "seed": 42,
-  "execution_timeout": 600,
-  "max_tokens": 2048,
-  "final_evaluation": true
+  "execution_timeout": 1800,
+  "max_tokens": 6144,
+  "final_evaluation": true,
+  "summary_mode": "enhanced",
+  "additional_metrics": [
+    "balanced_accuracy",
+    "f1_macro",
+    "precision_macro",
+    "recall_macro"
+  ],
+  "task_description": "Predict whether the driver will accept the offered coupon given the driver, journey and offer context.",
+  "label_semantics": {
+    "0": "Coupon declined",
+    "1": "Coupon accepted"
+  },
+  "exploration": {
+    "mode": "family_coverage",
+    "max_rounds": 6,
+    "max_failures_per_family": 2
+  },
+  "tabular_search": {
+    "limits": {
+      "max_members": 16,
+      "allowed_seeds": [
+        42,
+        17,
+        123,
+        2026,
+        61201
+      ],
+      "max_fit_calls": 800,
+      "max_experiment_fit_calls": 400,
+      "threads": 4,
+      "max_candidates": 8
+    },
+    "split_seed": 42,
+    "health_check": true,
+    "max_stage_attempts": 2
+  }
 }

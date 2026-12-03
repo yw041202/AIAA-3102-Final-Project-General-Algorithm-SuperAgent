@@ -1,0 +1,16 @@
+{
+  "tabular-tests.xml": {
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tabular-new-tests-final.xml": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "deduplicated_checks": 67,
+  "note": "54 unchanged existing checks plus final new-tool checks; earlier 64-check suite overlaps the new checks."
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task_id": "text_preference",
+  "run_id": "development",
+  "experiment_id": "deberta_small",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "/deployment/task.json",
+    "data_root": "/deployment/data",
+    "partb_root": "/deployment/repository/partb",
+    "preprocess_options": {}
+  },
+  "model": {
+    "name": "deberta_pair",
+    "params": {
+      "size": "small",
+      "swap_augmentation": true,
+      "symmetric_prediction": true,
+      "epochs": 4,
+      "learning_rate": 2e-05,
+      "max_length": 128
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": [
+      "log_loss",
+      "f1_macro"
+    ]
+  },
+  "preprocessing": "partb",
+  "output_dir": "/deployment/runs/artifacts",
+  "deberta": {
+    "weights_root": "/deployment/weights",
+    "pairwise_preference": true,
+    "require_cuda": true,
+    "max_wall_minutes": 180,
+    "threads": 4
+  }
+}

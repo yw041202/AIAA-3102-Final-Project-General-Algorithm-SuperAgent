@@ -1,0 +1,104 @@
+{
+  "execution": {
+    "execution_id": "exec_a88340994cda48b9",
+    "task_id": "headlines",
+    "run_id": "coverage_dec1_headlines",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"train\", \"status\": \"success\", \"task_id\": \"headlines\", \"run_id\": \"coverage_dec1_headlines\", \"experiment_id\": \"experiment_005\", \"metrics\": {\"accuracy\": 0.676595744680851, \"balanced_accuracy\": 0.6760697348932643, \"f1_macro\": 0.6761207021616132, \"precision_macro\": 0.6764725910793327, \"recall_macro\": 0.6760697348932643}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.676595744680851}, \"artifact\": {\"directory\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005\", \"model_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/model.joblib\", \"manifest_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/artifact.json\", \"model_sha256\": \"77f50924a685edb7b5c15bb7a6ecb7ae910d6703cc975ba7ad50e3ca9f11853f\", \"preprocessor_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/preprocessor.joblib\", \"task_config_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/task_config.json\"}, \"data\": {\"source\": \"partb\", \"config_sha256\": \"792ff19a9e0de736b4c97f687611fae6bed49c85de0837b35f851ff21cd611b1\", \"n_train\": 8301, \"n_validation\": 940, \"train_sha256\": \"1bf78d5b74ab3a8d5fdd928329099cdca4d73a4e5e8111675aee416f8c30e7dc\", \"validation_sha256\": \"224560ae69e1de79ff7d0ebf55bc228faad3fa4a302ad40826c0b4fc13fa780f\", \"train_labels_sha256\": \"4783e5b7bbf0de7b0e51c1e51d4b497f96fbe5abb85a862fa985b608645a72eb\", \"validation_labels_sha256\": \"1e4f6cae456debf5f3828b95d32eee3c17c0feb00a5f2c54fa0d3cf8f5a26737\", \"feature_shape\": [8301, 37095], \"sparse\": true, \"split_policy\": \"official\"}, \"versions\": {\"python\": \"3.11.5\", \"numpy\": \"1.26.4\", \"scikit-learn\": \"1.4.2\", \"joblib\": \"1.4.2\", \"pandas\": \"3.0.6\", \"scipy\": \"1.17.1\", \"Pillow\": \"12.3.0\"}, \"input_source\": \"partb\", \"training\": {\"fit_seconds\": 0.06971644300028856, \"validation_seconds\": 0.00806699600070715, \"classifier\": \"LogisticRegression\", \"has_probabilities\": true, \"iterations\": [4], \"convergence_warning\": false}, \"partd_source_sha256\": \"dc542b99c0541a33416884cee22f2e9889fc62e3dc7a5d9b2ff2bc2ed29501cc\", \"warnings\": [], \"data_warnings\": [], \"validation_predictions_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/validation_predictions.csv\", \"elapsed_seconds\": 2.701676201999362, \"result_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/result.json\"}\n",
+    "stderr": "",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/execution/experiment_005/stdout_stderr/partc_out_n54nh37k.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/execution/experiment_005/stdout_stderr/partc_err_dqu7aio_.txt",
+    "elapsed_seconds": 3.872286105000967,
+    "timeout_seconds": 1920,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T11:57:19.118892+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "train",
+    "status": "success",
+    "task_id": "headlines",
+    "run_id": "coverage_dec1_headlines",
+    "experiment_id": "experiment_005",
+    "metrics": {
+      "accuracy": 0.676595744680851,
+      "balanced_accuracy": 0.6760697348932643,
+      "f1_macro": 0.6761207021616132,
+      "precision_macro": 0.6764725910793327,
+      "recall_macro": 0.6760697348932643
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.676595744680851
+    },
+    "artifact": {
+      "directory": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005",
+      "model_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/model.joblib",
+      "manifest_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/artifact.json",
+      "model_sha256": "77f50924a685edb7b5c15bb7a6ecb7ae910d6703cc975ba7ad50e3ca9f11853f",
+      "preprocessor_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/preprocessor.joblib",
+      "task_config_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/task_config.json"
+    },
+    "data": {
+      "source": "partb",
+      "config_sha256": "792ff19a9e0de736b4c97f687611fae6bed49c85de0837b35f851ff21cd611b1",
+      "n_train": 8301,
+      "n_validation": 940,
+      "train_sha256": "1bf78d5b74ab3a8d5fdd928329099cdca4d73a4e5e8111675aee416f8c30e7dc",
+      "validation_sha256": "224560ae69e1de79ff7d0ebf55bc228faad3fa4a302ad40826c0b4fc13fa780f",
+      "train_labels_sha256": "4783e5b7bbf0de7b0e51c1e51d4b497f96fbe5abb85a862fa985b608645a72eb",
+      "validation_labels_sha256": "1e4f6cae456debf5f3828b95d32eee3c17c0feb00a5f2c54fa0d3cf8f5a26737",
+      "feature_shape": [
+        8301,
+        37095
+      ],
+      "sparse": true,
+      "split_policy": "official"
+    },
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    },
+    "input_source": "partb",
+    "training": {
+      "fit_seconds": 0.06971644300028856,
+      "validation_seconds": 0.00806699600070715,
+      "classifier": "LogisticRegression",
+      "has_probabilities": true,
+      "iterations": [
+        4
+      ],
+      "convergence_warning": false
+    },
+    "partd_source_sha256": "dc542b99c0541a33416884cee22f2e9889fc62e3dc7a5d9b2ff2bc2ed29501cc",
+    "warnings": [],
+    "data_warnings": [],
+    "validation_predictions_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/validation_predictions.csv",
+    "elapsed_seconds": 2.701676201999362,
+    "result_path": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/coverage_dec1_headlines/experiment_005/result.json"
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/execution/experiment_005/logs/execution.jsonl"
+}

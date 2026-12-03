@@ -1,0 +1,302 @@
+{
+  "status": "success",
+  "task_id": "headlines",
+  "run_id": "integration_dec1_gpu",
+  "offline": false,
+  "official_result": false,
+  "source_sha256": "c3bbeb38aaef8adf5925ad7d548ca99eaf7a89567764bc50cc40b407b19e801a",
+  "run_directory": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu",
+  "stop_reason": "max_steps",
+  "history": [
+    {
+      "experiment_id": "experiment_001",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Initial baseline for pairwise headline comparison: TF-IDF word n-grams with signed difference encoding (A minus B) preserves the pairwise structure and is a strong cheap baseline with logistic regression on 8301 rows.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.676595744680851
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.04579741699990336,
+          "validation_seconds": 0.00579211099989152,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 2.0141312079999807,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.676595744680851
+        },
+        "metrics": {
+          "accuracy": 0.676595744680851,
+          "balanced_accuracy": 0.6760697348932643,
+          "f1_macro": 0.6761207021616132,
+          "precision_macro": 0.6764725910793327,
+          "recall_macro": 0.6760697348932643
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_002",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Baseline logistic regression with difference word TF-IDF hit 0.6766 accuracy. A linear SVM with calibrated probabilities is a priority alternative that often improves on logistic regression for pairwise text-difference features; keep the same difference word n-gram representation but tighten min_df and tune C moderately.",
+        "model": {
+          "name": "linear_svm",
+          "params": {
+            "C": 1.0,
+            "max_iter": 5000,
+            "tol": 0.0001,
+            "class_weight": null,
+            "calibrate": true
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word",
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6648936170212766
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.1406408850000389,
+          "validation_seconds": 0.007918795999785289,
+          "classifier": "CalibratedClassifierCV",
+          "has_probabilities": true,
+          "iterations": null,
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 1.962291807000156,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6648936170212766
+        },
+        "metrics": {
+          "accuracy": 0.6648936170212766,
+          "balanced_accuracy": 0.6644857527210468,
+          "f1_macro": 0.6645287597760806,
+          "precision_macro": 0.6646938775510205,
+          "recall_macro": 0.6644857527210468
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    },
+    {
+      "experiment_id": "experiment_003",
+      "status": "success",
+      "decision": {
+        "action": "experiment",
+        "reason": "Logistic regression with word-difference TF-IDF (0.6766) beat linear SVM (0.6649). With one remaining step, try a richer word_char difference representation with logistic regression, which can capture stylistic/subword cues beyond word unigram+bigrams while keeping the strongest baseline model and pairwise signed encoding.",
+        "model": {
+          "name": "logistic_regression",
+          "params": {
+            "C": 1.0,
+            "max_iter": 1000,
+            "solver": "liblinear",
+            "class_weight": null
+          }
+        },
+        "preprocess_options": {
+          "analyzer": "word_char",
+          "char_weight": 1.0,
+          "max_features": 50000,
+          "min_df": 2,
+          "lowercase": true,
+          "combine": "difference"
+        }
+      },
+      "metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6978723404255319
+      },
+      "training_feedback": {
+        "training": {
+          "fit_seconds": 0.3721239730000434,
+          "validation_seconds": 0.008557871999983035,
+          "classifier": "LogisticRegression",
+          "has_probabilities": true,
+          "iterations": [
+            4
+          ],
+          "convergence_warning": false
+        },
+        "elapsed_seconds": 9.175772590000179,
+        "primary_metric": {
+          "name": "accuracy",
+          "direction": "maximize",
+          "value": 0.6978723404255319
+        },
+        "metrics": {
+          "accuracy": 0.6978723404255319,
+          "balanced_accuracy": 0.6975074622133446,
+          "f1_macro": 0.6975642913787243,
+          "precision_macro": 0.6977223983059686,
+          "recall_macro": 0.6975074622133446
+        },
+        "warnings": [],
+        "data_warnings": [],
+        "execution_status": "success"
+      }
+    }
+  ],
+  "budget": {
+    "task_id": "headlines",
+    "budget_rmb": "20",
+    "spent_rmb": "0.40802",
+    "held_reserved_rmb": "0.010817",
+    "available_rmb": "19.581163",
+    "calls": 53,
+    "settled": 52,
+    "uncertain": 1,
+    "errors": 1,
+    "over_budget": false
+  },
+  "selected": {
+    "experiment_id": "experiment_003",
+    "status": "success",
+    "decision": {
+      "action": "experiment",
+      "reason": "Logistic regression with word-difference TF-IDF (0.6766) beat linear SVM (0.6649). With one remaining step, try a richer word_char difference representation with logistic regression, which can capture stylistic/subword cues beyond word unigram+bigrams while keeping the strongest baseline model and pairwise signed encoding.",
+      "model": {
+        "name": "logistic_regression",
+        "params": {
+          "C": 1.0,
+          "max_iter": 1000,
+          "solver": "liblinear",
+          "class_weight": null
+        }
+      },
+      "preprocess_options": {
+        "analyzer": "word_char",
+        "char_weight": 1.0,
+        "max_features": 50000,
+        "min_df": 2,
+        "lowercase": true,
+        "combine": "difference"
+      }
+    },
+    "metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.6978723404255319
+    },
+    "training_feedback": {
+      "training": {
+        "fit_seconds": 0.3721239730000434,
+        "validation_seconds": 0.008557871999983035,
+        "classifier": "LogisticRegression",
+        "has_probabilities": true,
+        "iterations": [
+          4
+        ],
+        "convergence_warning": false
+      },
+      "elapsed_seconds": 9.175772590000179,
+      "primary_metric": {
+        "name": "accuracy",
+        "direction": "maximize",
+        "value": 0.6978723404255319
+      },
+      "metrics": {
+        "accuracy": 0.6978723404255319,
+        "balanced_accuracy": 0.6975074622133446,
+        "f1_macro": 0.6975642913787243,
+        "precision_macro": 0.6977223983059686,
+        "recall_macro": 0.6975074622133446
+      },
+      "warnings": [],
+      "data_warnings": [],
+      "execution_status": "success"
+    },
+    "artifact": "/home/user/aiaa3102-dec1/repo/runs/released/artifacts/headlines/integration_dec1_gpu/experiment_003"
+  },
+  "final_model": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/final_model",
+  "prediction": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "n_predictions": 3232,
+    "output_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/predictions.csv",
+    "metadata_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/integration_dec1_gpu/predictions.csv.metadata.json",
+    "source_experiment_id": "experiment_003",
+    "classes": [
+      0,
+      1
+    ],
+    "probability_columns": {},
+    "input_sha256": "f0d1b7b4077baf11b17b87204e81cbf89005691e020fd2db6b70bf31718a72e6",
+    "input_source": "partb",
+    "input_hash_kind": "features_and_ids",
+    "split": "test",
+    "preprocessor_sha256": "886c402345fc5f5d72b4d234fd5a6f8cd7171f935178e4970d3ff6390d5f4d4f",
+    "partb_source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8",
+    "model_sha256": "c459b9045bb1e51823f1c102c705303ba6103d017d70683c6b0107bd9db30faf",
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    }
+  },
+  "final_evaluation": {
+    "split": "test",
+    "metric": "accuracy",
+    "value": 0.6800742574257426,
+    "n_samples": 3232,
+    "selected_experiment_id": "experiment_003",
+    "used_for_selection": false
+  }
+}

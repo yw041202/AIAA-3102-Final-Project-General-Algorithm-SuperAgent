@@ -1,0 +1,64 @@
+{
+  "execution": {
+    "execution_id": "exec_f7ce49a6369a4273",
+    "task_id": "headlines",
+    "run_id": "deberta_base_validation_dec1",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"predict\", \"status\": \"success\", \"output\": \"/home/user/aiaa3102-dec1/deberta-base-val-reproduced.csv\", \"output_sha256\": \"547f43448bef21ba9054001ead30f2ccf9529eb7326f42d1e11078b3b23cf223\", \"input_sha256\": \"a5111fc394ebc59d08f327710d2f50d85220223491b43d157f3567fc641977eb\", \"artifact_manifest_sha256\": \"99c10b56a38d84eb0a2d33209c46d2864db64a3831a163cea989ce54b8525460\", \"label_mapping\": {\"0\": \"second_text_higher\", \"1\": \"first_text_higher\"}, \"symmetric_prediction\": true, \"elapsed_seconds\": 5.954730088999895, \"precision\": \"bf16\", \"fit_calls\": 0, \"n_predictions\": 940, \"output_path\": \"/home/user/aiaa3102-dec1/deberta-base-val-reproduced.csv\", \"source_experiment_id\": \"base_reference\", \"classes\": [0, 1], \"input_source\": \"partb\", \"fixture_only\": false, \"probability_columns\": {\"probability_0\": 0, \"probability_1\": 1}}\n",
+    "stderr": "You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.\n",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/deberta-base-validation-predict/stdout_stderr/partc_out_7xayfyll.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/deberta-base-validation-predict/stdout_stderr/partc_err_q402ocq8.txt",
+    "elapsed_seconds": 10.840625783999712,
+    "timeout_seconds": 180,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T10:08:50.022072+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "output": "/home/user/aiaa3102-dec1/deberta-base-val-reproduced.csv",
+    "output_sha256": "547f43448bef21ba9054001ead30f2ccf9529eb7326f42d1e11078b3b23cf223",
+    "input_sha256": "a5111fc394ebc59d08f327710d2f50d85220223491b43d157f3567fc641977eb",
+    "artifact_manifest_sha256": "99c10b56a38d84eb0a2d33209c46d2864db64a3831a163cea989ce54b8525460",
+    "label_mapping": {
+      "0": "second_text_higher",
+      "1": "first_text_higher"
+    },
+    "symmetric_prediction": true,
+    "elapsed_seconds": 5.954730088999895,
+    "precision": "bf16",
+    "fit_calls": 0,
+    "n_predictions": 940,
+    "output_path": "/home/user/aiaa3102-dec1/deberta-base-val-reproduced.csv",
+    "source_experiment_id": "base_reference",
+    "classes": [
+      0,
+      1
+    ],
+    "input_source": "partb",
+    "fixture_only": false,
+    "probability_columns": {
+      "probability_0": 0,
+      "probability_1": 1
+    }
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/repo/../.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/deberta-base-validation-predict/logs/execution.jsonl"
+}

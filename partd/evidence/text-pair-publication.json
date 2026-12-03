@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "status": "success",
+  "base_commit": "2039341",
+  "windows_regression": {
+    "tests": 242,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "windows_deselected_existing_c_test": "test_child_process_group_cleaned_up",
+  "linux_cuda_integration": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "linux_existing_c_process_group_test_passed": true,
+  "windows_and_linux_standalone_after_removing_train_val_and_initial_weights": true,
+  "real_c_executor_used": true,
+  "offline_a_planning_selection_export_and_prediction_tested": true,
+  "paid_llm_calls": 0,
+  "teacher_data_used_for_publication_acceptance": false,
+  "fixture_only": true,
+  "source_engine_sha256": "0ade06744a862fd9ab87f4bad02141ad5e0223be15f79221b1521194879d5e8d",
+  "wheel_installed_engine_sha256": "0ade06744a862fd9ab87f4bad02141ad5e0223be15f79221b1521194879d5e8d",
+  "official_small_initial_files_verified": 5,
+  "windows_versions": {
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "transformers": "4.51.3",
+    "tokenizers": "0.21.1",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "joblib": "1.4.2",
+    "catboost": "1.2.8"
+  },
+  "linux_environment": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.51.3",
+      "tokenizers": "0.21.1",
+      "numpy": "1.26.4",
+      "safetensors": "0.5.3",
+      "sentencepiece": "0.2.0"
+    },
+    "cuda_available": true,
+    "torch_cuda": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_memory_bytes": 25261047808
+  },
+  "source_files": {
+    "partd/src/partd/text_pair/__init__.py": "cc2969ad9d64c5f3939fa851237b9d79bf5e6eda82f64da5b431f756bb8520fc",
+    "partd/src/partd/text_pair/core.py": "2f4b4ee067ed929c09535c31e51d166f7a07fd328e5e231f3b8cd0a1256c44d7",
+    "partd/src/partd/text_pair/official_sources.json": "b5454f315c88df9a818949b48a20b6ec4a9b8f7dd35851231db08679abaad14c",
+    "partd/src/partd/text_pair/provision.py": "e7429f90d844a723fb71c323691451643a63b8d471dd92a4d36973aafd307b98",
+    "partd/src/partd/text_pair/runtime.py": "e8a44a236544659c9a4f776dc55f484bf223d891bdc5702c2ce8ca48d104330c",
+    "partd/src/partd/text_pair/tokenization.py": "48a2d0ab4fecfe946ffe737e93f71cd0ea5e361ba58b90b32a25e8abb8549dab"
+  },
+  "limitations": [
+    "The existing C Windows descendant-cleanup limitation remains; C source is unchanged.",
+    "This acceptance uses synthetic fixtures and an offline scripted planner, not a live LLM autonomous accuracy run.",
+    "The 78.19% development score belongs to the prior matching source snapshot, not this integrated fixture."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "synthetic_tabular",
+  "run_id": "offline_001",
+  "data_config": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\data.json",
+  "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data",
+  "output_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs",
+  "max_steps": 5,
+  "patience": 1,
+  "exploration": {
+    "mode": "family_coverage",
+    "max_rounds": 3
+  },
+  "budget_rmb": "20",
+  "max_tokens": 1024,
+  "execution_timeout": 300,
+  "seed": 42,
+  "final_evaluation": false,
+  "summary_mode": "basic",
+  "additional_metrics": [
+    "balanced_accuracy",
+    "f1_macro",
+    "precision_macro",
+    "recall_macro"
+  ]
+}

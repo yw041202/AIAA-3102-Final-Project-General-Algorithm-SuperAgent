@@ -1,0 +1,10 @@
+{
+  "coupon": {
+    "sha256_matches": true,
+    "zip_crc_ok": true
+  },
+  "headlines": {
+    "sha256_matches": true,
+    "zip_crc_ok": true
+  }
+}

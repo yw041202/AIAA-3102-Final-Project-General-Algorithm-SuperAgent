@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "task_id": "coupon",
+  "run_id": "oof_dec1_coupon",
+  "experiment_id": "experiment_009",
+  "seed": 42,
+  "data": {
+    "source": "partb",
+    "config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb\\configs\\coupon.json",
+    "data_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\final_project_tasks\\final_project_tasks\\in_vehicle_coupon_recommendation",
+    "partb_root": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partb",
+    "preprocess_options": {}
+  },
+  "model": {
+    "name": "tabular_ensemble",
+    "params": {
+      "members": [
+        {
+          "candidate": {
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_estimators": 600,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "subsample": 0.9,
+              "colsample_bytree": 0.9,
+              "reg_lambda": 1.0,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": []
+            }
+          },
+          "seed": 42,
+          "weight": 1
+        },
+        {
+          "candidate": {
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_estimators": 600,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "subsample": 0.9,
+              "colsample_bytree": 0.9,
+              "reg_lambda": 1.0,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": []
+            }
+          },
+          "seed": 17,
+          "weight": 1
+        },
+        {
+          "candidate": {
+            "algorithm": "extra_trees",
+            "encoding": "onehot",
+            "params": {
+              "n_estimators": 400,
+              "max_depth": null,
+              "min_samples_leaf": 2,
+              "n_jobs": 4
+            },
+            "rules": {
+              "numeric_columns": []
+            }
+          },
+          "seed": 123,
+          "weight": 1
+        }
+      ],
+      "threshold": 0.5,
+      "fusion": {
+        "method": "simplex",
+        "folds": 5,
+        "strength": 0.1
+      }
+    }
+  },
+  "metrics": {
+    "primary": "accuracy",
+    "additional": [
+      "balanced_accuracy",
+      "f1_macro",
+      "precision_macro",
+      "recall_macro"
+    ]
+  },
+  "preprocessing": "partb",
+  "output_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts",
+  "tabular": {
+    "limits": {
+      "max_members": 16,
+      "allowed_seeds": [
+        42,
+        17,
+        123,
+        2026,
+        61201
+      ],
+      "max_fit_calls": 800,
+      "max_experiment_fit_calls": 400,
+      "threads": 4,
+      "max_candidates": 8
+    },
+    "split_seed": 42,
+    "cache_dir": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\tabular-cache",
+    "ledger_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\training-budget.json"
+  }
+}

@@ -17,6 +17,14 @@ def predict(artifact_dir, input_csv, output_csv, *, include_probabilities=False,
         raise FileExistsError(f"prediction output already exists: {output_csv}")
     if output_csv == input_csv:
         raise ValueError("prediction output cannot overwrite its input")
+    if (artifact_dir / "tabular_adapter.json").is_file():
+        from .tabular_pipeline import predict_tabular
+        return predict_tabular(artifact_dir, input_csv, output_csv, data_root=data_root,
+                               config_path=config_path, split=split, partb_root=partb_root)
+    if (artifact_dir / "text_pair.json").is_file():
+        from .text_pair_pipeline import predict_pair
+        return predict_pair(artifact_dir, input_csv, output_csv, data_root=data_root, config_path=config_path,
+                            split=split, partb_root=partb_root, include_probabilities=include_probabilities)
     if (artifact_dir / "image_artifact.json").is_file():
         if input_csv is not None or config_path is not None or data_root is None:
             raise ValueError("image artifacts require data_root, no input CSV or config override")

@@ -1,0 +1,2605 @@
+{
+  "execution": {
+    "execution_id": "exec_7785c94ab89c47cb",
+    "task_id": "coupon",
+    "run_id": "reference_oof_bridge",
+    "script_ref": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"status\": \"success\", \"training\": {\"test_data_used\": false, \"selection_owner\": \"A\", \"members\": [{\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 700, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"reg_lambda\": 1.0, \"scale_pos_weight\": 0.85, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"onehot\"}, \"seed\": 42, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 700, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"reg_lambda\": 1.0, \"scale_pos_weight\": 0.85, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"onehot\"}, \"seed\": 17, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 700, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"reg_lambda\": 1.0, \"scale_pos_weight\": 0.85, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"onehot\"}, \"seed\": 123, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 700, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"reg_lambda\": 1.0, \"scale_pos_weight\": 0.85, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"onehot\"}, \"seed\": 2026, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 700, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 20, \"reg_lambda\": 1.0, \"scale_pos_weight\": 0.85, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"onehot\"}, \"seed\": 61201, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 800, \"learning_rate\": 0.04, \"num_leaves\": 31, \"min_child_samples\": 15, \"reg_lambda\": 2.0, \"cat_smooth\": 20.0, \"min_data_per_group\": 10, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 42, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 800, \"learning_rate\": 0.04, \"num_leaves\": 31, \"min_child_samples\": 15, \"reg_lambda\": 2.0, \"cat_smooth\": 20.0, \"min_data_per_group\": 10, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 17, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 800, \"learning_rate\": 0.04, \"num_leaves\": 31, \"min_child_samples\": 15, \"reg_lambda\": 2.0, \"cat_smooth\": 20.0, \"min_data_per_group\": 10, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 123, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 800, \"learning_rate\": 0.04, \"num_leaves\": 31, \"min_child_samples\": 15, \"reg_lambda\": 2.0, \"cat_smooth\": 20.0, \"min_data_per_group\": 10, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 2026, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"n_estimators\": 800, \"learning_rate\": 0.04, \"num_leaves\": 31, \"min_child_samples\": 15, \"reg_lambda\": 2.0, \"cat_smooth\": 20.0, \"min_data_per_group\": 10, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 61201, \"weight\": 0.05}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"boosting_type\": \"dart\", \"reg_lambda\": 3.0, \"n_estimators\": 600, \"learning_rate\": 0.07, \"num_leaves\": 63, \"min_child_samples\": 25, \"drop_rate\": 0.05, \"skip_drop\": 0.7, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 42, \"weight\": 0.08333333333333333}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"boosting_type\": \"dart\", \"reg_lambda\": 3.0, \"n_estimators\": 600, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 25, \"drop_rate\": 0.05, \"skip_drop\": 0.7, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 42, \"weight\": 0.08333333333333333}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"params\": {\"boosting_type\": \"dart\", \"reg_lambda\": 3.0, \"n_estimators\": 600, \"learning_rate\": 0.05, \"num_leaves\": 31, \"min_child_samples\": 25, \"drop_rate\": 0.05, \"skip_drop\": 0.7, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"onehot\"}, \"seed\": 42, \"weight\": 0.08333333333333333}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"specialist\": {\"group_column\": \"coupon\", \"weight\": 0.5, \"local_params\": {\"n_estimators\": 500, \"learning_rate\": 0.03, \"num_leaves\": 15, \"min_child_samples\": 30, \"reg_lambda\": 10.0}}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\", \"params\": {\"n_jobs\": 4}}, \"seed\": 42, \"weight\": 0.08333333333333333}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}], \"crosses\": [[\"gender\", \"age\", \"maritalStatus\", \"has_children\", \"education\", \"occupation\", \"income\"], [\"gender\", \"age\", \"maritalStatus\", \"has_children\", \"education\", \"occupation\", \"income\", \"coupon\"]]}, \"target_columns\": [\"cross_gender_age_maritalStatus_has_children_education_occupation_income\", \"cross_gender_age_maritalStatus_has_children_education_occupation_income_coupon\"], \"smooth\": 30.0, \"params\": {\"n_estimators\": 900, \"learning_rate\": 0.03, \"num_leaves\": 15, \"min_child_samples\": 30, \"reg_lambda\": 3.0, \"n_jobs\": 4}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\"}, \"seed\": 42, \"weight\": 0.08333333333333333}, {\"candidate\": {\"rules\": {\"numeric_columns\": [\"temperature\", \"has_children\", \"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\", \"direction_same\", \"direction_opp\"], \"ordinal_maps\": {\"Bar\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CoffeeHouse\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"CarryAway\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"RestaurantLessThan20\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"Restaurant20To50\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"age\": {\"below21\": 0, \"21\": 1, \"26\": 2, \"31\": 3, \"36\": 4, \"41\": 5, \"46\": 6, \"50plus\": 7}, \"income\": {\"Less than $12500\": 0, \"$12500 - $24999\": 1, \"$25000 - $37499\": 2, \"$37500 - $49999\": 3, \"$50000 - $62499\": 4, \"$62500 - $74999\": 5, \"$75000 - $87499\": 6, \"$87500 - $99999\": 7, \"$100000 or More\": 8}, \"education\": {\"Some High School\": 0, \"High School Graduate\": 1, \"Some college - no degree\": 2, \"Associates degree\": 3, \"Bachelors degree\": 4, \"Graduate degree (Masters or Doctorate)\": 5}, \"expiration\": {\"2h\": 2.0, \"1d\": 24.0}, \"time\": {\"7AM\": 7.0, \"10AM\": 10.0, \"2PM\": 14.0, \"6PM\": 18.0, \"10PM\": 22.0}}, \"drop_columns\": [\"toCoupon_GEQ5min\"], \"selected_values\": [{\"name\": \"relevant_visit_frequency\", \"selector\": \"coupon\", \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}, \"columns\": {\"Bar\": \"Bar\", \"Coffee House\": \"CoffeeHouse\", \"Carry out & Take away\": \"CarryAway\", \"Restaurant(<20)\": \"RestaurantLessThan20\", \"Restaurant(20-50)\": \"Restaurant20To50\"}}], \"aggregates\": [{\"name\": \"visit_frequency\", \"columns\": [\"Bar\", \"CoffeeHouse\", \"CarryAway\", \"RestaurantLessThan20\", \"Restaurant20To50\"], \"value_map\": {\"never\": 0.0, \"less1\": 0.5, \"1~3\": 2.0, \"4~8\": 6.0, \"gt8\": 10.0}}], \"sums\": [{\"name\": \"distance_band\", \"columns\": [\"toCoupon_GEQ15min\", \"toCoupon_GEQ25min\"]}]}, \"specialist\": {\"group_column\": \"coupon\", \"weight\": 0.25, \"local_params\": {\"n_estimators\": 500, \"learning_rate\": 0.03, \"num_leaves\": 15, \"min_child_samples\": 30, \"reg_lambda\": 10.0}}, \"algorithm\": \"lightgbm\", \"encoding\": \"native\", \"params\": {\"n_jobs\": 4}}, \"seed\": 42, \"weight\": 0.08333333333333333}], \"mode\": \"fixed\", \"threshold\": 0.5, \"classifier_fit_calls\": 26, \"cache_hits\": 0, \"cache_misses\": 16, \"elapsed_seconds\": 142.51500000000124, \"provenance\": {\"source\": \"partb\", \"source_sha256\": \"33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8\"}}, \"elapsed_seconds\": 150.23400000000038, \"model_sha256\": \"2cecc20beb37a793f499f08c17924e32ffc14ee3628f6b5980b2ee135f560721\", \"cache\": {\"hit\": false, \"hits\": 0, \"misses\": 16}, \"task_id\": \"coupon\", \"run_id\": \"reference_oof_bridge\", \"experiment_id\": \"experiment_001\", \"event\": \"partd.result\", \"schema_version\": 1, \"metrics\": {\"accuracy\": 0.7719211822660098, \"balanced_accuracy\": 0.761443223095368, \"f1_macro\": 0.764214689086955, \"precision_macro\": 0.7701726875074751, \"recall_macro\": 0.761443223095368}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.7719211822660098}, \"artifact\": {\"directory\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\oof-dec1\\\\reference-v2\\\\artifacts\\\\coupon\\\\reference_oof_bridge\\\\experiment_001\"}}\n",
+    "stderr": "",
+    "stdout_path": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\oof-dec1\\reference-v2\\exec\\stdout_stderr\\partc_out_a3i8wbty.txt",
+    "stderr_path": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\oof-dec1\\reference-v2\\exec\\stdout_stderr\\partc_err_fibk8xcd.txt",
+    "elapsed_seconds": 166.25,
+    "timeout_seconds": 1800,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T14:57:02.160086+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "status": "success",
+    "training": {
+      "test_data_used": false,
+      "selection_owner": "A",
+      "members": [
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 700,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "reg_lambda": 1.0,
+              "scale_pos_weight": 0.85,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "onehot"
+          },
+          "seed": 42,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 700,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "reg_lambda": 1.0,
+              "scale_pos_weight": 0.85,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "onehot"
+          },
+          "seed": 17,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 700,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "reg_lambda": 1.0,
+              "scale_pos_weight": 0.85,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "onehot"
+          },
+          "seed": 123,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 700,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "reg_lambda": 1.0,
+              "scale_pos_weight": 0.85,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "onehot"
+          },
+          "seed": 2026,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 700,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 20,
+              "reg_lambda": 1.0,
+              "scale_pos_weight": 0.85,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "onehot"
+          },
+          "seed": 61201,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 800,
+              "learning_rate": 0.04,
+              "num_leaves": 31,
+              "min_child_samples": 15,
+              "reg_lambda": 2.0,
+              "cat_smooth": 20.0,
+              "min_data_per_group": 10,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 42,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 800,
+              "learning_rate": 0.04,
+              "num_leaves": 31,
+              "min_child_samples": 15,
+              "reg_lambda": 2.0,
+              "cat_smooth": 20.0,
+              "min_data_per_group": 10,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 17,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 800,
+              "learning_rate": 0.04,
+              "num_leaves": 31,
+              "min_child_samples": 15,
+              "reg_lambda": 2.0,
+              "cat_smooth": 20.0,
+              "min_data_per_group": 10,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 123,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 800,
+              "learning_rate": 0.04,
+              "num_leaves": 31,
+              "min_child_samples": 15,
+              "reg_lambda": 2.0,
+              "cat_smooth": 20.0,
+              "min_data_per_group": 10,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 2026,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "n_estimators": 800,
+              "learning_rate": 0.04,
+              "num_leaves": 31,
+              "min_child_samples": 15,
+              "reg_lambda": 2.0,
+              "cat_smooth": 20.0,
+              "min_data_per_group": 10,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 61201,
+          "weight": 0.05
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "boosting_type": "dart",
+              "reg_lambda": 3.0,
+              "n_estimators": 600,
+              "learning_rate": 0.07,
+              "num_leaves": 63,
+              "min_child_samples": 25,
+              "drop_rate": 0.05,
+              "skip_drop": 0.7,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 42,
+          "weight": 0.08333333333333333
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "boosting_type": "dart",
+              "reg_lambda": 3.0,
+              "n_estimators": 600,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 25,
+              "drop_rate": 0.05,
+              "skip_drop": 0.7,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 42,
+          "weight": 0.08333333333333333
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "params": {
+              "boosting_type": "dart",
+              "reg_lambda": 3.0,
+              "n_estimators": 600,
+              "learning_rate": 0.05,
+              "num_leaves": 31,
+              "min_child_samples": 25,
+              "drop_rate": 0.05,
+              "skip_drop": 0.7,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "onehot"
+          },
+          "seed": 42,
+          "weight": 0.08333333333333333
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "specialist": {
+              "group_column": "coupon",
+              "weight": 0.5,
+              "local_params": {
+                "n_estimators": 500,
+                "learning_rate": 0.03,
+                "num_leaves": 15,
+                "min_child_samples": 30,
+                "reg_lambda": 10.0
+              }
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_jobs": 4
+            }
+          },
+          "seed": 42,
+          "weight": 0.08333333333333333
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ],
+              "crosses": [
+                [
+                  "gender",
+                  "age",
+                  "maritalStatus",
+                  "has_children",
+                  "education",
+                  "occupation",
+                  "income"
+                ],
+                [
+                  "gender",
+                  "age",
+                  "maritalStatus",
+                  "has_children",
+                  "education",
+                  "occupation",
+                  "income",
+                  "coupon"
+                ]
+              ]
+            },
+            "target_columns": [
+              "cross_gender_age_maritalStatus_has_children_education_occupation_income",
+              "cross_gender_age_maritalStatus_has_children_education_occupation_income_coupon"
+            ],
+            "smooth": 30.0,
+            "params": {
+              "n_estimators": 900,
+              "learning_rate": 0.03,
+              "num_leaves": 15,
+              "min_child_samples": 30,
+              "reg_lambda": 3.0,
+              "n_jobs": 4
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native"
+          },
+          "seed": 42,
+          "weight": 0.08333333333333333
+        },
+        {
+          "candidate": {
+            "rules": {
+              "numeric_columns": [
+                "temperature",
+                "has_children",
+                "toCoupon_GEQ15min",
+                "toCoupon_GEQ25min",
+                "direction_same",
+                "direction_opp"
+              ],
+              "ordinal_maps": {
+                "Bar": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CoffeeHouse": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "CarryAway": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "RestaurantLessThan20": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "Restaurant20To50": {
+                  "never": 0.0,
+                  "less1": 0.5,
+                  "1~3": 2.0,
+                  "4~8": 6.0,
+                  "gt8": 10.0
+                },
+                "age": {
+                  "below21": 0,
+                  "21": 1,
+                  "26": 2,
+                  "31": 3,
+                  "36": 4,
+                  "41": 5,
+                  "46": 6,
+                  "50plus": 7
+                },
+                "income": {
+                  "Less than $12500": 0,
+                  "$12500 - $24999": 1,
+                  "$25000 - $37499": 2,
+                  "$37500 - $49999": 3,
+                  "$50000 - $62499": 4,
+                  "$62500 - $74999": 5,
+                  "$75000 - $87499": 6,
+                  "$87500 - $99999": 7,
+                  "$100000 or More": 8
+                },
+                "education": {
+                  "Some High School": 0,
+                  "High School Graduate": 1,
+                  "Some college - no degree": 2,
+                  "Associates degree": 3,
+                  "Bachelors degree": 4,
+                  "Graduate degree (Masters or Doctorate)": 5
+                },
+                "expiration": {
+                  "2h": 2.0,
+                  "1d": 24.0
+                },
+                "time": {
+                  "7AM": 7.0,
+                  "10AM": 10.0,
+                  "2PM": 14.0,
+                  "6PM": 18.0,
+                  "10PM": 22.0
+                }
+              },
+              "drop_columns": [
+                "toCoupon_GEQ5min"
+              ],
+              "selected_values": [
+                {
+                  "name": "relevant_visit_frequency",
+                  "selector": "coupon",
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  },
+                  "columns": {
+                    "Bar": "Bar",
+                    "Coffee House": "CoffeeHouse",
+                    "Carry out & Take away": "CarryAway",
+                    "Restaurant(<20)": "RestaurantLessThan20",
+                    "Restaurant(20-50)": "Restaurant20To50"
+                  }
+                }
+              ],
+              "aggregates": [
+                {
+                  "name": "visit_frequency",
+                  "columns": [
+                    "Bar",
+                    "CoffeeHouse",
+                    "CarryAway",
+                    "RestaurantLessThan20",
+                    "Restaurant20To50"
+                  ],
+                  "value_map": {
+                    "never": 0.0,
+                    "less1": 0.5,
+                    "1~3": 2.0,
+                    "4~8": 6.0,
+                    "gt8": 10.0
+                  }
+                }
+              ],
+              "sums": [
+                {
+                  "name": "distance_band",
+                  "columns": [
+                    "toCoupon_GEQ15min",
+                    "toCoupon_GEQ25min"
+                  ]
+                }
+              ]
+            },
+            "specialist": {
+              "group_column": "coupon",
+              "weight": 0.25,
+              "local_params": {
+                "n_estimators": 500,
+                "learning_rate": 0.03,
+                "num_leaves": 15,
+                "min_child_samples": 30,
+                "reg_lambda": 10.0
+              }
+            },
+            "algorithm": "lightgbm",
+            "encoding": "native",
+            "params": {
+              "n_jobs": 4
+            }
+          },
+          "seed": 42,
+          "weight": 0.08333333333333333
+        }
+      ],
+      "mode": "fixed",
+      "threshold": 0.5,
+      "classifier_fit_calls": 26,
+      "cache_hits": 0,
+      "cache_misses": 16,
+      "elapsed_seconds": 142.51500000000124,
+      "provenance": {
+        "source": "partb",
+        "source_sha256": "33fe8772384d40819483955c8e11db713bbf3963322593ebbf5dfe83e1461cc8"
+      }
+    },
+    "elapsed_seconds": 150.23400000000038,
+    "model_sha256": "2cecc20beb37a793f499f08c17924e32ffc14ee3628f6b5980b2ee135f560721",
+    "cache": {
+      "hit": false,
+      "hits": 0,
+      "misses": 16
+    },
+    "task_id": "coupon",
+    "run_id": "reference_oof_bridge",
+    "experiment_id": "experiment_001",
+    "event": "partd.result",
+    "schema_version": 1,
+    "metrics": {
+      "accuracy": 0.7719211822660098,
+      "balanced_accuracy": 0.761443223095368,
+      "f1_macro": 0.764214689086955,
+      "precision_macro": 0.7701726875074751,
+      "recall_macro": 0.761443223095368
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7719211822660098
+    },
+    "artifact": {
+      "directory": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\oof-dec1\\reference-v2\\artifacts\\coupon\\reference_oof_bridge\\experiment_001"
+    }
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "coupon",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\\u5927\u5b66\u5b66\u4e60\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\oof-dec1\\reference-v2\\exec\\logs\\execution.jsonl"
+}

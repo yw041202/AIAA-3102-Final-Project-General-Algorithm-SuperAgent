@@ -1,0 +1,86 @@
+{
+  "small": {
+    "repo_id": "microsoft/deberta-v3-small",
+    "revision": "a36c739020e01763fe789b4b85e2df55d6180012",
+    "official_api": "https://huggingface.co/api/models/microsoft/deberta-v3-small/revision/a36c739020e01763fe789b4b85e2df55d6180012?blobs=true",
+    "files": {
+      "README.md": {
+        "rfilename": "README.md",
+        "blobId": "3681ca9941391658e169811eba1ac3a5ee6c6779",
+        "size": 3585
+      },
+      "config.json": {
+        "rfilename": "config.json",
+        "blobId": "2d87b358d3c6430b530c793f80aaf091c6dac170",
+        "size": 578
+      },
+      "pytorch_model.bin": {
+        "rfilename": "pytorch_model.bin",
+        "blobId": "e770a36cf0e340245987063e92795eea89fe4c78",
+        "size": 286059269,
+        "lfs": {
+          "sha256": "d4b0ebcc7799a2c2dde1a39199cb0ed709f2c6b63a48b8c05133b77955f271a9",
+          "size": 286059269,
+          "pointerSize": 134
+        }
+      },
+      "spm.model": {
+        "rfilename": "spm.model",
+        "blobId": "b1b95e5b0fef33623979511f423eaeee465c46f0",
+        "size": 2464616,
+        "lfs": {
+          "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+          "size": 2464616,
+          "pointerSize": 132
+        }
+      },
+      "tokenizer_config.json": {
+        "rfilename": "tokenizer_config.json",
+        "blobId": "acfd94e399c5659e4bed75f91b4ee24b111fc7a6",
+        "size": 52
+      }
+    }
+  },
+  "base": {
+    "repo_id": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "official_api": "https://huggingface.co/api/models/microsoft/deberta-v3-base/revision/8ccc9b6f36199bec6961081d44eb72fb3f7353f3?blobs=true",
+    "files": {
+      "README.md": {
+        "rfilename": "README.md",
+        "blobId": "340cb56cdc9bb884bb1857d8fb5013d8f17a6a82",
+        "size": 3472
+      },
+      "config.json": {
+        "rfilename": "config.json",
+        "blobId": "904b7ba900060d5ff61289fb29bee393189716c7",
+        "size": 579
+      },
+      "pytorch_model.bin": {
+        "rfilename": "pytorch_model.bin",
+        "blobId": "cc09775b38deaff27b9d8f8d0a4326f21688ce4d",
+        "size": 371146213,
+        "lfs": {
+          "sha256": "691d48a2800b926a19e3051def466fc2cca4f59a15e42ce4a0cf7f1b380b5e33",
+          "size": 371146213,
+          "pointerSize": 134
+        }
+      },
+      "spm.model": {
+        "rfilename": "spm.model",
+        "blobId": "b1b95e5b0fef33623979511f423eaeee465c46f0",
+        "size": 2464616,
+        "lfs": {
+          "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+          "size": 2464616,
+          "pointerSize": 132
+        }
+      },
+      "tokenizer_config.json": {
+        "rfilename": "tokenizer_config.json",
+        "blobId": "acfd94e399c5659e4bed75f91b4ee24b111fc7a6",
+        "size": 52
+      }
+    }
+  }
+}

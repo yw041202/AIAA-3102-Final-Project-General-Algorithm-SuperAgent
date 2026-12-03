@@ -43,5 +43,6 @@ def make_fixture(directory, modality="tabular", metric="accuracy"):
                "label_column": "label", "id_column": "id", "allowed_labels": [0, 1], "metric": metric,
                "splits": {split: {"path": f"{split}.csv"} for split in ("train", "val", "test")}})
     write_json(directory / "task.json", {"task_id": f"synthetic_{modality}", "run_id": "offline_001",
-               "data_config": "data.json", "data_root": ".", "output_root": "runs", "max_steps": 4, "patience": 3})
+               "data_config": "data.json", "data_root": ".", "output_root": "runs", "max_steps": 4, "patience": 3,
+               "exploration": {"mode": "legacy"}})
     return directory / "task.json"

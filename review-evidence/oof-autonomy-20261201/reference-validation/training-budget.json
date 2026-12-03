@@ -1,0 +1,187 @@
+{
+  "limit": 800,
+  "entries": [
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136870.999866,
+      "seconds": 4.82024359703064
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136876.1810653,
+      "seconds": 4.029675722122192
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136880.636985,
+      "seconds": 3.8945319652557373
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136884.9348388,
+      "seconds": 4.176058053970337
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136889.54763,
+      "seconds": 4.233935832977295
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136894.2201421,
+      "seconds": 5.349826812744141
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136900.081861,
+      "seconds": 6.98177170753479
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136907.9060488,
+      "seconds": 7.6409149169921875
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136916.331657,
+      "seconds": 7.902073621749878
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136925.130784,
+      "seconds": 7.158788204193115
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136933.093621,
+      "seconds": 14.276869535446167
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136948.6075068,
+      "seconds": 10.362748146057129
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136959.6540205,
+      "seconds": 7.892766714096069
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136968.1641371,
+      "seconds": 5.331177473068237
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136973.5346997,
+      "seconds": 1.0354058742523193
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136974.6016014,
+      "seconds": 1.203099250793457
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136975.840638,
+      "seconds": 1.6394085884094238
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136977.529142,
+      "seconds": 1.0471782684326172
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136978.6134002,
+      "seconds": 1.3729972839355469
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136980.9765954,
+      "seconds": 4.264512300491333
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136985.599665,
+      "seconds": 4.426921367645264
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136990.0656261,
+      "seconds": 1.2567880153656006
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136991.356181,
+      "seconds": 1.0424895286560059
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136992.437955,
+      "seconds": 1.4855930805206299
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136993.9657955,
+      "seconds": 1.0710642337799072
+    },
+    {
+      "experiment_id": "experiment_001",
+      "algorithm": "lightgbm",
+      "status": "completed",
+      "started": 1796136995.0729153,
+      "seconds": 1.403923749923706
+    }
+  ]
+}

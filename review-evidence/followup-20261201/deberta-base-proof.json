@@ -1,0 +1,96 @@
+{
+  "status": "success",
+  "validation_correct": 735,
+  "validation_rows": 940,
+  "validation_accuracy": 0.7819148936170213,
+  "metrics": {
+    "accuracy": 0.7819148936170213,
+    "balanced_accuracy": 0.7815711639241051,
+    "f1_macro": 0.7816774468384016,
+    "precision_macro": 0.7819274376417233,
+    "recall_macro": 0.7815711639241051,
+    "roc_auc": 0.864423246776188,
+    "log_loss": 0.500519073942748
+  },
+  "training": {
+    "best_epoch": 2,
+    "stop_reason": "early_stopping",
+    "optimizer_steps": 2076,
+    "train_rows": 8301,
+    "augmented_rows": 16602,
+    "precision": "bf16",
+    "cuda_peak_allocated_bytes": 3905971712
+  },
+  "elapsed_seconds": 713.9096470859995,
+  "ids_identical": true,
+  "labels_identical": true,
+  "max_probability_difference": 0.0,
+  "epochs": [
+    {
+      "event": "epoch",
+      "epoch": 1,
+      "train_loss": 0.6719070061827666,
+      "validation": {
+        "accuracy": 0.7627659574468085,
+        "correct": 717,
+        "total": 940,
+        "log_loss": 0.4949172866102251
+      },
+      "optimizer_steps": 519,
+      "epoch_seconds": 178.85794550500032,
+      "elapsed_seconds": 185.95837456499976
+    },
+    {
+      "event": "epoch",
+      "epoch": 2,
+      "train_loss": 0.4204643746868715,
+      "validation": {
+        "accuracy": 0.7819148936170213,
+        "correct": 735,
+        "total": 940,
+        "log_loss": 0.5005190739427479
+      },
+      "optimizer_steps": 1038,
+      "epoch_seconds": 173.08790385500015,
+      "elapsed_seconds": 360.28877602300054
+    },
+    {
+      "event": "epoch",
+      "epoch": 3,
+      "train_loss": 0.2041731147034303,
+      "validation": {
+        "accuracy": 0.7606382978723404,
+        "correct": 715,
+        "total": 940,
+        "log_loss": 0.7081246831753109
+      },
+      "optimizer_steps": 1557,
+      "epoch_seconds": 176.28887156900055,
+      "elapsed_seconds": 537.5323264440003
+    },
+    {
+      "event": "epoch",
+      "epoch": 4,
+      "train_loss": 0.12037911736663871,
+      "validation": {
+        "accuracy": 0.7691489361702127,
+        "correct": 723,
+        "total": 940,
+        "log_loss": 0.8478036549413448
+      },
+      "optimizer_steps": 2076,
+      "epoch_seconds": 172.48819322999952,
+      "elapsed_seconds": 710.0223351570003
+    }
+  ],
+  "test_data_used": false,
+  "autonomous_agent_result": false,
+  "paid_llm_calls": 0,
+  "artifact": "/home/user/aiaa3102-dec1/repo/runs/artifacts/headlines/deberta_base_validation_dec1/base_reference/model",
+  "model_archive": {
+    "name": "deberta-base-selected-model.zip",
+    "bytes": 599849998,
+    "sha256": "1f585040588086564df42672bb7c1b64acde76de2e327a0b8374ce92536e0982",
+    "contents": "Complete selected checkpoint and model metadata; nonselected checkpoints excluded"
+  }
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "call_id": "call_54beea0d945a4819",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_c599d79c03954272",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_1529171bb4464601",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_3dfa2ebf8e884f35",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_0f1983dec3894867",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_d80f48a5e15b4c6c",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_a088e858cbd04f37",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_fa85c35f3c3b492a",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_ac628f98f4374ae9",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_91bba766931d43c9",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_865ffafbf3294874",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_c9e0ee5f08f14151",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_bc8a9b9157234e8e",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_2cd8cdde5f8b4f43",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_8431d53fc69d4c79",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_38a7ce0c71014907",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_6ac696b44d5846a7",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_dc7cd94ae7fe4acb",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_c92d5f458e2e464c",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_bbf824a84934482c",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_ddfe2c86b04647db",
+    "source_task_id": "local_acceptance_coupon",
+    "canonical_task_id": "coupon"
+  },
+  {
+    "call_id": "call_a62a403890c64df5",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_f1a9083adb2b41b1",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_7354fc2f46854d5d",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_6f3cf0e00cea40e9",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_ea0dda13fab84e74",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_30e71c49ade94434",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_3f030b77278749de",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_af61fbd8cdc64549",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_6fcbdcd53d604999",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_30572f412c784acb",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_08794f221b9a4acd",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_ce30db5d64f14bd4",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_44d4b56052e34f25",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_c6e736534bd6442c",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_c70e8e2b2e874f1f",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_17f0e403c01b4ae0",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_5c02f99803224c7a",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_afd21772e73c46a9",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_311e536d5f8241a3",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_a6e5809287df420c",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_d167e76c67b940d4",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_8972f01571d84a25",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_e121b1e792714202",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  },
+  {
+    "call_id": "call_3c88bcd95cbe4da9",
+    "source_task_id": "local_acceptance_headlines",
+    "canonical_task_id": "headlines"
+  }
+]

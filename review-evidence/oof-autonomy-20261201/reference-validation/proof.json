@@ -1,0 +1,19 @@
+{
+  "source_sha256": "aa009ac4f6dedc93a7f0b9bbe17e8fc60b40a510508bc25b9e8cbed7b71d1e23",
+  "status": "success",
+  "validation_metrics": {
+    "accuracy": 0.7719211822660098,
+    "balanced_accuracy": 0.761443223095368,
+    "f1_macro": 0.764214689086955,
+    "precision_macro": 0.7701726875074751,
+    "recall_macro": 0.761443223095368
+  },
+  "members": 16,
+  "distinct_seeds": 5,
+  "classifier_fit_calls": 26,
+  "independent_probability_difference": 0.0,
+  "previous_reference_probability_difference": 0.0,
+  "autonomous_agent_result": false,
+  "test_data_used": false,
+  "paid_llm_calls": 0
+}

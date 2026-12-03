@@ -109,7 +109,7 @@ def image_fixture(root):
     task = root / 'task.json'
     write_json(task, {'task_id': 'generated_image', 'run_id': 'offline', 'data_config': str(data_config),
                      'data_root': str(root / 'raw'), 'output_root': str(root / 'out'),
-                     'max_steps': 3, 'execution_timeout': 180,
+                     'max_steps': 3, 'execution_timeout': 180, 'exploration': {'mode': 'legacy'},
                      'vision': {'weights_root': os.environ.get('VISION_WEIGHTS_ROOT', str(root / 'missing')),
                                 'cache_dir': str(root / 'cache'), 'threads': 2, 'batch_size': 4}})
     return load_task(task)

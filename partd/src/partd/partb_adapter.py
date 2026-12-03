@@ -36,7 +36,7 @@ def import_partb(root=None):
 
 def code_fingerprint(module):
     digest = hashlib.sha256()
-    for name in ("__init__.py", "data.py", "preprocessing.py"):
+    for name in sorted(p.name for p in Path(module.__file__).parent.glob("*.py")):
         digest.update(name.encode("utf-8"))
         digest.update((Path(module.__file__).parent / name).read_bytes())
     return digest.hexdigest()

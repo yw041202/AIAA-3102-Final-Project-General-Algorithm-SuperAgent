@@ -1,0 +1,62 @@
+{
+  "execution": {
+    "execution_id": "exec_f254c1be6043465e",
+    "task_id": "synthetic_tabular",
+    "run_id": "offline_001",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"status\": \"success\", \"command\": \"train\", \"metrics\": {\"accuracy\": 1.0, \"balanced_accuracy\": 1.0, \"f1_macro\": 1.0, \"precision_macro\": 1.0, \"recall_macro\": 1.0}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 1.0}, \"artifact\": {\"directory\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\.test-exploration-20261201\\\\test_real_c_loop_covers_famili0\\\\data\\\\runs\\\\artifacts\\\\synthetic_tabular\\\\offline_001\\\\experiment_003\"}, \"model_sha256\": \"fe8c060fceba4d3351368d4a8bd2b6126fe0dccf220da775d487aa8f3e05c209\", \"candidate_fit_requests\": 1, \"elapsed_seconds\": 0.6870000000053551, \"test_data_used\": false, \"selection_owner\": \"A\", \"task_id\": \"synthetic_tabular\", \"run_id\": \"offline_001\", \"experiment_id\": \"experiment_003\", \"schema_version\": 1}\n",
+    "stderr": "",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001\\execution\\experiment_003\\stdout_stderr\\partc_out_k0l2f9w8.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001\\execution\\experiment_003\\stdout_stderr\\partc_err_olczo3tj.txt",
+    "elapsed_seconds": 6.421999999991385,
+    "timeout_seconds": 300,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T10:30:16.698411+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "status": "success",
+    "command": "train",
+    "metrics": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 1.0
+    },
+    "artifact": {
+      "directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\artifacts\\synthetic_tabular\\offline_001\\experiment_003"
+    },
+    "model_sha256": "fe8c060fceba4d3351368d4a8bd2b6126fe0dccf220da775d487aa8f3e05c209",
+    "candidate_fit_requests": 1,
+    "elapsed_seconds": 0.6870000000053551,
+    "test_data_used": false,
+    "selection_owner": "A",
+    "task_id": "synthetic_tabular",
+    "run_id": "offline_001",
+    "experiment_id": "experiment_003",
+    "schema_version": 1
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "synthetic_tabular",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\.test-exploration-20261201\\test_real_c_loop_covers_famili0\\data\\runs\\synthetic_tabular\\offline_001\\execution\\experiment_003\\logs\\execution.jsonl"
+}

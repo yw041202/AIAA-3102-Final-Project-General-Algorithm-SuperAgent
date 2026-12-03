@@ -1,0 +1,28 @@
+{
+  "source_sha256": "b0e56aa0fcc5324bed0384aa46ffbe9f50c43c890bd0f29648aa76718bba08a5",
+  "configuration": {
+    "max_steps": 10,
+    "coverage_max_rounds": 6,
+    "patience": 5,
+    "seed": 42,
+    "llm": "DeepSeek-V4.1-Flash",
+    "summary_mode": "enhanced"
+  },
+  "coupon_issue": {
+    "model": "xgboost",
+    "attempts": [
+      5,
+      6
+    ],
+    "exit_code": 3221226505,
+    "stderr": "empty",
+    "independent_synthetic_fit": "import 2.1.4 succeeded; fit also exited abnormally",
+    "root_cause": "not yet determined"
+  },
+  "headlines_initial_issues": [
+    "step 1 invalid JSON",
+    "step 2 feature_scaling=null rejected by D; step 5 LR repaired successfully"
+  ],
+  "manual_changes_during_search": false,
+  "test_used_for_selection": false
+}

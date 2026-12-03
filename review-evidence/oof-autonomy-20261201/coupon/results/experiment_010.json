@@ -1,0 +1,109 @@
+{
+  "execution": {
+    "execution_id": "exec_f9b135f1d5c74ba1",
+    "task_id": "coupon",
+    "run_id": "oof_dec1_coupon",
+    "script_ref": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partd\\src\\partd\\runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"train\", \"status\": \"success\", \"task_id\": \"coupon\", \"run_id\": \"oof_dec1_coupon\", \"experiment_id\": \"experiment_010\", \"metrics\": {\"accuracy\": 0.7536945812807881, \"balanced_accuracy\": 0.7415620078662266, \"f1_macro\": 0.7444550522872657, \"precision_macro\": 0.7519520932382462, \"recall_macro\": 0.7415620078662266}, \"primary_metric\": {\"name\": \"accuracy\", \"direction\": \"maximize\", \"value\": 0.7536945812807881}, \"artifact\": {\"directory\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\", \"model_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\\\\model.joblib\", \"manifest_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\\\\artifact.json\", \"model_sha256\": \"7d903c453ae247fdb3f4ede9438c5924bcd1706f2c8e014ad6e3d307b1bb1032\", \"preprocessor_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\\\\preprocessor.joblib\", \"task_config_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\\\\task_config.json\"}, \"data\": {\"source\": \"partb\", \"config_sha256\": \"e9f8eb5eccbf811a978bac14c68cafcd507b80dbcc384ec1b2db18ccdd2b7f47\", \"n_train\": 8117, \"n_validation\": 2030, \"train_sha256\": \"7a0940a91a15870e020196616e8ec7a99a33deeec45ecd84ae90ffdf7cec8aed\", \"validation_sha256\": \"6089428cbcef3e3d3f3a1cae47c29e2e09bd25cf6a439f1e6aeecde96bf20b25\", \"train_labels_sha256\": \"e56f54206e53461c0fd871c37d66f096656031e4f40c6ec9d54d4b63b833300c\", \"validation_labels_sha256\": \"22e36b0d925e6940e8b0f8be4c5ce8504f2519baadcdfe47a545d0e6bd4cbddb\", \"feature_shape\": [8117, 21], \"sparse\": false, \"split_policy\": \"official\"}, \"versions\": {\"python\": \"3.11.5\", \"numpy\": \"1.26.4\", \"scikit-learn\": \"1.4.2\", \"joblib\": \"1.4.2\", \"pandas\": \"3.0.6\", \"scipy\": \"1.17.1\", \"Pillow\": \"12.3.0\"}, \"input_source\": \"partb\", \"training\": {\"fit_seconds\": 1.1090000000003783, \"validation_seconds\": 0.046999999998661224, \"classifier\": \"HistGradientBoostingClassifier\", \"has_probabilities\": true, \"iterations\": 277, \"convergence_warning\": false}, \"partd_source_sha256\": \"133c983c6c0c3ae894f61427e4b1d7cdd1ddbbb8813b36e2b092c9b11fbe96c4\", \"warnings\": [{\"category\": \"UserWarning\", \"message\": \"Could not find the number of physical cores for the following reason:\\n[WinError 2] \\u7cfb\\u7edf\\u627e\\u4e0d\\u5230\\u6307\\u5b9a\\u7684\\u6587\\u4ef6\\u3002\\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.\"}], \"data_warnings\": [\"Shared input rows detected; official splits were preserved.\"], \"validation_predictions_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\\\\validation_predictions.csv\", \"elapsed_seconds\": 2.937000000001717, \"result_path\": \"D:\\\\\\u5927\\u5b66\\u5b66\\u4e60\\\\AIAA3102_Python_Programming_with_AI\\\\project\\\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\\\runs\\\\released\\\\artifacts\\\\coupon\\\\oof_dec1_coupon\\\\experiment_010\\\\result.json\"}\n",
+    "stderr": "  File \"D:\\��ѧѧϰ\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Lib\\site-packages\\joblib\\externals\\loky\\backend\\context.py\", line 257, in _count_physical_cores\n    cpu_info = subprocess.run(\n               ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\14198\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\14198\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"C:\\Users\\14198\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\subprocess.py\", line 1538, in _execute_child\n    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "stdout_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\execution\\experiment_010\\stdout_stderr\\partc_out_ryg6cfqx.txt",
+    "stderr_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\execution\\experiment_010\\stdout_stderr\\partc_err_ay7vrp8f.txt",
+    "elapsed_seconds": 5.937999999998283,
+    "timeout_seconds": 1800,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T16:08:49.697943+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "train",
+    "status": "success",
+    "task_id": "coupon",
+    "run_id": "oof_dec1_coupon",
+    "experiment_id": "experiment_010",
+    "metrics": {
+      "accuracy": 0.7536945812807881,
+      "balanced_accuracy": 0.7415620078662266,
+      "f1_macro": 0.7444550522872657,
+      "precision_macro": 0.7519520932382462,
+      "recall_macro": 0.7415620078662266
+    },
+    "primary_metric": {
+      "name": "accuracy",
+      "direction": "maximize",
+      "value": 0.7536945812807881
+    },
+    "artifact": {
+      "directory": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010",
+      "model_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010\\model.joblib",
+      "manifest_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010\\artifact.json",
+      "model_sha256": "7d903c453ae247fdb3f4ede9438c5924bcd1706f2c8e014ad6e3d307b1bb1032",
+      "preprocessor_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010\\preprocessor.joblib",
+      "task_config_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010\\task_config.json"
+    },
+    "data": {
+      "source": "partb",
+      "config_sha256": "e9f8eb5eccbf811a978bac14c68cafcd507b80dbcc384ec1b2db18ccdd2b7f47",
+      "n_train": 8117,
+      "n_validation": 2030,
+      "train_sha256": "7a0940a91a15870e020196616e8ec7a99a33deeec45ecd84ae90ffdf7cec8aed",
+      "validation_sha256": "6089428cbcef3e3d3f3a1cae47c29e2e09bd25cf6a439f1e6aeecde96bf20b25",
+      "train_labels_sha256": "e56f54206e53461c0fd871c37d66f096656031e4f40c6ec9d54d4b63b833300c",
+      "validation_labels_sha256": "22e36b0d925e6940e8b0f8be4c5ce8504f2519baadcdfe47a545d0e6bd4cbddb",
+      "feature_shape": [
+        8117,
+        21
+      ],
+      "sparse": false,
+      "split_policy": "official"
+    },
+    "versions": {
+      "python": "3.11.5",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "joblib": "1.4.2",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "Pillow": "12.3.0"
+    },
+    "input_source": "partb",
+    "training": {
+      "fit_seconds": 1.1090000000003783,
+      "validation_seconds": 0.046999999998661224,
+      "classifier": "HistGradientBoostingClassifier",
+      "has_probabilities": true,
+      "iterations": 277,
+      "convergence_warning": false
+    },
+    "partd_source_sha256": "133c983c6c0c3ae894f61427e4b1d7cdd1ddbbb8813b36e2b092c9b11fbe96c4",
+    "warnings": [
+      {
+        "category": "UserWarning",
+        "message": "Could not find the number of physical cores for the following reason:\n[WinError 2] 系统找不到指定的文件。\nReturning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use."
+      }
+    ],
+    "data_warnings": [
+      "Shared input rows detected; official splits were preserved."
+    ],
+    "validation_predictions_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010\\validation_predictions.csv",
+    "elapsed_seconds": 2.937000000001717,
+    "result_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\artifacts\\coupon\\oof_dec1_coupon\\experiment_010\\result.json"
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "coupon",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\partc\\src\\partc\\code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\integration-review-20261129\\.venv\\Scripts\\python.exe",
+  "execution_log_path": "D:\\大学学习\\AIAA3102_Python_Programming_with_AI\\project\\AIAA-3102-Final-Project-General-Algorithm-SuperAgent\\runs\\released\\coupon\\oof_dec1_coupon\\execution\\experiment_010\\logs\\execution.jsonl"
+}

@@ -1,0 +1,61 @@
+{
+  "execution": {
+    "execution_id": "exec_914ce9ca9f4740ae",
+    "task_id": "headlines",
+    "run_id": "coverage_dec1_headlines",
+    "script_ref": "/home/user/aiaa3102-dec1/repo/partd/src/partd/runner.py",
+    "status": "success",
+    "exit_code": 0,
+    "stdout": "{\"event\": \"partd.result\", \"schema_version\": 1, \"command\": \"predict\", \"status\": \"success\", \"output\": \"/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/predictions.csv\", \"output_sha256\": \"991ea5743e700ee1d48eb94c08ff682931bbaab2692fb0b9072df341eb168c5c\", \"input_sha256\": \"dd53284eca841b60bd83f852b1e44c6e01b94a01446e5dcbe0931b435ef5f2fd\", \"artifact_manifest_sha256\": \"04b92803cb0f3873c0500f095c65bf8953383c062d5dd692e5958e3783f238bc\", \"label_mapping\": {\"0\": \"second_text_higher\", \"1\": \"first_text_higher\"}, \"symmetric_prediction\": true, \"elapsed_seconds\": 15.432834613999148, \"precision\": \"fp16\", \"fit_calls\": 0, \"n_predictions\": 3232, \"output_path\": \"/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/predictions.csv\", \"source_experiment_id\": \"experiment_006\", \"classes\": [0, 1], \"input_source\": \"partb\", \"fixture_only\": false, \"probability_columns\": {}}\n",
+    "stderr": "You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.\n",
+    "stdout_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/prediction_execution/stdout_stderr/partc_out_rmm_w3ge.txt",
+    "stderr_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/prediction_execution/stdout_stderr/partc_err_c2ooenfk.txt",
+    "elapsed_seconds": 21.41322621799918,
+    "timeout_seconds": 1920,
+    "error_type": null,
+    "error_details": null,
+    "timestamp": "2026-12-01T12:56:44.776911+00:00",
+    "extra": {}
+  },
+  "partd_result": {
+    "event": "partd.result",
+    "schema_version": 1,
+    "command": "predict",
+    "status": "success",
+    "output": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/predictions.csv",
+    "output_sha256": "991ea5743e700ee1d48eb94c08ff682931bbaab2692fb0b9072df341eb168c5c",
+    "input_sha256": "dd53284eca841b60bd83f852b1e44c6e01b94a01446e5dcbe0931b435ef5f2fd",
+    "artifact_manifest_sha256": "04b92803cb0f3873c0500f095c65bf8953383c062d5dd692e5958e3783f238bc",
+    "label_mapping": {
+      "0": "second_text_higher",
+      "1": "first_text_higher"
+    },
+    "symmetric_prediction": true,
+    "elapsed_seconds": 15.432834613999148,
+    "precision": "fp16",
+    "fit_calls": 0,
+    "n_predictions": 3232,
+    "output_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/predictions.csv",
+    "source_experiment_id": "experiment_006",
+    "classes": [
+      0,
+      1
+    ],
+    "input_source": "partb",
+    "fixture_only": false,
+    "probability_columns": {}
+  },
+  "status": "success",
+  "execution_summary": {
+    "task_id": "headlines",
+    "n_executions": 1,
+    "n_success": 1,
+    "n_runtime_error": 0,
+    "n_timeout": 0,
+    "n_execution_error": 0
+  },
+  "executor_source": "/home/user/aiaa3102-dec1/repo/partc/src/partc/code_executor.py",
+  "executor_sha256": "356ce38bbf294bd847af64c8a9de8635feeacebd4000e3bbd885253d1b061dab",
+  "python": "/home/user/aiaa3102-dec1/.venv/bin/python",
+  "execution_log_path": "/home/user/aiaa3102-dec1/repo/runs/released/headlines/coverage_dec1_headlines/prediction_execution/logs/execution.jsonl"
+}
